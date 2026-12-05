@@ -29,8 +29,7 @@ repository: 'mjgiarlo/mjgiarlo.github.io'
 
 # Build settings
 markdown: kramdown
-remote_theme: "mmistakes/minimal-mistakes"
-# theme: minimal-mistakes-jekyll
+theme: minimal-mistakes-jekyll
 # Outputting
 permalink: /blog/:year/:month/:day/:title/
 pagination:
@@ -49,17 +48,18 @@ keep_files:
 include:
   - _pages
 
-# Exclude from processing.
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# Exclude from processing. Jekyll 4 appends these to its defaults (Gemfile,
+# Gemfile.lock, node_modules, vendor/, etc.).
+exclude:
+  - README.md
+  - mise.toml
+  - package.json
+  - package-lock.json
+
+# The theme's Sass predates current Dart Sass deprecations; keep build output
+# readable.
+sass:
+  quiet_deps: true
 
 # Plugins (previously gems:)
 plugins:

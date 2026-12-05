@@ -1,5 +1,8 @@
 _site
 .sass-cache
+.jekyll-cache
 .jekyll-metadata
-Gemfile.lock
-.ruby-*
+vendor/
+node_modules/
+# Overrides a global ignore: CI reads the Ruby version from this file.
+!mise.toml
