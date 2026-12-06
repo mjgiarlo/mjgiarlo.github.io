@@ -5,11 +5,11 @@ wordpress_id: 65
 wordpress_url: https://mike.giarlo.name/blog/2006/12/22/fedora-marches-forward/
 date: 2006-12-22 18:31:51 -05:00
 ---
-I was pleased to see the note that Sandy Payette sent to the fedora-users mailing list earlier today, updating the community on the <a target="_blank" href="http://comm.nsdl.org/pipermail/fedora-users/2006-December/002330.html">Fedora 2.2 release date</a>.  Version 2.2 is going to include a bunch of features, some of which have been long-awaited and are quite, well, sexy.  Some of the highlights:
+I was pleased to see the note that Sandy Payette sent to the fedora-users mailing list earlier today, updating the community on the <a target="_blank" href="http://comm.nsdl.org/pipermail/fedora-users/2006-December/002330.html">Fedora 2.2 release date</a>.  Version 2.2 is going to include a bunch of features, some of which have been long-awaited and are quite, well, exciting.  Some of the highlights:
 <ul>
-	<li>Database support has been extended to include Postgres, which should make all the MySQL-haters happy</li>
-	<li>Fedora may now be deployed via a .war file in an existing servlet container, such as Tomcat, rather than requiring its very own Tomcat server</li>
-	<li>A Lucene- or Zebra-backed search service has been included, which is more robust than the previous search service that used the built-in Dublin Core-populated database</li>
+ <li>Database support has been extended to include Postgres, which should make all the MySQL-haters happy</li>
+ <li>Fedora may now be deployed via a .war file in an existing servlet container, such as Tomcat, rather than requiring its very own Tomcat server</li>
+ <li>A Lucene- or Zebra-backed search service has been included, which is more robust than the previous search service that used the built-in Dublin Core-populated database</li>
 </ul>
 These are but a few of the enhancements, and I can't wait to put it through its paces when it's released on January 19th.
 

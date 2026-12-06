@@ -5,7 +5,7 @@ wordpress_id: 196
 wordpress_url: https://mike.giarlo.name/blog/?p=196
 date: 2008-12-02 17:25:41 -05:00
 ---
-There must be a better way of viewing pretty-printed JSON from Firefox than this.  (EDIT: Hail, <a href="https://mike.giarlo.name/blog/json-in-firefox/">JSONovich</a>!)
+There must be a better way of viewing pretty-printed JSON from Firefox than this.  (EDIT: Hail, <a href="https://web.archive.org/web/20110102141833/http://lackoftalent.org:80/michael/blog/json-in-firefox/">JSONovich</a>!)
 
 <pre lang="python" line="1">
 #!/usr/bin/env python

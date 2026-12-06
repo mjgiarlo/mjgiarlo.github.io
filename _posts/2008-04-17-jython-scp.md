@@ -5,7 +5,7 @@ wordpress_id: 124
 wordpress_url: https://mike.giarlo.name/blog/?p=124
 date: 2008-04-17 16:08:42 -04:00
 ---
-In spite of some <a href="https://mike.giarlo.name/blog/2008/04/11/jythons-and-javas-and-bears-oh-my/" target="_blank">open questions</a>, I've been making some progress on my Jython-based transport tool.  Right now it's pretty dumb and simple: it copies files to and fro via scp.
+In spite of some <a href="https://mike.giarlo.name/blog/2008/04/11/jythons-and-javas-and-bears-oh-my/" target="_blank">open questions</a>, I've been making some progress on my Jython-based transport tool.  Right now it's pretty bare-bones: it copies files to and fro via scp.
 
 Being a newb at both Java and Jython made finding the right libraries a bit of a challenge, and so I'm posting some code here for folks in the same boat.  It's not particularly pretty due to 1) wanting to get something working very quickly, and 2) weird errors when I try to make things prettier (such as getting rid of the hard-coded bits), but I'll resolve these soon.
 <!--more-->
@@ -45,6 +45,6 @@ public class BiterClient {
     }
 }
 </pre>
-I should note that the passphrase and keyfile are not necessary if you're passing valid username and password credentials in the remote to_ or from_uri (and the server in question supports password auth).  But pubkey auth is useful for our purposes and that's why it's in there.
+I should note that the passphrase and keyfile are not necessary if you're passing valid username and password credentials in the remote to_or from_uri (and the server in question supports password auth).  But pubkey auth is useful for our purposes and that's why it's in there.
 
 Hopefully someone somewhere finds this helpful. :)

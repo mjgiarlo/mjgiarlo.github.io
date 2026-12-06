@@ -11,7 +11,7 @@ It has been a while, hasn't it?  Yes, it has[^1].
 
 Did you try to view an HTTPS/SSL URL in Lynx[^2] again, only to be met, most cruelly, with the following error message?
 
-> $ lynx https://example.org/resource/[^3]
+> `$ lynx https://example.org/resource/`[^3]
 >
 > Alert!: This client does not contain support for HTTPS URLs.
 

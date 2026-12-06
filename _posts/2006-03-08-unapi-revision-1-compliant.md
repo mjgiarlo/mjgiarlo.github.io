@@ -9,17 +9,17 @@ I noticed <a title="dchud's unAPI.info announcement" href="http://onebiglibrary.
 
 Here are the test cases I used:
 <ul>
-	<li><a href="https://mike.giarlo.name/blog/unapi.php" target="_blank">/unapi.php</a>
+ <li>/unapi.php
 <strong>200 Ok</strong></li>
-	<li><a href="https://mike.giarlo.name/blog/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25" target="_blank">/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25</a>
+ <li>/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25
 <strong>300 Multiple Choices</strong></li>
-	<li><a href="https://mike.giarlo.name/blog/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25&format=mods" target="_blank">/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25&format=mods</a>
+ <li>/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25&format=mods
 <strong>200 Ok</strong></li>
-	<li><a href="https://mike.giarlo.name/blog/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25&format=BADFORMAT" target="_blank">/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25&format=BADFORMAT</a>
+ <li>/unapi.php?uri=oai%3Alackoftalent.org%3Atechnosophia%3A25&format=BADFORMAT
 <strong>406 Not Acceptable</strong></li>
-	<li><a href="https://mike.giarlo.name/blog/unapi.php?uri=BADURI&format=mods" target="_blank">/unapi.php?uri=BADURI&format=mods</a>
+ <li>/unapi.php?uri=BADURI&format=mods
 <strong>404 Not Found</strong></li>
-	<li><a href="https://mike.giarlo.name/blog/unapi.php?format=mods" target="_blank">/unapi.php?format=mods</a>
+ <li>/unapi.php?format=mods
 <strong>400 Bad Request</strong></li>
 </ul>
 Woohoo?

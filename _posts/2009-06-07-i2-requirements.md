@@ -5,7 +5,7 @@ wordpress_id: 327
 wordpress_url: https://mike.giarlo.name/blog/?p=327
 date: 2009-06-07 17:14:56 -04:00
 ---
-[<a href="https://mike.giarlo.name/blog/category/niso-i2/">Series</a>]
+[<a href="https://web.archive.org/web/20110916223947/http://lackoftalent.org/michael/blog/category/niso-i2/">Series</a>]
 
 The I2 IR scenario subgroup approached the issue of institutional identifiers in repositories by first brainstorming about the various issues, problems, and sticking points that make identifiers in this space (and elsewhere) such a complex topic.  Folks on the subgroup are repository managers or are otherwise involved with or knowledgeable about the repository space, so the brainstorming exercise yielded a good number of concerns.
 
@@ -16,15 +16,15 @@ I will note here that the subgroup has worked up a draft survey that has just re
 Here is a slightly modified and boiled down version of the concerns and issues the subgroup came up with for a potential institutional identifier standard, which resembles a set of minimum requirements:
 
 <ol>
-	<li>Should be agnostic to type of institution, e.g., libraries, museums, personal collections, historical societies</li>
-	<li>Should handle varying institutional granularity, e.g., institution-level, campus-level, division-level, unit-level</li>
-	<li>Should handle linking among institutions and subordinate units</li>
-	<li>Should express different sorts of relationships among these institutions and units</li>
-	<li>Should relate to existing relevant identifiers and registries</li>
-	<li>Should be globally unique</li>
-	<li>Should be actionable</li>
-	<li>Should enable retrieval of metadata sufficient to identify the institution, which may vary widely by institution</li>
-	<li>Should accommodate changes as institutions come and go and re-organize and be able to relate defunct institutions to new ones</li>
+ <li>Should be agnostic to type of institution, e.g., libraries, museums, personal collections, historical societies</li>
+ <li>Should handle varying institutional granularity, e.g., institution-level, campus-level, division-level, unit-level</li>
+ <li>Should handle linking among institutions and subordinate units</li>
+ <li>Should express different sorts of relationships among these institutions and units</li>
+ <li>Should relate to existing relevant identifiers and registries</li>
+ <li>Should be globally unique</li>
+ <li>Should be actionable</li>
+ <li>Should enable retrieval of metadata sufficient to identify the institution, which may vary widely by institution</li>
+ <li>Should accommodate changes as institutions come and go and re-organize and be able to relate defunct institutions to new ones</li>
 </ol>
 
 I doubt the list is exhaustive; I am almost certain we will uncover all sorts of tangly and esoteric use cases that add requirements.  I expect it.  Why else would we be gathering to discuss the need for an institutional identifier if it were a solved problem or a simple one?[^2]

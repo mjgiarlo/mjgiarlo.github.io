@@ -20,4 +20,4 @@ like a heavy load.
 
 Or does it fade into code?
 
-[^1]: Inspired by Langston Hughes's "<a href="http://www.cswnet.com/~menamc/langston.htm">A Dream Deferred</a>" and a spirited <a href="http://twitter.com/dchud/status/2656720839">conversation</a> in the office today.
+[^1]: A riff on Langston Hughes's "<a href="https://www.poetryfoundation.org/poems/46548/harlem">Harlem</a>" (often called "A Dream Deferred"), a poem about the deferred dreams of Black Americans that deserves to be read on its own terms, prompted by a spirited <a href="http://twitter.com/dchud/status/2656720839">conversation</a> in the office today.

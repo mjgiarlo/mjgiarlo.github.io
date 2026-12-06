@@ -5,10 +5,6 @@ wordpress_id: 56
 wordpress_url: https://mike.giarlo.name/blog/2006/09/11/mission-haiku-or-memetic-conformity/
 date: 2006-09-11 16:52:01 -04:00
 ---
-Public services:
-"Restrooms are over there, sir!"
-Cynical, ain't I?
-
 Repositories,
 institutional or not--
 we fill them with stuff.

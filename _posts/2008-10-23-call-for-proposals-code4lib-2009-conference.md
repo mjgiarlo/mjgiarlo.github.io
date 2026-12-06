@@ -13,12 +13,14 @@ Birkin James Diana, representing the host, Brown University, <a href="http://www
 
 Head over to the Call For Proposals page and submit your idea for a prepared talk. Information about the time-frame, scope, and evaluation process -- as well as the link to the submission form -- can be found at:
 
-http://library.brown.edu/code4libcon09/proposals/
+<a href="http://library.brown.edu/code4libcon09/proposals/">http://library.brown.edu/code4libcon09/proposals/</a>
 
 Some important notes:
+
 - Proposals can be submitted through Sunday November 23 2008.
 - Just like when you vote, use your code4lib username and password.
 - You initially won't be able to edit your proposal(s), but I'll have that implemented in the near future.
+
 </blockquote>
 
 More information on prepared talks from the <a href="http://library.brown.edu/code4libcon09/proposals/info/" target="_blank">proposal page</a>:

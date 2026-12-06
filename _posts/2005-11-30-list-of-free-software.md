@@ -9,7 +9,7 @@ Here's a list of all the free software I'm running on my Windows XP workstation,
 
 <a href="http://www.foundstone.com/knowledge/proddesc/vision.html">Foundstone Vision 1.0</a> (system util)
 <a href="http://www.sysinternals.com/Utilities/ProcessExplorer.html">Process Explorer 9.25</a> (system util)<a href="http://www.microsoft.com/windowsxp/downloads/powertoys/xppowertoys.mspx">
-Microsoft PowerToys XP</a> (OS pimpage)
+Microsoft PowerToys XP</a> (OS tweaks)
 <a href="http://sourceforge.net/projects/notepad-plus/">Notepad++ 3.3</a> (text editor)
 <a href="http://www.cygwin.com/">Cygwin 1.5.18-1</a> (X server / *nix tools)
 <a href="http://filezilla.sourceforge.net/">FileZilla 2.2.17</a> (FTP client)

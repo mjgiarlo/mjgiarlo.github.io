@@ -13,6 +13,6 @@ I'm sure this is a problem with my own attempts at expression rather than a prob
 
 What brought this about was my recent trek down to the Code4Lib conference in Athens, GA, which I must say is beautiful this time of year.  Now if I can only convince myself that there won't be snow to shovel at home, maybe I'll work up the courage to step back on the train.  By any road, I'm really looking forward to the next three days.  The conference program looks awesome, and last year's really set the bar high.
 
-Oh yes, <a href="http://www.butterflysmack.com/blog/" target="_blank">Anjanette Young</a> (Systems Librarian at the University of Washington) and I found a cafe/pub in the College Ave. / Broad St. area that has happy hour from 4pm-9pm.  This may very well be the death of me.
+Oh yes, a fellow attendee and I found a cafe/pub in the College Ave. / Broad St. area that has happy hour from 4pm-9pm.  This may very well be the death of me.
 
-The title of this post has been brought to you by the Society for Meatwad Quotations&trade;.  Those of you who get the reference may be mildly amused.  Those who don't, clearly lead sad and empty lives.
+The title of this post has been brought to you by the Society for Meatwad Quotations&trade;.  Those of you who get the reference may be mildly amused.

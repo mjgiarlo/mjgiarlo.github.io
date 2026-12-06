@@ -1,16 +1,16 @@
 ---
 
-title: Edumacation and a call for ILS abstraction
+title: Education and a call for ILS abstraction
 wordpress_id: 89
 wordpress_url: https://mike.giarlo.name/blog/2007/05/24/edumacation-and-a-call-for-ils-abstraction/
 date: 2007-05-24 01:19:36 -04:00
 ---
 First, I'm stoked to be getting copies of the following books over the course of the next few weeks:
 <ul>
-	<li><a target="_blank" href="http://www.amazon.com/Information-Architecture-World-Wide-Web/dp/0596527349/ref=pd_bbs_sr_2/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-2">Information Architecture for the World Wide Web: Designing Large-Scale Web Sites</a></li>
-	<li><a target="_blank" href="http://www.amazon.com/Ambient-Findability-What-Changes-Become/dp/0596007655/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-1">Ambient Findability: What We Find Changes Who We Become</a></li>
-	<li><a target="_blank" href="http://www.amazon.com/Semantic-Primer-Cooperative-Information-Systems/dp/0262012103/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983530&sr=1-1">A Semantic Web Primer (Cooperative Information Systems)</a></li>
-	<li><a target="_blank" href="http://www.amazon.com/RESTful-Web-Services-Leonard-Richardson/dp/0596529260/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983563&sr=1-1">RESTful Web Services</a></li>
+ <li><a target="_blank" href="http://www.amazon.com/Information-Architecture-World-Wide-Web/dp/0596527349/ref=pd_bbs_sr_2/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-2">Information Architecture for the World Wide Web: Designing Large-Scale Web Sites</a></li>
+ <li><a target="_blank" href="http://www.amazon.com/Ambient-Findability-What-Changes-Become/dp/0596007655/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-1">Ambient Findability: What We Find Changes Who We Become</a></li>
+ <li><a target="_blank" href="http://www.amazon.com/Semantic-Primer-Cooperative-Information-Systems/dp/0262012103/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983530&sr=1-1">A Semantic Web Primer (Cooperative Information Systems)</a></li>
+ <li><a target="_blank" href="http://www.amazon.com/RESTful-Web-Services-Leonard-Richardson/dp/0596529260/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983563&sr=1-1">RESTful Web Services</a></li>
 </ul>
 They reflect pretty clearly the sorts of things that have been on my mind of late.
 
@@ -22,7 +22,6 @@ Also, I saw a very interesting post on Peter Brantley's blog, <a target="_blank"
     * Providing access to highly volatile ILS transaction data, such as circulation status;
     * Supporting ILS-specific patron functions, such as renewing charged-out books;
     * Supporting institution-specific functions, such as requesting the delivery of books from a remote storage facility.
-
 
 The inability to provide such popular functions will inhibit the freedom of libraries to use alternative (frequently more modern) discovery platforms for their catalogs.
 

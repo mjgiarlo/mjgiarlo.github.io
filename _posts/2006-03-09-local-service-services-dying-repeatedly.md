@@ -12,6 +12,7 @@ One of my Windows 2003 servers began exhibiting very strange behavior a few mont
 
 * Some of these services are Windows Time, TCP/IP NetBIOS Helper, Remote Registry, Application Layer Gateway Service, Alerter, Smart Card, SSDP Discovery Service, Universal PnP Device Host, WebClient, and Windows User Mode Driver Framework.Â </blockquote>
 <strong>Solution</strong>
+
 <blockquote>Disable WINEXIT.SCR screensaverÂ within any relevant user accounts, e.g., Default User, All Users, or any service account.Â  You can run a search in regedit for the string "winexit.scr" to turn up all such values and determine which are relevant.Â  The value I needed to delete was in HKEY_USERS/.DEFAULT/Control Panel/Desktop/SCRNSAVE.EXE.</blockquote>
 <strong>Explanation</strong>
 <blockquote>The server in question is to be used for public terminal services, so I intended to use the winexit.scr screensaver as a relatively lightweight, easy way to ensure that users get warned about idle time and subsequently logged off after a preset period of time.Â  There are other ways of accomplishing this, to be sure, but I've always had good experiences with winexit.scr.Â  At any rate, while watching the list of processes in Task Manager, I noticed that about every minute-and-a-half, a winexit.scr process popped up and, more interestingly, was running in the LocalService context.Â  Lightbulb!

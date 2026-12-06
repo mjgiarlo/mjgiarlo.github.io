@@ -8,7 +8,7 @@ Names are important to the extent that being able to talk about things is import
 
 _Ergo_, titles are important.  That's been my line of thinking, at least, as I continue to struggle -- here meant in a light sense, such as "I am struggling with eating this delicious cookie" -- with what precisely it means to have a title with the word "architect" in it.
 
-I say that with a twang of cognitive dissonance, for I know and understand very well [what I do on a daily basis and what I will be doing in the near future](https://mike.giarlo.name/blog/2010/01/my-agenda-for-q1-2010/).  Perhaps then titles are not very important, or I should say, more important than titles is knowing what is expected of you and exceeding those expectations.  Shape your title rather than allowing it to shape you.
+I say that with a twang of cognitive dissonance, for I know and understand very well [what I do on a daily basis and what I will be doing in the near future](/blog/2010/01/13/my-agenda-for-q1-2010/).  Perhaps then titles are not very important, or I should say, more important than titles is knowing what is expected of you and exceeding those expectations.  Shape your title rather than allowing it to shape you.
 
 _Ergo_, maybe titles aren't equally important in all contexts.
 

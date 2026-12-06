@@ -7,7 +7,7 @@ date: 2008-10-29 19:40:43 -04:00
 ---
 [<strong>Update</strong>: Feel free to grab the code via bzr with <code>bzr branch http://lackoftalent.org/bzr/shortcut_converter</code>.]
 
-Here's another entry in the "dumb little scripts that work for me and may or may not be helpful to other folks" department...
+Here's another entry in the "small scripts that work for me and may or may not be helpful to other folks" department...
 
 I use both Windows and Ubuntu at home, gradually transitioning from the former to the latter.  I've accumulated a bunch of Windows URL shortcuts, mostly things I wanted to read once so instead of bookmarking them, I dragged their links to my desktop.  This creates .URL files which are simple little plain-text two-liners.  It turns out that on Ubuntu, and probably similar *nix systems, web shortcuts are also simple little plain-text files.  These files have the .desktop extension (though you won't see the extension by looking at the desktop).
 

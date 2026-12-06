@@ -1,6 +1,6 @@
 ---
 
-title: Stupid terminal tricks
+title: Handy terminal tricks
 wordpress_id: 128
 wordpress_url: https://mike.giarlo.name/blog/?p=128
 date: 2008-06-08 01:19:05 -04:00

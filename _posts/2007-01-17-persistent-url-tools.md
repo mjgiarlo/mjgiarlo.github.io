@@ -5,7 +5,7 @@ wordpress_id: 72
 wordpress_url: https://mike.giarlo.name/blog/2007/01/17/persistent-url-tools/
 date: 2007-01-17 21:25:36 -05:00
 ---
-I've posted a couple <a href="https://mike.giarlo.name/blog/persistent-url-bookmarker/" target="_blank">new tools</a> during the past couple days.  One is an update of <a href="http://www.oclc.org/research/staff/smith.htm" target="_blank">Devon Smith</a>'s <a href="http://purl.org/net/linkpurl" target="_blank">LinkPURL</a> extension for Firefox 2.0.
+I've posted a couple <a href="https://web.archive.org/web/20110114030354/http://lackoftalent.org:80/michael/blog/persistent-url-bookmarker/" target="_blank">new tools</a> during the past couple days.  One is an update of <a href="http://www.oclc.org/research/staff/smith.htm" target="_blank">Devon Smith</a>'s <a href="http://purl.org/net/linkpurl" target="_blank">LinkPURL</a> extension for Firefox 2.0.
 
 The other is an ultra-lightweight Wordpress plugin that embeds a linkpurl link tag for auto-discovery (so bookmarking agents can detect and grab the persistent URL rather than the impersistent URL up in the addressbar).
 

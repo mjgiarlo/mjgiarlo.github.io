@@ -9,12 +9,12 @@ I just noticed <a target="_blank" href="http://inkdroid.org">Ed Summers</a> post
 
 I like this model quite a bit, and I'd be interested in trying to get something similar started up in New Jersey.  We have tons of talented library geeks in our many academic, public, and special libraries, not to mention general geeks whose interests and skill sets intersect with ours.
 
-Why BarCamp?  Don't we have enough meetings and symposiums?  Sure, we're all spread thin.  Our niche would be to bring together the TAG-style dog & pony shows with code sprints and other collaborative development <em>a la</em> the <a target="_blank" href="http://www.access2006.uottawa.ca/?page_id=13">Access Hackfest</a>.  We're looking for a group that will be innovative, collegial, social, practical, and - not to be corny, but - fun-loving.
+Why BarCamp?  Don't we have enough meetings and symposiums?  Sure, we're all spread thin.  Our niche would be to bring together the TAG-style demo sessions with code sprints and other collaborative development <em>a la</em> the <a target="_blank" href="http://www.access2006.uottawa.ca/?page_id=13">Access Hackfest</a>.  We're looking for a group that will be innovative, collegial, social, practical, and - not to be corny, but - fun-loving.
 
 Here's what I envision:
 <ul>
-	<li>A number of very informal get-togethers spread throughout the state in order to foster inclusivity, with a "point person" in each area to report back about the level of interest</li>
-	<li>Rotating event venues, possibly one per "point person" above who would ideally receive institutional support in one form or another</li>
-	<li>Partnerships with other in-state groups to take advantage of cross-pollination without crossing purposes, such as TAG, NJLA's IT section, NJ-ASIS&T, and some student groups from Rutgers SCILS</li>
+ <li>A number of very informal get-togethers spread throughout the state in order to foster inclusivity, with a "point person" in each area to report back about the level of interest</li>
+ <li>Rotating event venues, possibly one per "point person" above who would ideally receive institutional support in one form or another</li>
+ <li>Partnerships with other in-state groups to take advantage of cross-pollination without crossing purposes, such as TAG, NJLA's IT section, NJ-ASIS&T, and some student groups from Rutgers SCILS</li>
 </ul>
 Any of you New Jerseyans interested?  Think it's a waste of time?  Drop a comment or trackback here, or send me e-mail.  I'm very interested in your feedback.

@@ -9,7 +9,7 @@ Internet Explorer likes to throw the "Operation Aborted" error when trying to ho
 
 To fix this in IE, move the DIV block JavaScript code near the bottom of your HTML. Place it right between the terminating BODY tag and the terminating HTML tag. The problem seems to be that IE gets all confused when JavaScript attempts to make modifications to the page -- e.g., sucking down a map from Google -- while still rendering the body HTML. There are a couple other fix options here:
 
-http://www.mapki.com/index.php?title=FAQs#Browser_Problems
+<http://www.mapki.com/index.php?title=FAQs#Browser_Problems>
 
 It is worth noting that this "fix" does not break functionality in Firefox. And, really, who cares about the other browsers? Communists and robots, my friend.
 
