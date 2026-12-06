@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Subset the site's fonts to woff2 in assets/fonts/.
+#
+# Usage: bin/fonts
+# Requires fonttools (installed via mise.toml: `mise install`). Reads
+# Iosevka Custom Term from ~/.local/share/fonts and Roboto from the
+# system font directory; override with IOSEVKA_DIR / ROBOTO_DIR.
+# Re-run only when the font builds change; the woff2 output is committed.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+iosevka_dir="${IOSEVKA_DIR:-$HOME/.local/share/fonts}"
+roboto_dir="${ROBOTO_DIR:-/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF}"
+out="assets/fonts"
+mkdir -p "$out"
+
+# Latin-1, Latin Extended bits, general punctuation, arrows, math minus,
+# the command key, box drawing, geometric shapes, check/cross, euro, TM.
+unicodes='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+2212,U+2215,U+2318,U+2500-257F,U+25A0-25FF,U+2713,U+2715,U+20AC,U+2122'
+
+subset() {
+  pyftsubset "$1" --unicodes="$unicodes" --layout-features='*' \
+    --flavor=woff2 --output-file="$out/$2.woff2"
+  echo "Wrote $out/$2.woff2"
+}
+
+for face in Regular Medium Bold Italic; do
+  subset "$iosevka_dir/IosevkaCustomTerm-$face.ttf" "iosevka-term-${face,,}"
+done
+
+for face in Light Regular Italic Medium Bold; do
+  subset "$roboto_dir/Roboto-$face.ttf" "roboto-${face,,}"
+done
