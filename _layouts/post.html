@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<article class="post wrap wrap--reading" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-header">
+    <p class="post-meta">
+      <a class="post-meta__section" href="{{ '/blog/' | relative_url }}">Blog</a>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y-%m-%d" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{% include reading-time.html content=content %}</span>
+    </p>
+    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+  </header>
+  <div class="prose post-body" itemprop="articleBody">
+    {{ content }}
+  </div>
+  <nav class="post-nav" aria-label="More posts">
+    {%- if page.previous %}
+    <a class="post-nav__link post-nav__link--prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+      <span class="post-nav__label">{% include icon.html name="arrow-left" %}Older</span>
+      <span class="post-nav__title">{{ page.previous.title }}</span>
+    </a>
+    {%- else %}<span class="post-nav__link post-nav__link--empty" aria-hidden="true"></span>{% endif %}
+    <a class="post-nav__archive" href="{{ '/blog/archive/' | relative_url }}#{{ page.date | date: '%Y' }}">Archive</a>
+    {%- if page.next %}
+    <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}" rel="next">
+      <span class="post-nav__label">Newer{% include icon.html name="arrow-right" %}</span>
+      <span class="post-nav__title">{{ page.next.title }}</span>
+    </a>
+    {%- else %}<span class="post-nav__link post-nav__link--empty" aria-hidden="true"></span>{% endif %}
+  </nav>
+</article>

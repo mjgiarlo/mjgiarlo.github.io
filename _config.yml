@@ -1,18 +1,10 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
+# Site settings. The theme ("Daybreak") lives in this repository: see
+# _layouts, _includes, _sass, and assets/. Profile data used by the layouts
+# (role, links, avatar) lives in _data/profile.yml.
 #
 # For technical reasons, this file is *NOT* reloaded automatically when you use
 # 'bundle exec jekyll serve'. If you change this file, please restart the server process.
 
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
 title: Mike Giarlo
 name: Mike Giarlo
 email: mjgiarlo@stanford.edu
@@ -21,15 +13,17 @@ twitter_username: mjgiarlo
 github_username: mjgiarlo
 facebook:
   username: mjgiarlo
-minimal_mistakes_skin: default
-search: true
-search_full_content: true
 url: 'https://mike.giarlo.name'
 repository: 'mjgiarlo/mjgiarlo.github.io'
 
+# Used by jekyll-feed and jekyll-seo-tag.
+author:
+  name: Mike Giarlo
+  email: mjgiarlo@stanford.edu
+  url: 'https://mike.giarlo.name'
+
 # Build settings
 markdown: kramdown
-theme: minimal-mistakes-jekyll
 # Outputting
 permalink: /blog/:year/:month/:day/:title/
 pagination:
@@ -56,73 +50,14 @@ exclude:
   - package.json
   - package-lock.json
 
-# The theme's Sass predates current Dart Sass deprecations; keep build output
-# readable.
 sass:
   quiet_deps: true
 
-# Plugins (previously gems:)
 plugins:
   - jekyll-paginate-v2
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
-  - jemoji
-  - jekyll-include-cache
-
-author:
-  # name: "Mike Giarlo" # comment out to avoid repetition of name in sidebar
-  avatar: "/assets/images/2021_mjgiarlo.jpg"
-  bio: "Mike Giarlo is a coder for libraries"
-  location: 'Seattle, WA, US'
-  links:
-    - label: "Email"
-      icon: "fas fa-fw fa-at"
-      url: "mailto:mjgiarlo@stanford.edu"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      url: "https://twitter.com/mjgiarlo"
-    - label: "Mastodon"
-      icon: "fab fa-fw fa-mastodon"
-      rel: "nofollow noopener noreferrer me"
-      url: "https://code4lib.social/@mjgiarlo"
-    - label: "Bluesky"
-      icon: "fab fa-fw fa-bluesky"
-      url: "https://bsky.app/profile/mjgiarlo.bsky.social"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/mjgiarlo"
-    - label: "Keybase"
-      icon: "fab fa-fw fa-keybase"
-      url: "https://keybase.io/mjgiarlo"
-    - label: "ORCiD"
-      icon: "fab fa-fw fa-orcid"
-      url: "https://orcid.org/0000-0002-2100-6108"
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://www.linkedin.com/in/mjgiarlo"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      url: "https://www.instagram.com/mjgiarlo/"
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook"
-      url: "https://www.facebook.com/mjgiarlo"
-
-
-# footer:
-#   links:
-#     - label: "Email"
-#       icon: "fas fa-fw fa-at"
-#       url: "mailto:michael.giarlo@rutgers.edu"
-#     - label: "Twitter"
-#       icon: "fab fa-fw fa-twitter-square"
-#       url: "https://twitter.com/mjgiarlo"
-#     - label: "GitHub"
-#       icon: "fab fa-fw fa-github"
-#       url: "https://github.com/mjgiarlo"
-#     - label: "LinkedIn"
-#       icon: "fab fa-fw fa-linkedin"
-#       url: "https://www.linkedin.com/in/mjgiarlo"
+  - jekyll-seo-tag
 
 defaults:
   # _posts
@@ -130,29 +65,13 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: false
-      comments: false
-      share: true
-      related: true
-      show_date: true
+      layout: post
   # _pages
   - scope:
       path: "_pages"
       type: pages
     values:
-      layout: single
-      author_profile: true
-      share: true
-      show_date: true
-
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
+      layout: page
 
 social:
   type: Person

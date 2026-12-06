@@ -1,14 +1,15 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
+# Daybreak theme. Only the main Sass file needs front matter; the partials
+# live in _sass/daybreak/.
 ---
 
 @charset "utf-8";
 
-@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
-@import "minimal-mistakes"; // main partials
-
-.page__content {
-  p, li, dl {
-    font-size: 0.8em;
-  }
-}
+@use "daybreak/tokens";
+@use "daybreak/fonts";
+@use "daybreak/base";
+@use "daybreak/chrome";
+@use "daybreak/home";
+@use "daybreak/content";
+@use "daybreak/search";
+@use "daybreak/print";

@@ -59,7 +59,7 @@ December 2009 – September 2015
 
 ### Information Technology Specialist at [The Library of Congress](http://www.loc.gov)
 
-October 2007 – December 2009 <span class="btn btn--warning">2.5-yr. position</span>
+October 2007 – December 2009 <span class="tag">2.5-yr. position</span>
 
 * Designed, developed, and managed the descriptive metadata mapping utility for the World Digital Library project's cataloging application.
 * Coordinated the assembly, packaging, and transfer of digital objects between the World Digital Library cataloging application and exhibit application.
@@ -71,7 +71,7 @@ October 2007 – December 2009 <span class="btn btn--warning">2.5-yr. position</
 
 ### Software Engineering Consultant for [Project Conifer](http://conifer.mcmaster.ca/)
 
-May 2008 – August 2008 <span class="btn btn--info">Freelance</span>
+May 2008 – August 2008 <span class="tag">Freelance</span>
 
 * Developed components of acquisitions and serials modules for the open-source integrated library system Evergreen for Knowledge Ontario's Project Conifer.
 * Worked on a Ruby client for the OpenSRF messaging back-end.
@@ -79,7 +79,7 @@ May 2008 – August 2008 <span class="btn btn--info">Freelance</span>
 
 ### Web Development Consultant for [Western New York Library Resources Council](http://wnylrcwatch.org/)
 
-February 2007 – June 2008 <span class="btn btn--info">Freelance</span>
+February 2007 – June 2008 <span class="tag">Freelance</span>
 
 Designed and developed websites including:
 
@@ -90,13 +90,13 @@ Designed and developed websites including:
 
 ### Web Development Consultant for [Designing Better Libraries](http://dbl.lishost.org/)
 
-January 2007 – Present <span class="btn btn--info">Freelance</span>
+January 2007 – Present <span class="tag">Freelance</span>
 
 * Designed and developed the WordPress-based Designing Better Libraries blog. Continuing to manage, upgrade, and modify the blog as needs arise.
 
 ### Digital Library Applications Programmer at [Princeton University Library](http://library.princeton.edu/)
 
-October 2006 – October 2007 <span class="btn btn--warning">1 yr. position</span>
+October 2006 – October 2007 <span class="tag">1 yr. position</span>
 
 * Developed software and metadata (METS, MODS, EAD, MPEG-21) for digital collections.
 * Led in selection, design, and development of a digital collections repository.
@@ -160,21 +160,21 @@ June 1996 – June 1999
 
 ## Education
 
-<dl class="dl-horizontal">
+<dl class="dates">
 
-<dt><span class="btn btn--danger">May 2006</span></dt>
+<dt><span class="date">May 2006</span></dt>
 
 <dd markdown="span">[Professional Master of Arts in Computational Linguistics](http://compling.washington.edu/) [_Did not complete coursework -- took leave of absence_], College of Arts and Sciences, University of Washington, Seattle, WA, US</dd>
 
-<dt><span class="btn btn--danger">January 2006</span></dt>
+<dt><span class="date">January 2006</span></dt>
 
 <dd markdown="span">Master of Library and Information Science, [School of Communication, Information and Library Studies](http://www.scils.rutgers.edu/), Rutgers, The State University of New Jersey, New Brunswick, NJ, US</dd>
 
-<dt><span class="btn btn--danger">January 1998</span></dt>
+<dt><span class="date">January 1998</span></dt>
 
 <dd markdown="span">Bachelor of Arts in Linguistics and Philosophy, _Magna Cum Laude_ with Departmental Honors, [Henry Rutgers Scholar](http://hrthesis.rutgers.edu/) in Linguistics, Rutgers College, Rutgers, The State University of New Jersey, New Brunswick, NJ, US</dd>
 
-<dt><span class="btn btn--danger">May 1995</span></dt>
+<dt><span class="date">May 1995</span></dt>
 
 <dd markdown="span">Associate of Arts in Liberal Arts, Middlesex County College, Edison, NJ, US</dd>
 
@@ -182,41 +182,41 @@ June 1996 – June 1999
 
 ## Honors and Awards
 
-<dl class="dl-horizontal">
+<dl class="dates">
 
-<dt><span class="btn btn--danger">August 2012</span></dt>
+<dt><span class="date">August 2012</span></dt>
 
 <dd markdown="span">["Academic Architect" Interview](http://stream.it.psu.edu/story4/v2/i1), Penn State IT Stream Magazine</dd>
 
-<dt><span class="btn btn--danger">May 2005</span></dt>
+<dt><span class="date">May 2005</span></dt>
 
 <dd markdown="span">Outstanding Student in Technical Services/Information Systems Award, School of Communication, Information and Library Studies, Master of Library and Information Science program</dd>
 
-<dt><span class="btn btn--danger">April 2005</span></dt>
+<dt><span class="date">April 2005</span></dt>
 
 <dd markdown="span">[Technology Innovation Award](http://www.njla.org/njacrl/techinnov.html) (Honorable mention), New Jersey Library Association, [College and University Section](http://www.njla.org/njacrl/)</dd>
 
-<dt><span class="btn btn--danger">March 2005</span></dt>
+<dt><span class="date">March 2005</span></dt>
 
 <dd markdown="span">Interview, New Jersey Special Libraries Association, [Bulletin](http://units.sla.org/chapter/cnj/Bulletin/current_issue_files/NJSLA3-2005.pdf)</dd>
 
-<dt><span class="btn btn--danger">May 2004</span></dt>
+<dt><span class="date">May 2004</span></dt>
 
 <dd markdown="span">[Merit Award for Creative Use of Electronic Resources](http://units.sla.org/chapter/cuny/news.html#SARC),Upstate New York Special Libraries Association, Student and Academic Relations Committee</dd>
 
-<dt><span class="btn btn--danger">April 2004</span></dt>
+<dt><span class="date">April 2004</span></dt>
 
 <dd markdown="span">Technology Innovation Award, New Jersey Library Association, College and University Section</dd>
 
-<dt><span class="btn btn--danger">December 1997</span></dt>
+<dt><span class="date">December 1997</span></dt>
 
 <dd markdown="span">[Henry Rutgers Scholarship](http://hrthesis.rutgers.edu/), Rutgers College, Rutgers, The State University of New Jersey</dd>
 
-<dt><span class="btn btn--danger">January 1997</span></dt>
+<dt><span class="date">January 1997</span></dt>
 
 <dd markdown="span">[Phi Beta Kappa](http://pbk.org/), Rutgers, The State University of New Jersey</dd>
 
-<dt><span class="btn btn--danger">January 1995</span></dt>
+<dt><span class="date">January 1995</span></dt>
 
 <dd markdown="span">[Phi Theta Kappa](http://ptk.org/), Middlesex County College</dd>
 
@@ -224,45 +224,45 @@ June 1996 – June 1999
 
 ## Professional Memberships
 
-<dl class="dl-horizontal">
+<dl class="dates">
 
-<dt><span class="btn btn--danger">2009 – Present</span></dt>
+<dt><span class="date">2009 – Present</span></dt>
 
 <dd markdown="span">Member, [Information Technology Architects in Academia](http://www.itana.org/) (ITANA)</dd>
 
-<dt><span class="btn btn--danger">2006 – Present</span></dt>
+<dt><span class="date">2006 – Present</span></dt>
 
 <dd markdown="span">Member & Volunteer, [Code4Lib](http://code4lib.org/) (code for libraries)</dd>
 
-<dt><span class="btn btn--danger">2006 – 2007</span></dt>
+<dt><span class="date">2006 – 2007</span></dt>
 
 <dd markdown="span">Member, Library and Information Technology Association</dd>
 
-<dt><span class="btn btn--danger">2005 – 2007</span></dt>
+<dt><span class="date">2005 – 2007</span></dt>
 
 <dd markdown="span">Member, International Association for Social Science Information Service & Technology</dd>
 
-<dt><span class="btn btn--danger">2004 – 2007</span></dt>
+<dt><span class="date">2004 – 2007</span></dt>
 
 <dd markdown="span">Member, American Library Association</dd>
 
-<dt><span class="btn btn--danger">2004 – 2007</span></dt>
+<dt><span class="date">2004 – 2007</span></dt>
 
 <dd markdown="span">Member, New Jersey Library Association [Sections: Information Technologies]</dd>
 
-<dt><span class="btn btn--danger">2004 – 2007</span></dt>
+<dt><span class="date">2004 – 2007</span></dt>
 
 <dd markdown="span">Member, American Society for Information Science and Technology [SIGs: Digital Libraries, Library Technologies]</dd>
 
-<dt><span class="btn btn--danger">2005 – 2006</span></dt>
+<dt><span class="date">2005 – 2006</span></dt>
 
 <dd markdown="span">Member, Association for Computational Linguistics</dd>
 
-<dt><span class="btn btn--danger">2004 – 2006</span></dt>
+<dt><span class="date">2004 – 2006</span></dt>
 
 <dd markdown="span">Member & Webmaster, [Rutgers University Special Libraries Association](http://www.scils.rutgers.edu/~rusla/)</dd>
 
-<dt><span class="btn btn--danger">1999 – 2007</span></dt>
+<dt><span class="date">1999 – 2007</span></dt>
 
 <dd markdown="span">Member & Presenter, VALE-NJ Technology Awareness Group</dd>
 
@@ -270,149 +270,149 @@ June 1996 – June 1999
 
 ## Committees & Working Groups
 
-<dl class="dl-horizontal">
+<dl class="dates">
 
-<dt><span class="btn btn--danger">2025 – Present</span></dt>
+<dt><span class="date">2025 – Present</span></dt>
 
 <dd markdown="span">Board of Directors, [Roper Center for Public Opinion Research](https://ropercenter.cornell.edu/people/board-directors)</dd>
 
-<dt><span class="btn btn--danger">2018 – 2024</span></dt>
+<dt><span class="date">2018 – 2024</span></dt>
 
 <dd markdown="span">Advisory Board, Audiovisual Metadata Platform (AMP)</dd>
 
-<dt><span class="btn btn--danger">2018 – 2020</span></dt>
+<dt><span class="date">2018 – 2020</span></dt>
 
 <dd markdown="span">Advisory Board, Designing a Migration Path: Assessing Barriers Upgrading to Fedora 4.x</dd>
 
-<dt><span class="btn btn--danger">2017 – 2018</span></dt>
+<dt><span class="date">2017 – 2018</span></dt>
 
 <dd markdown="span">Advisory Board, Beyond the Repository</dd>
 
-<dt><span class="btn btn--danger">2016 – 2018</span></dt>
+<dt><span class="date">2016 – 2018</span></dt>
 
 <dd markdown="span">Fedora Leadership Group</dd>
 
-<dt><span class="btn btn--danger">2015 – 2017</span></dt>
+<dt><span class="date">2015 – 2017</span></dt>
 
 <dd markdown="span">Advisory Board, ePADD Phase 2</dd>
 
-<dt><span class="btn btn--danger">2014 – 2018</span></dt>
+<dt><span class="date">2014 – 2018</span></dt>
 
 <dd markdown="span">[Open Repositories](https://www.openrepositories.org/steering-committee/) Steering Committee</dd>
 
-<dt><span class="btn btn--danger">2014 – 2019</span></dt>
+<dt><span class="date">2014 – 2019</span></dt>
 
 <dd markdown="span">[Samvera](https://samvera.org/) (née Hydra) Steering Group</dd>
 
-<dt><span class="btn btn--danger">2016 – 2017</span></dt>
+<dt><span class="date">2016 – 2017</span></dt>
 
 <dd markdown="span">_Co-Facilitator_, Samvera (née Hydra) Architecture Working Group</dd>
 
-<dt><span class="btn btn--danger">2015, 2016, 2019</span></dt>
+<dt><span class="date">2015, 2016, 2019</span></dt>
 
 <dd markdown="span">_Session Chair_, International Conference on Open Repositories</dd>
 
-<dt><span class="btn btn--danger">2010 – 2015</span></dt>
+<dt><span class="date">2010 – 2015</span></dt>
 
 <dd markdown="span">_Associate Member_, Penn State University Library Faculty Organization</dd>
 
-<dt><span class="btn btn--danger">2010 – 2015</span></dt>
+<dt><span class="date">2010 – 2015</span></dt>
 
 <dd markdown="span">Penn State Content Stewardship Council</dd>
 
-<dt><span class="btn btn--danger">2007 – Present</span></dt>
+<dt><span class="date">2007 – Present</span></dt>
 
 <dd markdown="span">Code4Lib Conference Planning Group</dd>
 
-<dt><span class="btn btn--danger">2011 – 2012</span></dt>
+<dt><span class="date">2011 – 2012</span></dt>
 
 <dd markdown="span">Penn State University Data Curation Services Working Group</dd>
 
-<dt><span class="btn btn--danger">2011 – 2013</span></dt>
+<dt><span class="date">2011 – 2013</span></dt>
 
 <dd markdown="span">Penn State University Architectural Review Board</dd>
 
-<dt><span class="btn btn--danger">2010 – 2012</span></dt>
+<dt><span class="date">2010 – 2012</span></dt>
 
 <dd markdown="span">Penn State University Libraries Research Data Management Services Team</dd>
 
-<dt><span class="btn btn--danger">2010 – 2012</span></dt>
+<dt><span class="date">2010 – 2012</span></dt>
 
 <dd markdown="span">MetaArchive Cooperative Preservation Committee</dd>
 
-<dt><span class="btn btn--danger">2010 – 2012</span></dt>
+<dt><span class="date">2010 – 2012</span></dt>
 
 <dd markdown="span">National Digital Stewardship Alliance, Infrastructure Working Group</dd>
 
-<dt><span class="btn btn--danger">2010 – 2011</span></dt>
+<dt><span class="date">2010 – 2011</span></dt>
 
 <dd markdown="span">Penn State University Libraries Next-Generation Discovery Interface RFP Planning & Evaluation Committees</dd>
 
-<dt><span class="btn btn--danger">2008 – 2012</span></dt>
+<dt><span class="date">2008 – 2012</span></dt>
 
 <dd markdown="span">[NISO Institutional Identifiers](http://www.niso.org/workrooms/i2) Working Group, Core Group</dd>
 
-<dt><span class="btn btn--danger">2009</span></dt>
+<dt><span class="date">2009</span></dt>
 
 <dd markdown="span">Library of Congress Repository Development Center Architecture Team</dd>
 
-<dt><span class="btn btn--danger">2009</span></dt>
+<dt><span class="date">2009</span></dt>
 
 <dd markdown="span">Library of Congress Repository Development Center Planning Team</dd>
 
-<dt><span class="btn btn--danger">2009</span></dt>
+<dt><span class="date">2009</span></dt>
 
 <dd markdown="span">Library of Congress [Metadata for Digital Content](http://www.loc.gov/standards/mdc/) Committee</dd>
 
-<dt><span class="btn btn--danger">2008 – 2009</span></dt>
+<dt><span class="date">2008 – 2009</span></dt>
 
 <dd markdown="span">_Co-Chair & Tech Lead_, NISO Institutional Identifiers Working Group, Institutional Repositories Scenario Group</dd>
 
-<dt><span class="btn btn--danger">2006 – 2007</span></dt>
+<dt><span class="date">2006 – 2007</span></dt>
 
 <dd markdown="span">unAPI Specification Development Team</dd>
 
-<dt><span class="btn btn--danger">2006 – 2007</span></dt>
+<dt><span class="date">2006 – 2007</span></dt>
 
 <dd markdown="span">Princeton University Library Digital Library Operations Group</dd>
 
-<dt><span class="btn btn--danger">2005 – 2006</span></dt>
+<dt><span class="date">2005 – 2006</span></dt>
 
 <dd markdown="span">University of Washington Libraries Organization Development and Communications Advisory Committee</dd>
 
-<dt><span class="btn btn--danger">2005 – 2006</span></dt>
+<dt><span class="date">2005 – 2006</span></dt>
 
 <dd markdown="span">University of Washington [Digital Futures Alliance](http://digitalfuturesalliance.org/), Technical Issues Working Group</dd>
 
-<dt><span class="btn btn--danger">2004 – 2007</span></dt>
+<dt><span class="date">2004 – 2007</span></dt>
 
 <dd markdown="span">[Dublin Core Kernel Metadata Working Group](http://dublincore.org/groups/kernel/)</dd>
 
-<dt><span class="btn btn--danger">2003 – 2004</span></dt>
+<dt><span class="date">2003 – 2004</span></dt>
 
 <dd markdown="span">Rutgers University Libraries Archival Storage Selection Team</dd>
 
-<dt><span class="btn btn--danger">2003 – 2005</span></dt>
+<dt><span class="date">2003 – 2005</span></dt>
 
 <dd markdown="span">New Jersey Digital Highway Infrastructure Workgroup</dd>
 
-<dt><span class="btn btn--danger">2002 – 2005</span></dt>
+<dt><span class="date">2002 – 2005</span></dt>
 
 <dd markdown="span">Rutgers University Libraries Repository Implementation Team</dd>
 
-<dt><span class="btn btn--danger">2002 – 2005</span></dt>
+<dt><span class="date">2002 – 2005</span></dt>
 
 <dd markdown="span">Rutgers University Libraries Digital Architecture Working Group</dd>
 
-<dt><span class="btn btn--danger">2001 – 2003</span></dt>
+<dt><span class="date">2001 – 2003</span></dt>
 
 <dd markdown="span">Rutgers University Libraries Web Content Management System Thinktank</dd>
 
-<dt><span class="btn btn--danger">2000 – 2001</span></dt>
+<dt><span class="date">2000 – 2001</span></dt>
 
 <dd markdown="span">Rutgers University Libraries Electronic Journal Development Team</dd>
 
-<dt><span class="btn btn--danger">1999 – 2005</span></dt>
+<dt><span class="date">1999 – 2005</span></dt>
 
 <dd markdown="span">Rutgers University Libraries Personal Computer Working Group</dd>
 

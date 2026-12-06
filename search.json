@@ -1,0 +1,38 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+Search index for the command palette (assets/js/daybreak.js): posts (first
+~300 words), talks, and publications.
+{%- endcomment -%}
+[
+{%- for post in site.posts -%}
+  {
+    "type": "post",
+    "title": {{ post.title | strip_html | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    "text": {{ post.content | strip_html | normalize_whitespace | truncatewords: 300, "…" | jsonify }}
+  },
+{%- endfor -%}
+{%- for t in site.data.talks -%}
+  {%- capture talk_text -%}{{ t.role }}{% if t.with %} ({{ t.with_label | default: "with" }} {{ t.with }}){% endif %}{% if t.event %}, {{ t.event | markdownify | strip_html | strip }}{% endif %}{% if t.location %}, {{ t.location }}{% endif %}{%- endcapture -%}
+  {
+    "type": "talk",
+    "title": {{ t.title | default: t.event | markdownify | strip_html | strip | jsonify }},
+    "url": {{ "/presentations/" | relative_url | append: "#talk-" | append: forloop.rindex | jsonify }},
+    "date": {{ t.date | append: "-01" | date: "%B %Y" | jsonify }},
+    "text": {{ talk_text | normalize_whitespace | jsonify }}
+  },
+{%- endfor -%}
+{%- for p in site.data.publications -%}
+  {
+    "type": "publication",
+    "title": {{ p.title | markdownify | strip_html | strip | jsonify }},
+    "url": {{ "/publications/" | relative_url | append: "#pub-" | append: forloop.rindex | jsonify }},
+    "date": {{ p.year | append: "" | jsonify }},
+    "text": {{ p.authors | append: " " | append: p.venue | markdownify | strip_html | normalize_whitespace | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+<div class="page wrap">
+  <header class="page-header">
+    <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Writing</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="page-lede">All {{ site.posts.size }} posts, {{ years.last.name }}–{{ years.first.name }}, newest first.</p>
+    <nav class="year-jump" aria-label="Years">
+      {%- for year in years %}
+      <a class="chip" href="#{{ year.name }}">{{ year.name }} <span class="chip__count">{{ year.size }}</span></a>
+      {%- endfor %}
+    </nav>
+    {{ content }}
+  </header>
+  {%- for year in years %}
+  <section class="archive-year" id="{{ year.name }}" aria-labelledby="year-{{ year.name }}">
+    <h2 class="archive-year__title" id="year-{{ year.name }}">{{ year.name }} <span class="archive-year__count">{{ year.size }} {% if year.size == 1 %}post{% else %}posts{% endif %}</span></h2>
+    <ol class="archive-list">
+      {%- for post in year.items %}
+      <li class="archive-list__item">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+</div>

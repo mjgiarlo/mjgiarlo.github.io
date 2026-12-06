@@ -1,0 +1,23 @@
+// Self-hosted fonts (assets/fonts, see LICENSE.txt there). Roboto for prose
+// and UI; Iosevka Term for the wordmark, headings, labels, dates, and code.
+
+@mixin face($family, $file, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    src: url("../fonts/#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+@include face("Roboto", "roboto-light", 300);
+@include face("Roboto", "roboto-regular", 400);
+@include face("Roboto", "roboto-italic", 400, italic);
+@include face("Roboto", "roboto-medium", 500);
+@include face("Roboto", "roboto-bold", 700);
+
+@include face("Iosevka Term", "iosevka-term-regular", 400);
+@include face("Iosevka Term", "iosevka-term-italic", 400, italic);
+@include face("Iosevka Term", "iosevka-term-medium", 500);
+@include face("Iosevka Term", "iosevka-term-bold", 700);

@@ -1,0 +1,10 @@
+# The home page "Now" tile.
+- name: Roper Center for Public Opinion Research
+  role: Board of Directors
+  dates: 2025–
+- name: Stanford Digital Repository
+  role: Design, development & maintenance
+  url: https://sdr.library.stanford.edu/
+- name: OCFL Extensions
+  role: Contributor
+  url: https://github.com/OCFL/extensions

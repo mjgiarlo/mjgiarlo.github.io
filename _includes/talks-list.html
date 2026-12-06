@@ -1,0 +1,35 @@
+{%- comment -%}
+Renders _data/talks.yml. Entry ids (talk-N, counted from the oldest) stay
+stable as new talks are added to the top of the file; search.json links to them.
+{%- endcomment -%}
+<!-- data:start -->
+<ol class="entries entries--talks">
+  {%- for t in site.data.talks %}
+  <li class="entry" id="talk-{{ forloop.rindex }}">
+    <time class="date" datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%B %Y" }}</time>
+    <div class="entry__body">
+      {%- if t.title %}
+      <p class="entry__title">{{ t.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- endif %}
+      <p class="entry__meta">
+        <span class="entry__role">{{ t.role | escape }}</span>
+        {%- if t.invited %} <span class="tag">invited</span>{% endif -%}
+        {%- if t.with %} <span class="entry__with">({{ t.with_label | default: "with" }} {{ t.with | escape }})</span>{% endif -%}
+        {%- if t.event %}<span class="sep" aria-hidden="true"> · </span><span class="entry__event">
+          {%- if t.event_url %}<a href="{{ t.event_url }}">{{ t.event | escape }}</a>
+          {%- else %}{{ t.event | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif -%}
+        </span>{% endif -%}
+        {%- if t.location %}<span class="sep" aria-hidden="true"> · </span><span class="entry__location">{{ t.location | escape }}</span>{% endif %}
+      </p>
+      {%- if t.links %}
+      <p class="entry__links">
+        {%- for l in t.links %}
+        <a class="link-pill" href="{{ l.url }}">{{ l.label }}</a>
+        {%- endfor %}
+      </p>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+<!-- data:end -->

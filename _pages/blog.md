@@ -1,13 +1,12 @@
 ---
-author_profile: true
-layout: home
+layout: blog
 title: 'Blog'
 permalink: /blog/
 pagination:
   enabled: true
-  per_page: 5
+  per_page: 10
   limit: 0
   title: 'Blog - Page :num'
 ---
 
-<a href="/blog/archive/">Archive (By Year)</a>
+These posts date from 2005–2012. They are kept as they were, link rot and all.

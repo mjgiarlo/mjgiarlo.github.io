@@ -1,0 +1,25 @@
+{%- comment -%}
+Renders _data/publications.yml. Entry ids (pub-N, counted from the oldest)
+stay stable as new publications are added to the top of the file.
+{%- endcomment -%}
+<!-- data:start -->
+<ol class="entries entries--pubs">
+  {%- for p in site.data.publications %}
+  <li class="entry" id="pub-{{ forloop.rindex }}">
+    <span class="date">{{ p.year }}</span>
+    <div class="entry__body">
+      <p class="entry__title">{{ p.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      <p class="entry__meta">{{ p.authors | escape }}</p>
+      <p class="entry__venue">{{ p.venue | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- if p.links %}
+      <p class="entry__links">
+        {%- for l in p.links %}
+        <a class="link-pill" href="{{ l.url }}">{{ l.label }}</a>
+        {%- endfor %}
+      </p>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+<!-- data:end -->

@@ -1,0 +1,44 @@
+# Profile data used by the Daybreak layouts (home "Hello" tile, footer,
+# "Elsewhere" links, vita print header). Email comes from site.email.
+name: Mike Giarlo
+wordmark: mike.giarlo
+role: Senior Software Engineer & Architect, Stanford University Libraries
+tagline: Mike Giarlo is a coder for libraries
+location: Seattle, WA, US
+avatar: /assets/images/2021_mjgiarlo.jpg
+domain: mike.giarlo.name
+orcid: 0000-0002-2100-6108
+# The career start year for "years in libraries" on the home page.
+libraries_since: 1999
+
+# "Elsewhere" links. `icon` names an SVG in _includes/icon.html. Email and RSS
+# are added by the template (from site.email and /feed.xml).
+links:
+  - label: GitHub
+    icon: github
+    url: https://github.com/mjgiarlo
+  - label: Mastodon
+    icon: mastodon
+    rel: me
+    url: https://code4lib.social/@mjgiarlo
+  - label: Bluesky
+    icon: bluesky
+    url: https://bsky.app/profile/mjgiarlo.bsky.social
+  - label: ORCID
+    icon: orcid
+    url: https://orcid.org/0000-0002-2100-6108
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/mjgiarlo
+  - label: Twitter / X
+    icon: x
+    url: https://twitter.com/mjgiarlo
+  - label: Instagram
+    icon: instagram
+    url: https://www.instagram.com/mjgiarlo/
+  - label: Facebook
+    icon: facebook
+    url: https://www.facebook.com/mjgiarlo
+  - label: Keybase
+    icon: keybase
+    url: https://keybase.io/mjgiarlo

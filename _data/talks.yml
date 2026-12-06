@@ -1,0 +1,375 @@
+# Talks, panels, posters, and workshops, newest first. Rendered on
+# /presentations/, in the home "Latest talks" tile, and in search.json.
+#
+# date:       "YYYY-MM" (sortable; displayed as "Month YYYY")
+# role:       e.g. Presenter, Co-Presenter, Panelist
+# invited:    true for invited talks (optional)
+# with:       co-presenters (optional); with_label overrides the "with" prefix
+# event:      event name; may contain inline Markdown links when only part of
+#             it is linked (then omit event_url)
+# event_url:  link for the whole event name (optional)
+# location:   (optional)
+# title:      talk title (optional); may contain inline Markdown
+# links:      list of {label, url} (optional)
+
+- date: "2024-06"
+  role: Presenter
+  with_label: slides with
+  with: Aaron Collier
+  event: Open Repositories 2024
+  event_url: https://www.openrepositories.org/
+  location: Göteborg, Sweden
+  title: "How to Rebuild a Jumbo Jet at 30,000 Feet: Strategies for Digital Repository Migration"
+  links:
+    - label: Slides
+      url: https://doi.org/10.5281/zenodo.11634259
+
+- date: "2023-03"
+  role: Co-Presenter
+  with: Justin Littman
+  event: Code4Lib 2023 Conference
+  event_url: https://2023.code4lib.org/
+  title: "How to Rebuild a Jumbo Jet at 30,000 Feet: Strategies for Digital Library Migration"
+  links:
+    - label: Abstract
+      url: https://2023.code4lib.org/talks/how-to-rebuild-a-jumbo-jet-at-30-000-feet-strategies-for-digital-library-migration
+
+- date: "2022-05"
+  role: Co-Presenter
+  with: Naomi Dushay
+  event: Code4Lib 2022 Conference
+  event_url: https://2022.code4lib.org/
+  location: virtual
+  title: "Avoiding Unconscious Bias: A Defined Hiring Process"
+  links:
+    - label: Abstract
+      url: https://2022.code4lib.org/talks/Avoiding-Unconscious-Bias-A-Defined-Hiring-Process
+
+- date: "2020-03"
+  role: Co-Presenter
+  with: Aaron Collier
+  event: Code4Lib 2020 Conference
+  event_url: https://2020.code4lib.org/
+  title: "Amplifying Productivity & Joy: Lightweight Tools & Techniques to Help Teams Improve Collaboration & Communication"
+  links:
+    - label: Abstract
+      url: https://2020.code4lib.org/talks/Amplifying-Productivity-Joy-Lightweight-Tools-Techniques-to-Help-Teams-Improve-Collaboration-Communication
+
+- date: "2019-10"
+  role: Co-Presenter
+  with: Justin Coyne
+  event: Samvera Connect 2019
+  location: St. Louis, MO
+  title: "Sustaining a Large-Scale Repository Architecture: Behind the Scenes of the Stanford Digital Repository"
+
+- date: "2019-06"
+  role: Presenter
+  with_label: slides with
+  with: Justin Coyne
+  event: Open Repositories 2019
+  location: Hamburg, Germany
+  title: "Sustaining a Large-Scale Repository Architecture: Behind the Scenes of the Stanford Digital Repository"
+  links:
+    - label: Slides
+      url: https://doi.org/10.5281/zenodo.3554032
+
+- date: "2017-11"
+  role: Co-Presenter
+  with: Julie Rudder and Steven Van Tuyl
+  event: Samvera Connect 2017
+  title: A Vision for Hyrax
+
+- date: "2017-11"
+  role: Co-Presenter
+  with: Hannah Frost
+  event: Samvera Connect 2017
+  title: Hydra-in-a-Box Final Project Update
+
+- date: "2017-07"
+  role: Presenter
+  event: Samvera Virtual Connect 2017
+  title: Hyrax Update
+
+- date: "2017-07"
+  role: Co-Presenter
+  event: Northwest Institutional Repositories User Group 2017
+  title: "Hyrax, Hyku, HyWhat? Update on the Hydra-in-a-Box Repository Project"
+
+- date: "2017-06"
+  role: Co-Presenter
+  event: Open Repositories 2017
+  location: Brisbane, Australia
+  title: "Hyku: A Repository for All Seasons"
+
+- date: "2017-04"
+  role: Panelist
+  with: Melissa Anez, Nick Ruest, and Andrew Woods
+  event: "[Coalition for Networked Information](https://www.cni.org/) Spring 2017 Membership Meeting"
+  location: Albuquerque, NM
+  title: "Sustainability of Community-owned Repository Software: A Call to Action"
+
+- date: "2016-10"
+  role: Co-Presenter
+  with: Hannah Frost
+  event: Hydra Connect 2016
+  title: Hydra-in-a-Box Update
+  links:
+    - label: Slides
+      url: http://bit.ly/hybox-update-hc2016
+
+- date: "2016-06"
+  role: Co-Presenter
+  event: Open Repositories 2016
+  location: Dublin, Ireland
+  title: "A Peek Inside the Box: Technology, Architecture, and Community Engagement to Tame the Hydra"
+
+- date: "2016-06"
+  role: Co-Presenter
+  event: Open Repositories 2016
+  location: Dublin, Ireland
+  title: "Hydra at 30 (Partners): Robust Repository Tooling through Community Collaboration"
+
+- date: "2015-09"
+  role: Co-Presenter
+  event: Hydra Connect 2015
+  location: Minneapolis, MN
+  title: A More Worthwhile Sufia
+
+- date: "2014-06"
+  role: Panelist
+  with: Courtney Mumma, Declan Fleming, Nick Ruest, and Andrew Woods
+  event: Open Repositories 2014
+  location: Helsinki, Finland
+  title: "Building Successful, Open Repository Software Ecosystems: Technology and Community"
+
+- date: "2013-11"
+  role: Panelist
+  event: Digital Library Federation Fall Forum
+  event_url: http://www.diglib.org/forums/2013forum/
+  title: "A Hydra Community Story: What Makes a Successful Digital Library?"
+  links:
+    - label: Abstract
+      url: http://www.diglib.org/forums/2013forum/schedule/69-2/
+
+- date: "2013-11"
+  role: Poster
+  event: Digital Library Federation Fall Forum
+  event_url: http://www.diglib.org/forums/2013forum/
+  title: ScholarSphere and Community
+
+- date: "2013-11"
+  role: Facilitator
+  event: Digital Library Federation Fall Forum
+  event_url: http://www.diglib.org/forums/2013forum/
+  title: ArchivesSpace and Hydra Use Cases Working Session
+  links:
+    - label: Abstract
+      url: http://www.diglib.org/forums/2013forum/schedule/ashhl/
+
+- date: "2013-09"
+  role: Session Lead
+  event: Cultural Heritage Archives Symposium
+  event_url: http://www.loc.gov/folklife/events/culturalheritagearchives/index.html
+  title: Community as Fundamental Strategy for Digital Preservation
+  links:
+    - label: Screencast
+      url: http://www.youtube.com/watch?v=5ImAH_EBCws
+
+- date: "2013-02"
+  role: Co-Presenter
+  event: Code4Lib 2013 Conference
+  title: Architecting ScholarSphere
+  links:
+    - label: Slides
+      url: http://code4lib.org/conference/2013/coughlin-giarlo
+
+- date: "2012-11"
+  role: Panelist
+  title: "[Risk Management Brownbag](http://www.ssri.psu.edu/events/2012/risk-management-brownbag/view) on [ScholarSphere](http://scholarsphere.psu.edu/)"
+
+- date: "2012-11"
+  role: Planner & Presenter
+  event: Digital Library Federation Fall Forum
+  event_url: http://www.diglib.org/forums/2012forum/
+  title: "[CURATEcamp](http://curatecamp.org/) workshop"
+
+- date: "2012-10"
+  role: Moderator
+  event: IT Pro Roundtable
+  event_url: http://technologytraining.psu.edu/taxonomy/term/679
+  title: "[Digital Stewardship: Libraries and Archives vs. the Digital Dark Age](http://technologytraining.psu.edu/node/754)"
+
+- date: "2012-03"
+  role: Program Chair & Poster Presenter
+  event: Research Data Access & Preservation Summit
+  event_url: http://www.asis.org/rdap/
+
+- date: "2011-11"
+  role: Planner & Presenter
+  event: Digital Library Federation Fall Forum
+  event_url: http://www.diglib.org/forums/2011forum/
+  title: "[CURATEcamp Coders + Catalogers](http://curatecamp.org/) workshop"
+
+- date: "2011-08"
+  role: Planner & Presenter
+  event: CURATEcamp 2011
+  event_url: http://curatecamp.org/tags/curatecamp-2011
+  title: Repository Object Version Control, Curation Microservices + Hydra
+
+- date: "2011-06"
+  role: Poster & Lightning Talk
+  event: Open Repositories 2011
+  event_url: https://conferences.tdl.org/or/index.php/OR2011/OR2011main
+  title: "Building a Community of Practice: The Curation Architecture Prototype Services (CAPS) Project at Penn State"
+
+- date: "2011-06"
+  role: Planner & Presenter
+  event: Open Repositories 2011
+  event_url: https://conferences.tdl.org/or/index.php/OR2011/OR2011main
+  title: "[CURATEcamp](http://curatecamp.org/tags/curatecamp-or11) pre-conference"
+
+- date: "2011-03"
+  role: Planner & Moderator
+  event: Research Data Access & Preservation Summit 2011
+  event_url: http://www.asis.org/Conferences/RDAP11/
+  title: Panel on Data Management Plans
+
+- date: "2011-02"
+  role: Planner & Presenter
+  event: Code4Lib 2011
+  event_url: http://code4lib.org/conference/2011
+  title: "[CURATEcamp Hackfest](http://curatecamp.org/tags/curatecamp-hackfest-c4l11) pre-conference"
+
+- date: "2011-01"
+  role: Poster
+  event: Penn State Cyberinfrastructure Day
+  event_url: http://ciday.psu.edu/
+  title: Curation Architecture Prototype Services
+
+- date: "2011-01"
+  role: Presenter
+  event: ALCTS Midwinter Symposium
+  title: "[“Beams and Bytes: Constructing the Future Library, Architectural and Digital Considerations”](http://www.ala.org/ala/mgrps/divs/alcts/confevents/upcoming/ala/mw/byte.cfm)"
+
+- date: "2010-12"
+  role: Planner & Presenter
+  event: International Digital Curation Conference
+  event_url: http://www.dcc.ac.uk/events/conferences/6th-international-digital-curation-conference
+  title: "[CURATEcamp](http://curatecamp.org/tags/idcc-curatecamp-2010) pre-conference"
+
+- date: "2010-08"
+  role: Planner & Presenter
+  event: Curation Technology Camp (CURATEcamp) 2010
+  event_url: http://curatecamp.org/tags/curatecamp-2010
+  title: "“Running Microservices Code”"
+
+- date: "2009-09"
+  role: Presenter
+  event: Pennsylvania State University Libraries
+  title: Surveying the Digital Library Landscape
+  links:
+    - label: Slides
+      url: http://docs.google.com/Present?id=0ARP4fDAaJOdXZGNxajNqcGRfNzRocDZ6NzhkcA
+
+- date: "2009-08"
+  role: Presenter
+  event: University of New Mexico Libraries
+  title: The Future of Digital Librarianship in Academic Libraries
+  links:
+    - label: Slides
+      url: http://docs.google.com/Present?id=0ARP4fDAaJOdXZGNxajNqcGRfNDgyZjg3Y3FmNQ
+
+- date: "2009-04"
+  role: Panelist
+  invited: true
+  event: New Jersey Library Association 2009 Conference
+  event_url: http://www.njla.org/conference/2009/
+  title: Open Source Library System Developments
+  links:
+    - label: Slides
+      url: http://docs.google.com/Present?id=dcqj3jpd_27g9sbxrfm
+
+- date: "2009-02"
+  role: Planner
+  event: Code4Lib 2009 Conference
+  event_url: http://code4lib.org/conference/2009
+  title: "[Linked Data and Libraries Workshop](http://wiki.code4lib.org/index.php/LinkedData)"
+
+- date: "2009-02"
+  role: Co-presenter
+  event: Code4Lib 2009 Conference
+  title: Open Your Repository with a SWORD
+  links:
+    - label: Slides
+      url: http://code4lib.org/files/Open_Up_Your_RepositoryWith_a_SWORD_.pdf
+    - label: Video
+      url: http://www.archive.org/details/Code4lib2009OpenUpYourRepositoryWithASword
+
+- date: "2007-08"
+  role: Presenter
+  invited: true
+  event: "VALE-NJ [Technology Awareness Group](http://meta.montclair.edu/tag.html)"
+  title: "Ruby: Zen and the Art of Application Building"
+  links:
+    - label: Slides
+      url: https://mike.giarlo.name/presentations/ruby-zen/
+
+- date: "2007-04"
+  role: Presenter
+  invited: true
+  event: New Jersey Library Association 2007 Conference
+  event_url: http://www.njla.org/conference/2007/
+  title: "A library revolution: Returning the means of production via service discovery, systems integration, and open standards"
+  links:
+    - label: Transcript
+      url: https://mike.giarlo.name/blog/2007/06/05/njla-2007-talk/
+
+- date: "2006-10"
+  role: Presenter
+  invited: true
+  event: VALE-NJ Technology Awareness Group
+  title: "unAPI: What is it, and why should I care?"
+  links:
+    - label: Slides
+      url: https://mike.giarlo.name/presentations/unapi-tag/
+
+- date: "2005-09"
+  role: Poster Session
+  invited: true
+  event: The Library in Bits and Bytes Symposium
+  title: A Digital Library and Digital Preservation Architecture Based on Fedora
+  links:
+    - label: Slides
+      url: http://www.lib.umd.edu/dcr/events/symposium/jantz_giarlo.html
+
+- date: "2005-04"
+  role: Moderator
+  event: Fedora Users Conference
+  event_url: http://xml.coverpages.org/FedoraUsers2005.html
+  title: Open Issues Panel
+
+- date: "2004-11"
+  role: Speaker
+  invited: true
+  event: New York Technical Services Librarians
+  event_url: http://www.nytsl.org/
+  title: "Highway Building 101: Paving the Way to a State-wide Digital Repository"
+  links:
+    - label: Slides
+      url: https://mike.giarlo.name/presentations/HighwayBuilding101/
+
+- date: "2003-08"
+  role: Presenter
+  event: Rutgers University Libraries Staff Workshop
+  title: Hands-on Introduction to Linux
+
+- date: "2000-01"
+  role: Panelist
+  event: LinuxWorld Conference
+  event_url: http://www.linuxworldexpo.com/
+  title: Linux in Libraries
+
+- date: "2000-01"
+  role: Presenter
+  event: Rutgers University Libraries Staff Workshop
+  title: Netscape and Web Browsing

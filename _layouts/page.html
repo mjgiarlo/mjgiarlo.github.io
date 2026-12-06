@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- comment -%}
+Standard page. Front matter:
+  lede:      optional short intro under the title
+  printable: true adds the "Print / Save as PDF" button and the print-only
+             CV header and footer (see _sass/daybreak/_print.scss)
+{%- endcomment -%}
+<article class="page wrap{% if page.printable %} is-printable{% endif %}">
+  {%- if page.printable %}
+  <header class="print-header print-only">
+    <p class="print-header__name">{{ site.data.profile.name }}</p>
+    <p class="print-header__role">{{ site.data.profile.role }}</p>
+    <p class="print-header__contact">{{ site.data.profile.location }} · {{ site.email }} · {{ site.data.profile.domain }} · ORCID {{ site.data.profile.orcid }}</p>
+  </header>
+  {%- endif %}
+  <header class="page-header">
+    <p class="eyebrow"><span class="dot dot--blue" aria-hidden="true"></span>{{ page.eyebrow | default: site.data.profile.wordmark }}</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.lede %}
+    <p class="page-lede">{{ page.lede | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- endif %}
+    {%- if page.printable %}
+    <p class="page-actions screen-only">
+      <button class="button" type="button" data-print>{% include icon.html name="printer" %}Print / Save as PDF</button>
+    </p>
+    {%- endif %}
+  </header>
+  <div class="prose page-body">
+    {{ content }}
+  </div>
+  {%- if page.printable %}
+  <p class="print-footer print-only">Current version: {{ site.data.profile.domain }}{{ page.url }}</p>
+  {%- endif %}
+  {%- if page.last_modified_at %}
+  <p class="page-updated">Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></p>
+  {%- endif %}
+</article>

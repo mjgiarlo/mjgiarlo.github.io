@@ -1,0 +1,140 @@
+---
+layout: default
+---
+{%- comment -%}
+Bento home page: a 12-column grid of tiles. The "Hello" tile's bio is the
+content of index.md; the other tiles read _data/*.yml and site.posts.
+{%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+{%- assign talks = site.data.talks -%}
+{%- assign pubs = site.data.publications -%}
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" | reverse -%}
+{%- assign max_year = 1 -%}
+{%- for y in years -%}{%- if y.size > max_year -%}{%- assign max_year = y.size -%}{%- endif -%}{%- endfor -%}
+{%- assign first_year = years.first.name -%}
+{%- assign last_year = years.last.name -%}
+<div class="bento wrap">
+  <h1 class="visually-hidden">{{ profile.name }}</h1>
+
+  <section class="tile tile--hello tile--blue" aria-labelledby="tile-hello">
+    <h2 class="tile__label" id="tile-hello"><span class="dot" aria-hidden="true"></span>Hello</h2>
+    <div class="hello">
+      <img class="hello__avatar" src="{{ profile.avatar | relative_url }}" alt="Portrait of {{ profile.name }}" width="400" height="400">
+      <div class="hello__id">
+        <p class="hello__name">{{ profile.name }}</p>
+        <p class="hello__role">{{ profile.role }}</p>
+        <p class="hello__tagline">{{ profile.tagline }}</p>
+        <p class="hello__location"><span class="dot dot--green" aria-hidden="true"></span>{{ profile.location }}</p>
+      </div>
+    </div>
+    <div class="hello__bio">
+      {{ content }}
+    </div>
+    <p class="tile__more"><a href="{{ '/bio/' | relative_url }}">Full bio →</a></p>
+  </section>
+
+  <section class="tile tile--now tile--green" aria-labelledby="tile-now">
+    <h2 class="tile__label" id="tile-now"><span class="dot" aria-hidden="true"></span>Now</h2>
+    <ul class="now-list">
+      {%- for item in site.data.now %}
+      <li>
+        <p class="now-list__name">{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</p>
+        <p class="now-list__role">{{ item.role }}{% if item.dates %} <span class="mono">({{ item.dates }})</span>{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="tile tile--numbers tile--yellow" aria-labelledby="tile-numbers">
+    <h2 class="tile__label" id="tile-numbers"><span class="dot" aria-hidden="true"></span>By the numbers</h2>
+    <dl class="numbers">
+      <div class="numbers__item numbers__item--blue"><dt>Years in libraries</dt><dd>{{ site.time | date: "%Y" | minus: profile.libraries_since }}</dd></div>
+      <div class="numbers__item numbers__item--magenta"><dt>Talks</dt><dd>{{ talks.size }}</dd></div>
+      <div class="numbers__item numbers__item--green"><dt>Publications</dt><dd>{{ pubs.size }}</dd></div>
+      <div class="numbers__item numbers__item--red"><dt>Posts</dt><dd>{{ site.posts.size }}</dd></div>
+      <div class="numbers__item numbers__item--yellow numbers__item--wide"><dt>Blogging</dt><dd>{{ first_year }}–{{ last_year }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="tile tile--writing tile--magenta" aria-labelledby="tile-writing">
+    <h2 class="tile__label" id="tile-writing"><span class="dot" aria-hidden="true"></span>Writing archive</h2>
+    <div class="writing">
+      <figure class="year-chart">
+        <ol class="year-chart__bars">
+          {%- for y in years %}
+          {%- assign pct = y.size | times: 100 | divided_by: max_year %}
+          <li class="year-chart__bar" style="--h: {{ pct }}">
+            <a href="{{ '/blog/archive/' | relative_url }}#{{ y.name }}" aria-label="{{ y.name }}: {{ y.size }} posts">
+              <span class="year-chart__count" aria-hidden="true">{{ y.size }}</span>
+              <span class="year-chart__fill" aria-hidden="true"></span>
+              <span class="year-chart__year" aria-hidden="true">’{{ y.name | slice: 2, 2 }}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ol>
+        <figcaption class="year-chart__caption">Posts per year, {{ first_year }}–{{ last_year }}</figcaption>
+      </figure>
+      {%- comment -%} Long reads: the three longest posts outside the newest two. {%- endcomment -%}
+      {%- assign keyed = "" -%}
+      {%- for post in site.posts offset: 2 -%}
+        {%- assign w = post.content | strip_html | number_of_words | plus: 1000000 -%}
+        {%- assign i = forloop.index0 | plus: 2 -%}
+        {%- assign keyed = keyed | append: w | append: ":" | append: i | append: "," -%}
+      {%- endfor -%}
+      {%- assign long_reads = keyed | split: "," | sort | reverse -%}
+      <div class="writing__lists">
+        <h3 class="mini-label">Latest</h3>
+        <ul class="post-mini">
+          {%- for post in site.posts limit: 2 %}
+          <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        <h3 class="mini-label">Long reads</h3>
+        <ul class="post-mini">
+          {%- for key in long_reads limit: 3 %}
+          {%- assign parts = key | split: ":" %}
+          {%- assign idx = parts[1] | plus: 0 %}
+          {%- assign post = site.posts[idx] %}
+          {%- assign minutes = parts[0] | minus: 1000000 | plus: 100 | divided_by: 200 %}
+          <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="post-mini__note">{{ minutes }} min</span></li>
+          {%- endfor %}
+        </ul>
+        <p class="tile__more"><a href="{{ '/blog/' | relative_url }}">Browse all {{ site.posts.size }} posts →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile tile--talks tile--blue" aria-labelledby="tile-talks">
+    <h2 class="tile__label" id="tile-talks"><span class="dot" aria-hidden="true"></span>Latest talks</h2>
+    <ol class="item-list">
+      {%- for t in talks limit: 5 %}
+      {%- assign talk_title = t.title | default: t.event | markdownify | strip_html | strip %}
+      <li>
+        <time datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%b %Y" }}</time>
+        <a href="{{ '/presentations/' | relative_url }}#talk-{{ talks.size | minus: forloop.index0 }}">{{ talk_title }}</a>
+        <span class="item-list__meta">{{ t.event | markdownify | strip_html | strip }}</span>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="tile__more"><a href="{{ '/presentations/' | relative_url }}">All {{ talks.size }} talks →</a></p>
+  </section>
+
+  <section class="tile tile--pubs tile--red" aria-labelledby="tile-pubs">
+    <h2 class="tile__label" id="tile-pubs"><span class="dot" aria-hidden="true"></span>Publications</h2>
+    <ol class="item-list">
+      {%- for p in pubs limit: 3 %}
+      <li>
+        <time>{{ p.year }}</time>
+        <a href="{{ '/publications/' | relative_url }}#pub-{{ pubs.size | minus: forloop.index0 }}">{{ p.title | markdownify | strip_html | strip }}</a>
+        <span class="item-list__meta">{{ p.venue | markdownify | strip_html | strip }}</span>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="tile__more"><a href="{{ '/publications/' | relative_url }}">All {{ pubs.size }} publications →</a></p>
+  </section>
+
+  <section class="tile tile--elsewhere tile--magenta" aria-labelledby="tile-elsewhere">
+    <h2 class="tile__label" id="tile-elsewhere"><span class="dot" aria-hidden="true"></span>Elsewhere</h2>
+    {% include social-links.html class="social--tile" %}
+  </section>
+</div>

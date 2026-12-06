@@ -1,0 +1,140 @@
+# Publications, newest first. Rendered on /publications/, in the home
+# "Publications" tile, and in search.json.
+#
+# year:     publication year
+# authors:  as cited
+# title:    may contain inline Markdown (e.g. *italics* for a standalone work)
+# venue:    journal, book, or publisher, with volume and pages; inline Markdown
+# links:    list of {label, url} (optional)
+
+- year: 2023
+  authors: Littman, J., Giarlo, M., Mangiafico, P., Wrubel, L., Dushay, N., Collier, A., & Falcone, A.
+  title: Strategies for Digital Library Migration
+  venue: "*Code4Lib Journal, 56*"
+  links:
+    - label: Full-text
+      url: https://journal.code4lib.org/articles/17290
+
+- year: 2022
+  authors: Barron, K., Berger, A., Broadwell, P., Coleman, C., Engel, C., Forzetting, S., Giarlo, M., de Groat, G., Quan, J., Roberts, R.L., Stone, S., & Wingfield, R.
+  title: "*Data Service Charrette Findings: Data for Large Corpus Text Analysis and Model Training*"
+  venue: Stanford Digital Repository
+  links:
+    - label: Full-text
+      url: https://doi.org/10.25740/gx372yv3083
+
+- year: 2019
+  authors: Mangiafico, P., Cramer, T., Wong, V., Giarlo, M., Littman, J., Coyne, J., & Collier, A.
+  title: "RIALTO: A Stanford Research Intelligence System [Poster]"
+  venue: "*F1000Research, 8*, 664"
+  links:
+    - label: Full-text
+      url: https://doi.org/10.7490/f1000research.1116750.1
+
+- year: 2013
+  authors: Giarlo, M.J. & Hswe, P.
+  title: "Community Spotlight: ScholarSphere"
+  venue: "*Digital Library Federation Community Spotlight*"
+  links:
+    - label: Full-text
+      url: http://www.diglib.org/archives/5288
+
+- year: 2013
+  authors: Giarlo, M.J.
+  title: Academic Libraries as Data Quality Hubs
+  venue: "*Journal of Librarianship and Scholarly Communication, 1(3)*"
+  links:
+    - label: Full-text
+      url: http://jlsc-pub.org/jlsc/vol1/iss3/5/
+
+- year: 2012
+  authors: Hswe, P., Giarlo, M.J., Belden, M., Clair, K., Coughlin, D., Klimczyk, L.
+  title: "Building a Community of Curatorial Practice at Penn State: A Case Study"
+  venue: "*Journal of Digital Information, 13(1)*"
+  links:
+    - label: Full-text
+      url: https://journals.tdl.org/jodi/article/view/5874
+
+- year: 2011
+  authors: Hswe, P., Furlough, M.J., Giarlo, M.J., & Martin, M.
+  title: "Responding to the Call to Curate: Digital Curation in Practice at Penn State"
+  venue: "*International Journal of Digital Curation, 6(2)*"
+  links:
+    - label: Full-text
+      url: http://www.ijdc.net/index.php/ijdc/article/view/191
+
+- year: 2009
+  authors: Giarlo, M.J.
+  title: "Institutional Identifiers in Repositories: A Survey Report"
+  venue: "*Information Standards Quarterly, 21(4)*, 25-27"
+  links:
+    - label: Full-text
+      url: http://eprints.rclis.org/archive/00017523/
+
+- year: 2007
+  authors: Barrera, A., Chilana, P., Clarke, K., & Giarlo, M.
+  title: 2007 Code4Lib Conference Report
+  venue: "*Library Hi Tech News, 24(6)*, 4-7"
+  links:
+    - label: Full-text
+      url: http://eprints.rclis.org/archive/00011670/
+    - label: Abstract
+      url: http://dx.doi.org/10.1108/07419050710823247
+
+- year: 2007
+  authors: Jantz, R. & Giarlo, M.J.
+  title: "Digital archiving and preservation: Technologies and processes for a trusted repository"
+  venue: "In W.E. Landis & R.L. Chandler (Eds.), *Archives and the Digital Library*. New York: Haworth Press"
+
+- year: 2007
+  authors: Jantz, R. & Giarlo, M.J.
+  title: "Digital archiving and preservation: Technologies and processes for a trusted repository"
+  venue: "*Journal of Archival Organization, 4(1/2)*, 193-213"
+  links:
+    - label: Abstract
+      url: https://doi.org/10.1300/J201v04n01_10
+
+- year: 2006
+  authors: Giarlo, M.J.
+  title: "The role of skepticism in human-information behavior: A cognitive-affective analysis"
+  venue: "*Library Student Journal, 1*"
+  links:
+    - label: Full-text
+      url: http://www.librarystudentjournal.org/index.php/lsj/article/view/24
+
+- year: 2006
+  authors: Chudnov, D., Binkley, P., Frumkin, J., Giarlo, M.J., Rylander, M., Singer, R., & Summers, E.
+  title: Introducing unAPI
+  venue: "*Ariadne Magazine, 48*"
+  links:
+    - label: Full-text
+      url: http://www.ariadne.ac.uk/issue48/chudnov-et-al/
+
+- year: 2005
+  authors: Jantz, R. & Giarlo, M.J.
+  title: "Digital preservation: Architecture and technology for trusted digital repositories"
+  venue: "*Microform & Imaging Review, 34(3)*, 135-147"
+  links:
+    - label: Abstract
+      url: https://doi.org/10.1515/mfir.2005.135
+
+- year: 2005
+  authors: Jantz, R. & Giarlo, M.J.
+  title: "Digital preservation: Architecture and technology for trusted digital repositories"
+  venue: "*D-Lib Magazine, 11(6)*"
+  links:
+    - label: Full-text
+      url: http://dx.doi.org/10.1045/june2005-jantz
+
+- year: 2001
+  authors: Hancock, B. & Giarlo, M.J.
+  title: "Moving to XML: Latin texts XML conversion project at the Center for Electronic Texts in the Humanities"
+  venue: "*Library Hi Tech, 19(3)*, 257-264"
+  links:
+    - label: Abstract
+      url: http://dx.doi.org/10.1108/07378830110405139
+
+- year: 1998
+  authors: Giarlo, M.J.
+  title: "*Conditions on anaphora: An analysis of SELF across syntactic, semantic, and pragmatic boundaries.*"
+  venue: Henry Rutgers Scholars Program thesis, Rutgers University, New Brunswick, New Jersey, US

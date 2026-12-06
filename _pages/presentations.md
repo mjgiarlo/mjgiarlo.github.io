@@ -1,9 +1,14 @@
 ---
 title: "Presentations"
+eyebrow: "Talks"
 permalink: /presentations/
 date: 2013-12-01 22:23
 last_modified_at: 2026-12-05
 ---
 
-{% comment %}Shared with the printable vita (/vita/print/).{% endcomment %}
-{% include presentations-body.md %}
+{% assign first_talk = site.data.talks | last %}
+{{ site.data.talks.size }} talks, panels, posters, and workshops since {{ first_talk.date | slice: 0, 4 }}.
+{: .page-intro}
+
+{% comment %}The talks live in _data/talks.yml.{% endcomment %}
+{% include talks-list.html %}

@@ -1,0 +1,300 @@
+// Site header (wordmark, nav, search button, theme toggle) and footer.
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: var(--header-h);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  color: var(--strong);
+  font: 700 1.15rem/1 var(--mono);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.wordmark__cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 0.58em;
+  margin-top: 0.18em;
+  border-radius: 2px;
+  background: var(--blue);
+  animation: cursor-blink 1.1s steps(1, end) 4;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.site-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--muted-ink);
+  font: 500 0.875rem/1.3 var(--mono);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.site-nav__link:hover {
+  background: var(--surface);
+  color: var(--strong);
+}
+
+.site-nav__link.is-current {
+  background: color-mix(in srgb, var(--blue) 12%, var(--card));
+  color: var(--blue-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 28%, var(--card));
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted-ink);
+  font: 500 0.85rem/1 var(--mono);
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.search-button:hover {
+  border-color: var(--blue);
+  color: var(--strong);
+}
+
+.search-button__label {
+  min-width: 4.5em;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.icon-button:hover {
+  border-color: var(--blue);
+  color: var(--blue-ink);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+// The toggle needs JavaScript; without it the button is hidden.
+html:not(.js) .theme-toggle {
+  display: none;
+}
+
+.theme-toggle__sun,
+.theme-toggle__moon {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+}
+
+.theme-toggle__moon,
+:root[data-theme="dark"] .theme-toggle__sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__moon {
+  display: grid;
+}
+
+@media (max-width: 759px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .js .nav-toggle {
+    display: inline-grid;
+    order: 3;
+  }
+
+  .site-header__tools {
+    order: 2;
+  }
+
+  // Without JavaScript the nav simply wraps onto its own row.
+  .site-nav {
+    order: 4;
+    flex-basis: 100%;
+  }
+
+  html:not(.js) .site-nav {
+    padding-bottom: 10px;
+  }
+
+  .js .site-nav {
+    display: none;
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+    padding: 4px 0 14px;
+  }
+
+  .js .site-nav.is-open .site-nav__list {
+    flex-direction: column;
+  }
+
+  .js .site-nav.is-open .site-nav__link {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .search-button {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-button__label,
+  .search-button__kbd {
+    display: none;
+  }
+
+  .wordmark {
+    font-size: 1.05rem;
+  }
+}
+
+// Footer
+.site-footer {
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-ink);
+  font-size: 0.85rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 24px 32px;
+}
+
+.site-footer__copy {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--muted-ink);
+}
+
+.site-footer a:hover {
+  color: var(--blue-ink);
+}
+
+// Icon link lists (footer and the "Elsewhere" tile).
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social__link {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--muted-ink);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.social__link:hover {
+  background: var(--surface);
+  color: var(--blue-ink);
+}
+
+.social--tile {
+  gap: 10px;
+}
+
+.social--tile .social__link {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+}
+
+.social--tile .social__link:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.social--tile .icon {
+  width: 22px;
+  height: 22px;
+}

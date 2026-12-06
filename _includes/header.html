@@ -1,0 +1,36 @@
+{%- comment -%}
+Site header: wordmark, primary nav (collapses into a menu below 760px), the
+search button (a plain link to the archive without JavaScript), and the theme
+toggle.
+{%- endcomment -%}
+{%- assign nav = "Blog|/blog/,Vita|/vita/,Talks|/presentations/,Publications|/publications/,Projects|/projects/,About|/bio/" | split: "," -%}
+{%- if page.collection == "posts" -%}{%- assign section = "/blog/" -%}{%- else -%}{%- assign section = page.url -%}{%- endif -%}
+<header class="site-header">
+  <div class="site-header__inner wrap">
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name }}, home">
+      <span class="wordmark__text">{{ site.data.profile.wordmark }}</span><span class="wordmark__cursor" aria-hidden="true"></span>
+    </a>
+    <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      {% include icon.html name="menu" %}<span class="nav-toggle__label">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        {%- for item in nav -%}
+        {%- assign parts = item | split: "|" -%}
+        {%- assign href = parts[1] -%}
+        {%- assign current = false -%}
+        {%- if section == href or section contains href -%}{%- assign current = true -%}{%- endif %}
+        <li><a class="site-nav__link{% if current %} is-current{% endif %}" href="{{ href | relative_url }}"{% if current %} aria-current="{% if page.url == href %}page{% else %}true{% endif %}"{% endif %}>{{ parts[0] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="site-header__tools">
+      <a class="search-button" href="{{ '/blog/archive/' | relative_url }}" data-search-open aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /">
+        {% include icon.html name="search" %}<span class="search-button__label">Search</span><kbd class="search-button__kbd" aria-hidden="true">⌘K</kbd>
+      </a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle>
+        <span class="theme-toggle__sun">{% include icon.html name="sun" %}</span><span class="theme-toggle__moon">{% include icon.html name="moon" %}</span>
+      </button>
+    </div>
+  </div>
+</header>

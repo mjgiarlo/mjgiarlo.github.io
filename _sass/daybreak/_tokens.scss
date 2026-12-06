@@ -1,0 +1,88 @@
+// Daybreak (light) and Nightbreak (dark) palettes.
+//
+// The bright accents are for dots, rules, bars, and tints. Text uses the
+// "-ink" variants (and --muted-ink), which meet WCAG AA (4.5:1) on every
+// background and tile tint they sit on. Re-check contrast if you change them.
+
+@mixin light {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #f0f0f1;
+  --card: #ffffff;
+  --border: #e5e5e6;
+  --line: #e5e5e6;
+  --fg: #383a42;
+  --strong: #202227;
+  --muted: #696c77;
+  --muted-ink: #62646f;
+  --faint: #a0a1a7;
+  --blue: #4078f2;
+  --magenta: #a626a4;
+  --green: #50a14f;
+  --yellow: #c18401;
+  --red: #ca1243;
+  --blue-ink: #3361c4;
+  --magenta-ink: #a626a4;
+  --green-ink: #397238;
+  --yellow-ink: #885d01;
+  --red-ink: #c81242;
+  --tint: 7%;
+  --header-bg: rgb(250 250 250 / 0.86);
+  --shadow: 0 1px 2px rgb(32 34 39 / 0.04), 0 8px 24px rgb(32 34 39 / 0.06);
+  --shadow-lg: 0 24px 64px rgb(32 34 39 / 0.18);
+  --backdrop: rgb(32 34 39 / 0.38);
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #1e2127;
+  --surface: #181a1f;
+  --card: #23272e;
+  --border: #262a31;
+  --line: #2f343c;
+  --fg: #c8ccd4;
+  --strong: #e6e8ec;
+  --muted: #828997;
+  --muted-ink: #a5aab5;
+  --faint: #5c6370;
+  --blue: #6cb6ff;
+  --magenta: #d197e8;
+  --green: #a5d080;
+  --yellow: #ecc48d;
+  --red: #f07178;
+  --blue-ink: #6cb6ff;
+  --magenta-ink: #d197e8;
+  --green-ink: #a5d080;
+  --yellow-ink: #ecc48d;
+  --red-ink: #f39096;
+  --tint: 10%;
+  --header-bg: rgb(30 33 39 / 0.86);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.18);
+  --shadow-lg: 0 24px 64px rgb(0 0 0 / 0.5);
+  --backdrop: rgb(10 11 14 / 0.6);
+}
+
+:root {
+  --sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Iosevka Term", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 14px;
+  --gap: 16px;
+  --pad: clamp(16px, 4vw, 32px);
+  --header-h: 64px;
+}
+
+:root,
+:root[data-theme="light"] {
+  @include light;
+}
+
+:root[data-theme="dark"] {
+  @include dark;
+}
+
+// No JavaScript (so no data-theme): follow the system.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark;
+  }
+}

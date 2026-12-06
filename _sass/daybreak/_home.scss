@@ -1,0 +1,408 @@
+// Bento home page: a 12-column grid of tinted tiles.
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--gap);
+  padding-block: 28px 8px;
+}
+
+.tile {
+  --accent: var(--blue);
+  --ink: var(--blue-ink);
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--card));
+  box-shadow: var(--shadow);
+}
+
+@each $name in blue, magenta, green, yellow, red {
+  .tile--#{$name} {
+    --accent: var(--#{$name});
+    --ink: var(--#{$name}-ink);
+  }
+}
+
+.tile__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font: 500 0.75rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tile__more {
+  margin: auto 0 0;
+  padding-top: 4px;
+  font: 500 0.85rem/1.4 var(--mono);
+}
+
+.tile__more a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tile__more a:hover {
+  text-decoration: underline;
+}
+
+.tile p {
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .tile--hello,
+  .tile--writing,
+  .tile--elsewhere {
+    grid-column: span 12;
+  }
+
+  .tile--now,
+  .tile--numbers,
+  .tile--talks,
+  .tile--pubs {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1040px) {
+  .tile--hello {
+    grid-column: 1 / span 7;
+    grid-row: span 2;
+  }
+
+  .tile--now,
+  .tile--numbers {
+    grid-column: span 5;
+  }
+
+  .tile--writing {
+    grid-column: span 8;
+  }
+
+  .tile--talks {
+    grid-column: span 4;
+  }
+
+  .tile--pubs {
+    grid-column: span 7;
+  }
+
+  .tile--elsewhere {
+    grid-column: span 5;
+  }
+}
+
+// Hello
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hello__avatar {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 45%, var(--card));
+}
+
+.hello__id {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tile .hello__name {
+  margin: 0;
+  color: var(--strong);
+  font: 700 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.hello__role {
+  color: var(--strong);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hello__tagline {
+  color: var(--muted-ink);
+  font-style: italic;
+}
+
+.hello__location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-ink);
+  font: 400 0.85rem/1.4 var(--mono);
+}
+
+.hello__bio {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.hello__bio p + p {
+  margin-top: 0.8em;
+}
+
+@media (max-width: 480px) {
+  .hello {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+// Now
+.now-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.now-list li {
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+}
+
+.now-list__name {
+  color: var(--strong);
+  font-weight: 500;
+}
+
+.now-list__name a {
+  color: var(--strong);
+}
+
+.now-list__role {
+  color: var(--muted-ink);
+  font-size: 0.92rem;
+}
+
+// By the numbers
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.numbers__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.numbers__item--wide {
+  grid-column: 1 / -1;
+}
+
+.numbers dt {
+  color: var(--muted-ink);
+  font: 500 0.7rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.numbers dd {
+  margin: 0;
+  font: 700 2.25rem/1 var(--mono);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@each $name in blue, magenta, green, yellow, red {
+  .numbers__item--#{$name} dd {
+    color: var(--#{$name}-ink);
+  }
+}
+
+// Writing archive: year chart plus latest and long reads
+.writing {
+  display: grid;
+  gap: 22px;
+}
+
+@media (min-width: 760px) {
+  .writing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+.year-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.year-chart__bars {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 190px;
+  margin: 0;
+  padding: 0 0 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.year-chart__bar {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.year-chart__bar a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100%;
+  gap: 4px;
+  color: var(--muted-ink);
+  text-decoration: none;
+}
+
+.year-chart__count,
+.year-chart__year {
+  font: 500 0.72rem/1 var(--mono);
+  text-align: center;
+}
+
+.year-chart__count {
+  color: var(--ink);
+}
+
+.year-chart__fill {
+  height: calc((100% - 2.6rem) * var(--h) / 100);
+  min-height: 4px;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--accent);
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.year-chart__year {
+  order: 3;
+  padding-top: 6px;
+}
+
+.year-chart__bar a:hover .year-chart__fill,
+.year-chart__bar a:focus-visible .year-chart__fill {
+  opacity: 1;
+}
+
+.year-chart__bar a:hover .year-chart__year {
+  color: var(--strong);
+}
+
+.year-chart__caption {
+  color: var(--muted-ink);
+  font: 400 0.78rem/1.4 var(--mono);
+}
+
+.mini-label {
+  margin: 0 0 6px;
+  color: var(--muted-ink);
+  font: 500 0.7rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.post-mini {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.post-mini li {
+  display: grid;
+  gap: 1px;
+  line-height: 1.4;
+}
+
+.post-mini time,
+.post-mini__note {
+  color: var(--muted-ink);
+  font-size: 0.75rem;
+}
+
+.post-mini__note {
+  font-family: var(--mono);
+}
+
+.post-mini a,
+.item-list a {
+  color: var(--strong);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.post-mini a:hover,
+.item-list a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.writing__lists {
+  display: flex;
+  flex-direction: column;
+}
+
+// Latest talks and publications
+.item-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-list li {
+  display: grid;
+  gap: 2px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.item-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.item-list time {
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.item-list__meta {
+  color: var(--muted-ink);
+  font-size: 0.85rem;
+}
