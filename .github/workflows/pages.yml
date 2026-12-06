@@ -12,6 +12,14 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Lint Markdown (config in .markdownlint-cli2.yaml)
+        uses: DavidAnson/markdownlint-cli2-action@v25
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -28,12 +36,14 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Check internal links, images, and scripts
+        run: bin/proof
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [lint, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write

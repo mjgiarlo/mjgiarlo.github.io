@@ -1,0 +1,28 @@
+# Weekly check of external links. Link rot is expected on an old blog, so this
+# reports problems without blocking deploys.
+name: External links
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Ruby (version from mise.toml)
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Check external links
+        run: bin/proof --external

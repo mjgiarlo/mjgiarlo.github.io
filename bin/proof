@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Check the built site (_site) with html-proofer.
+#
+# Usage: bin/proof             # internal links, images, and scripts only
+#        bin/proof --external  # also check external links (slow; run weekly)
+#
+# Build first: JEKYLL_ENV=production bundle exec jekyll build
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+args=(
+  --no-enforce-https
+  # Treat absolute links to this site as internal links.
+  --swap-urls '^https?\://mike\.giarlo\.name:'
+  # Archived slide decks and pages from the old site, kept as-is.
+  --ignore-files '/_site\/presentations\/[^\/]+\/.*/,/_site\/assets\/(foaf|c4l-2k[78])\.html/'
+)
+
+if [[ "${1:-}" == "--external" ]]; then
+  args+=(
+    --only-4xx
+    --typhoeus '{"followlocation":true,"connecttimeout":10,"timeout":30}'
+    --hydra '{"max_concurrency":20}'
+  )
+else
+  args+=(--disable-external)
+fi
+
+exec bundle exec htmlproofer "${args[@]}" _site

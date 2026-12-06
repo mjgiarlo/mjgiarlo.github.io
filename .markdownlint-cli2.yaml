@@ -1,0 +1,25 @@
+# markdownlint-cli2 configuration: https://github.com/DavidAnson/markdownlint-cli2
+config:
+  # Prose is not hard-wrapped.
+  MD013: false
+  # Posts imported from Octopress and WordPress, and the vita-style pages, use
+  # inline HTML deliberately.
+  MD033: false
+  # The layout renders the front matter title as the page heading.
+  MD041: false
+  MD025:
+    front_matter_title: ""
+  # Misses kramdown footnote references inside blockquotes and HTML, and its
+  # autofix deletes the "unused" footnote definitions.
+  MD053: false
+
+globs:
+  - "index.md"
+  - "_includes/**/*.md"
+  - "_pages/**/*.md"
+  - "_posts/**/*.md"
+
+ignores:
+  - "_site/**"
+  - "vendor/**"
+  - "node_modules/**"
