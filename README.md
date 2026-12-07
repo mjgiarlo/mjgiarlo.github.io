@@ -1,28 +1,37 @@
-# TODOs
+# mike.giarlo.name
 
-* ~~Configure site~~
-* ~~Migrate content over from mike.giarlo.name: batsov.com/articles/2018/11/05/migrating-from-octopress-to-jekyll~~
-* ~~Reduce size of font on splash page~~
-* ~~Work through MM quickstart~~
-* ~~Draft new blurb and bio~~
-* ~~Fix fontawesome email icons in sidebar and footer~~
-* ~~Fix page layouts and consider moving to _pages framework and to markdown~~
-* ~~Fix pagination warning~~
-* ~~Import Penn State diglib blog posts~~
-* ~~Check for dead links in pages and posts~~
-  * ~~lackoftalent.org~~
-  * ~~psu.edu~~
-  * ~~archive.org~~
-  * ~~/michael/~~
-* ~~Check image links in microservices post~~
-* ~~Replace old-style footnotes with kramdown footnotes~~
-* Review blog posts for editorial improvements
-* Update vita
-* Update presentations
-* Update publications
-* Update projects
-* Add new GitHub Action for linting/CI (html-proofer)
-  * E.g., https://mrpowerscripts.com/github-pages-circleci-jekyll-paginate-v2/
-  * Also, markdown linter? (see https://github.com/emmahsax/emmahsax.github.io/blob/db02643aa797b3f71ef548c27842f7c8c43fe821/.github/workflows/main.yml)
-* Update to Jekyll 4?
-  * https://jekyllrb.com/docs/upgrading/3-to-4/
+Source for [mike.giarlo.name](https://mike.giarlo.name/): my blog (mostly 2005–2012), vita, talks, publications, and projects. It's a Jekyll 4 site with a custom theme, Daybreak, built and deployed to GitHub Pages by GitHub Actions.
+
+## Local development
+
+Ruby is pinned in `mise.toml`, and gems in `Gemfile.lock`.
+
+```bash
+mise install
+mise exec -- bundle install
+mise exec -- bundle exec jekyll serve            # http://localhost:4000
+mise exec -- bundle exec jekyll serve --drafts   # include _drafts/
+```
+
+## Checks
+
+CI runs the first three on every pull request and before every deploy.
+
+```bash
+JEKYLL_ENV=production mise exec -- bundle exec jekyll build
+mise exec -- bin/proof              # internal links, images, and scripts
+npx markdownlint-cli2               # config in .markdownlint-cli2.yaml
+mise exec -- bin/proof --external   # external links (slow; CI runs it weekly and doesn't block on it)
+mise exec -- bin/contrast           # WCAG contrast of the theme's color tokens
+```
+
+## Deploying
+
+Pushing to `main` builds the site and deploys it (`.github/workflows/pages.yml`). Pull requests build and run the checks but don't deploy.
+
+## Notes
+
+- Post URLs are `/blog/:year/:month/:day/:title/`, dated in `America/Los_Angeles`. Keep existing URLs stable; if a date has to change, set `permalink` in the post's front matter.
+- Dead links in old posts point to Wayback Machine snapshots taken near the post's date, rather than being removed.
+- Fonts (Roboto and a custom Iosevka build) are self-hosted in `assets/fonts/`. `bin/fonts` regenerates them; the output is committed.
+- The vita has print styles; use the browser's print dialog for a PDF. Don't add a mailing address or phone number to anything here.
