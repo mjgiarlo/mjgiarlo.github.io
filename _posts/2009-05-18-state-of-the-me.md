@@ -11,7 +11,7 @@ That's not entirely true; I did plenty of writing:
 
 I wrote <a href="http://www.wdl.org/">code</a>.  After a year of working on the World Digital Library project at <a href="http://loc.gov/">$MPOW</a>, we went live on April 21st.  The last few weeks were very busy for the development team, but I did find a few moments to breathe and blink.
 
-I wrote <a href="http://identi.ca/mjgiarlo">microblog</a> <a href="http://twitter.com/mjgiarlo">updates</a>.  After months of trying to figure out what microblogging is all about[^2], it found its way into my daily routine.  When time is short or thoughts arise fast and fuzzy, microblogging is a useful public scratchpad.
+I wrote <a href="https://web.archive.org/web/20090430092208/http://identi.ca/mjgiarlo">microblog</a> <a href="http://twitter.com/mjgiarlo">updates</a>.  After months of trying to figure out what microblogging is all about[^2], it found its way into my daily routine.  When time is short or thoughts arise fast and fuzzy, microblogging is a useful public scratchpad.
 
 I wrote slides.  The kind folks over at the College and University Section of the New Jersey Library Association invited me to be a panelist at the <a href="http://njla.pbworks.com/Conference+2009">2009 NJLA conference</a>.  The panel addressed recentish developments in open source integrated library systems.  I spoke about the <a href="http://evergreen-ils.org/">Evergreen ILS</a>[^3] and my co-panelists spoke about <a href="http://koha.org/">Koha</a> and the <a href="http://oleproject.org/">Open Library Environment Project</a>.
 

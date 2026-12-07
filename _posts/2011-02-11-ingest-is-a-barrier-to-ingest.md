@@ -6,7 +6,7 @@ Last week I attended the latest iteration of one of my favorite conferences, [Co
 
 A group gathered to discuss digital forensics, specifically in the context of forensics work done pre-ingest.  I've heard other folks talk about pre-ingest processes and so I wondered aloud: what does it say about our repositories, and the ingest process, that we do so much pre-ingest?  The consensus was that the ingest process is frequently expensive.  A subgroup split off to explore this.
 
-The ingest process is a topic I'm keenly interested in since we (Penn State's [digital stewardship program](http://stewardship.psu.edu/)) are in the middle of building a prototype ingest application ("[CAPS](http://github.com/DanCoughlin/caps)").  If we can learn some lessons from our peers about how to make ingest easier and faster, the timing is right to build on these lessons and make novel, more interesting mistakes rather than boring, well-known ones.
+The ingest process is a topic I'm keenly interested in since we (Penn State's [digital stewardship program](http://stewardship.psu.edu/)) are in the middle of building a prototype ingest application ("[CAPS](https://web.archive.org/web/20180611020018/http://github.com/DanCoughlin/caps)").  If we can learn some lessons from our peers about how to make ingest easier and faster, the timing is right to build on these lessons and make novel, more interesting mistakes rather than boring, well-known ones.
 
 Here are the barriers to ingest that were identified:
 

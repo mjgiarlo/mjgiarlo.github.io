@@ -2,7 +2,7 @@
 title: "Digital curation community"
 date: 2010-06-24 21:44:05 -05:00
 ---
-I wrote [before](/blog/2010/04/06/braindump-for-q2-2010/) about a potential [curation technology unconference](http://groups.google.com/group/digital-curation/web/curation-technology-sig) which has been dubbed CURATEcamp 2010.  Not in my wildest dreams could I have imagined just how receptive folks have been to the idea.
+I wrote [before](/blog/2010/04/06/braindump-for-q2-2010/) about a potential [curation technology unconference](https://web.archive.org/web/20100619142712/http://groups.google.com/group/digital-curation/web/curation-technology-sig) which has been dubbed CURATEcamp 2010.  Not in my wildest dreams could I have imagined just how receptive folks have been to the idea.
 
 An _ad hoc_ planning team -- consisting of folks from Penn State, the California Digital Library, the University of California-San Diego, and the Library of Congress -- has been hard at work bringing this idea to life.  On June 15th, [we](http://groups.google.com/group/digital-curation/msg/be42ea348491ff6b) [announced](http://twitter.com/mjgiarlo/status/16244857753) on that registration for the event opened.  Eight days later, we [announced](http://twitter.com/mjgiarlo/status/16875193143) that all seventy-five slots had been filled.  Fret not, though; you can still be added to a [waitlist](http://curatecamp2010.eventbrite.com/).
 
@@ -10,9 +10,9 @@ The camp is now yours, digital curation community -- let's see what you've got.
 
 CURATEcamp 2010 is but one of many events within our community.  I'd like to highlight some others.
 
-* Delphine Khanna (UPenn) and Stephen Abrams (CDL) have planned a [microservices BOF session](http://groups.google.com/group/digital-curation/msg/2a6f6464bea38ea7) at [Open Repositories 2010](http://or2010.fecyt.es/publico/Home/index.aspx).  It will focus on discussion of community around curation microservices.
+* Delphine Khanna (UPenn) and Stephen Abrams (CDL) have planned a [microservices BOF session](http://groups.google.com/group/digital-curation/msg/2a6f6464bea38ea7) at [Open Repositories 2010](https://web.archive.org/web/20100122055929/http://or2010.fecyt.es/publico/Home/index.aspx).  It will focus on discussion of community around curation microservices.
 * [Peter Van Garderen](http://twitter.com/pjvangarderen) has [proposed](http://groups.google.com/group/digital-curation/msg/e40d43baa13c5cdd) a microservices BOF at [iPRES 2010](http://www.ifs.tuwien.ac.at/dp/ipres2010/).
-* Delphine Khanna has [proposed](http://groups.google.com/group/digital-curation/msg/cf2b36dd10d51f3f) a pre- or post-conference session on curation microservices for the [DLF Fall Forum](http://www.diglib.org/forums.htm) this November.
+* Delphine Khanna has [proposed](http://groups.google.com/group/digital-curation/msg/cf2b36dd10d51f3f) a pre- or post-conference session on curation microservices for the [DLF Fall Forum](https://web.archive.org/web/20100707040715/http://www.diglib.org/forums.htm) this November.
 * [Patricia Hswe](http://twitter.com/pmhswe), [Declan Fleming](http://twitter.com/declan), and I have had a workshop proposal [accepted](http://groups.google.com/group/digital-curation/msg/3bfd70ea2812bce5) for [IDCC10](http://www.dcc.ac.uk/events/conferences/6th-international-digital-curation-conference), and the provisional name for this workshop, a full-day unconference, is CURATEcamp II.
 
 Whereas CURATEcamp 2010 focuses on the curation microservices approach, CURATEcamp II is a bit more general.

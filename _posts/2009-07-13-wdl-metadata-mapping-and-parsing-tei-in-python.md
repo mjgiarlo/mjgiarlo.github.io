@@ -9,11 +9,11 @@ date: 2009-07-13 18:27:46 -04:00
 
 Early on in the effort to develop the first public version of the World Digital Library <a href="http://www.wdl.org/">web application</a>, we developed a (non-public) Django-based cataloging application where Library of Congress catalogers could manage metadata for WDL items.  Management in this sense includes creation of records, editing of records, versioning of edits, mapping of source records, and some light workflow for assignment of records to individual catalogers and for hooking into translation processes[^1].
 
-I worked primarily on the source record mapping tools.  They take a number of formats as input and are called by the cataloging application to map metadata from these formats into the WDL domain model.  Several though not all of which are XML-based, and thus easily dealt with in Python, via the <a href="http://codespeak.net/lxml/api.html">etree module in the lxml package</a>.
+I worked primarily on the source record mapping tools.  They take a number of formats as input and are called by the cataloging application to map metadata from these formats into the WDL domain model.  Several though not all of which are XML-based, and thus easily dealt with in Python, via the <a href="https://web.archive.org/web/20090414094910/http://codespeak.net/lxml/api.html">etree module in the lxml package</a>.
 
 <a href="http://onebiglibrary.net/">Dan</a> recently kicked off a new R&D project for evaluating (any) metadata against any number of metadata profiles, mapping into a generic data dictionary, the goal being to determine how feasible it would be to develop a toolset for aiding remediation of metadata across any number of digital collections.  I have been working on this project with Dan, and got started by seeing how generalizable the WDL metadata mapping tools are.  Turns out they're fairly generalizable once you tweak the various format-specific mapping rules to map into the generic data dictionary model rather than the WDL model (around 15 elements, and somewhere between Dublin Core and MODS in terms of specificity but flatly structured like DC).
 
-Some of the test data I am working with now, that has nothing to do with WDL, is SGML-based <a href="http://quod.lib.umich.edu/t/tei/">TEI 2</a> markup.  The closest I worked with on WDL was <a href="http://www.tei-c.org/release/doc/tei-p5-doc/html/MS.html">TEI P5 for manuscript description</a> which is serialized in XML.  Turns out my TEI mapping rules from before blew up on this TEI 2 stuff, as lxml.etree (naturally) wasn't digging the non-XML input.  I googled around a bit for how best to parse TEI (or any SGML) in Python and then discovered it's actually simple as pie.
+Some of the test data I am working with now, that has nothing to do with WDL, is SGML-based <a href="http://quod.lib.umich.edu/t/tei/">TEI 2</a> markup.  The closest I worked with on WDL was <a href="https://web.archive.org/web/20090417225151/http://www.tei-c.org/release/doc/tei-p5-doc/html/MS.html">TEI P5 for manuscript description</a> which is serialized in XML.  Turns out my TEI mapping rules from before blew up on this TEI 2 stuff, as lxml.etree (naturally) wasn't digging the non-XML input.  I googled around a bit for how best to parse TEI (or any SGML) in Python and then discovered it's actually simple as pie.
 
 <h2>Code</h2>
 
@@ -25,7 +25,7 @@ If you've got the <a href="http://www.crummy.com/software/BeautifulSoup/">Beauti
 u'[Memorandum to Dr. Botkin]: a machine readable transcription.'
 </pre>
 
-If not, the <a href="http://codespeak.net/lxml/lxmlhtml.html">lxml.html</a> module works too:
+If not, the <a href="https://web.archive.org/web/20090426135511/http://codespeak.net/lxml/lxmlhtml.html">lxml.html</a> module works too:
 <pre lang="python">
 >>> from lxml import html
 >>> h = html.parse(open('foo.sgm'))

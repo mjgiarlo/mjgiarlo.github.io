@@ -5,7 +5,7 @@ wordpress_id: 26
 wordpress_url: https://mike.giarlo.name/blog/2006/03/06/the-role-of-skepticism-in-human-information-behavior-a-cognitive-affective-analysis/
 date: 2006-03-06 23:35:47 -05:00
 ---
-<strong>NOTE:</strong> This article has been revised and published in the <a href="http://informatics.buffalo.edu/org/lsj/articles/giarlo_2006_9_role.html" target="_blank">Library Student Journal</a>.
+<strong>NOTE:</strong> This article has been revised and published in the <a href="https://web.archive.org/web/20080302053649/http://informatics.buffalo.edu/org/lsj/articles/giarlo_2006_9_role.html" target="_blank">Library Student Journal</a>.
 <blockquote>
 Even a cursory review of social science literature reveals a wealth of research into the role that skepticism plays in the forms of information behavior studied within communication, consumer psychology, education, journalism and media studies, and public policy, to name only a handful of disciplines. In much of this research, the effects of skepticism are found to be strong and numerous, and yet it seems that skepticism has not been studied to a great extent within the body of human-information behavior research. The goals of this paper are two-fold: the first being to establish skepticism as a factor which ought to be considered in cognitive-affective models of human-information behavior, via a large-scale overview of social science research; and the second being to show that a rational form of skepticism is a healthy trait to cultivate among information-seekers.
 

@@ -14,7 +14,7 @@ First, I'm stoked to be getting copies of the following books over the course of
 </ul>
 They reflect pretty clearly the sorts of things that have been on my mind of late.
 
-Also, I saw a very interesting post on Peter Brantley's blog, <a target="_blank" href="http://blogs.lib.berkeley.edu/shimenawa.php/2007/05/23/ils_abstraction_api">Shimenawa</a>, and I thought it was important enough to share verbatim:
+Also, I saw a very interesting post on Peter Brantley's blog, <a target="_blank" href="https://web.archive.org/web/20070712104050/http://blogs.lib.berkeley.edu/shimenawa.php/2007/05/23/ils_abstraction_api">Shimenawa</a>, and I thought it was important enough to share verbatim:
 
 <blockquote>There is considerable ferment these days in the library community about the shortcomings of the current generation of OPAC systems. A number of libraries are investigating replacement discovery systems divorced from their Integrated Library Systems (ILS), and a few have already implemented alternatives. Replacing an integrated OPAC with an external generalized discovery system raises some difficulties, however, as OPACs provide functions beyond simple bibliographic discovery. Among the areas of difficulty are:
 

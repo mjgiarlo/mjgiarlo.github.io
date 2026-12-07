@@ -9,4 +9,4 @@ Here is a link describing how one might use ASR -- the new term for Emergency Re
 
 Of particular note is how to use ASR when a server does not have a floppy drive, a predicament I now find myself in.
 
-<http://hacks.oreilly.com/pub/h/1196>
+<https://web.archive.org/web/20051125232021/http://hacks.oreilly.com/pub/h/1196>

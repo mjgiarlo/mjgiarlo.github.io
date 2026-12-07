@@ -7,7 +7,7 @@ date: 2007-08-16 20:05:42 -04:00
 ---
 <h2>1. Ruby</h2>
 
-I gave a little talk on Ruby at today's <a href="http://meta.montclair.edu/tag.html" target="_blank">VALE-NJ Technology Awareness Group</a> meeting, and so I'm using my <a href="/presentations/ruby-zen/" target="_blank">slides</a> to finally kick off this vaporseries.
+I gave a little talk on Ruby at today's <a href="https://web.archive.org/web/20061209143143/http://meta.montclair.edu/tag.html" target="_blank">VALE-NJ Technology Awareness Group</a> meeting, and so I'm using my <a href="/presentations/ruby-zen/" target="_blank">slides</a> to finally kick off this vaporseries.
 
 <small>[The slides were embedded here as Flash; you can still <a href="/presentations/ruby-zen/">view the slides</a>.]</small>
 

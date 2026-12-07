@@ -5,9 +5,9 @@ wordpress_id: 277
 wordpress_url: https://mike.giarlo.name/blog/?p=277
 date: 2009-01-29 01:15:43 -05:00
 ---
-<a href="http://lackoftalent.org/music/2009/"><img class="alignleft" src="/assets/images/blog/burlap_overseas_thumb.jpg" alt="Lack of Talent :: The Burlap Overseas" /></a>
+<a href="https://web.archive.org/web/20090214122311/http://lackoftalent.org/music/2009/"><img class="alignleft" src="/assets/images/blog/burlap_overseas_thumb.jpg" alt="Lack of Talent :: The Burlap Overseas" /></a>
 
-Lack of Talent, its hour come round at last, slouches towards <a href="http://lackoftalent.org/music/2009/">podcastdom</a> to be born.
+Lack of Talent, its hour come round at last, slouches towards <a href="https://web.archive.org/web/20090214122311/http://lackoftalent.org/music/2009/">podcastdom</a> to be born.
 
 It's late and I'm tired, so here's the skinny: at the beginning of the year I ambitiously[^1] resolved to record one song per month.  Instead I've serendipitously turned up the LOT recording sessions from July 2005, which we call the Burlap Overseas, and which I never really went through.  Now that stuff is backed up six ways from Sunday[^2] and I owe it to my fellow Lack of Talenteers to go through all these hours of raw audio and pick out some interesting bits so we have something to build on the next time we get together[^3].
 

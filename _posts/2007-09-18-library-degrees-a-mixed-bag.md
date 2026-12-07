@@ -5,7 +5,7 @@ wordpress_id: 103
 wordpress_url: https://mike.giarlo.name/blog/2007/09/18/library-degrees-a-mixed-bag/
 date: 2007-09-18 11:04:38 -04:00
 ---
-Nicole Engard has posted the <a href="http://www.web2learning.net/archives/1212" target="_blank">results of her library school survey</a>.  She writes,
+Nicole Engard has posted the <a href="https://web.archive.org/web/20071008161101/http://www.web2learning.net/archives/1212" target="_blank">results of her library school survey</a>.  She writes,
 <blockquote>Why aren’t we all required to learn a bit of the basics from each area of the library? All schools should require an intro to reference/research, intro to cataloging, collection development, library automation, management, and systems class - that gives students a feel for each area of the library allowing them to decide where they want to go. Then after giving a grounding throw in some practical experience.</blockquote>
 
 I agree with her in principle that a core curriculum is helpful in preparing library school students for librarianship.  After all, what's wrong with subjecting a future cataloger (or reference librarian, or subject selector, or systems librarian...) to learn about other aspects of what we do?  It puts their work in context within the library.

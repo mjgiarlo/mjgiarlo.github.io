@@ -9,4 +9,4 @@ date: 2007-02-01 01:10:00 -05:00
 
 Here's a <a href="https://web.archive.org/web/20090620090528/http://lackoftalent.org:80/michael/blog/openid-for-wordpress/">plug-in for WordPress</a> that lets you accomplish this lickety-split.
 
-Oh yeah: my OpenID is <http://mjgiarlo.myopenid.com/>.  Envy my creativity!
+Oh yeah: my OpenID is <https://web.archive.org/web/20070227114555/http://mjgiarlo.myopenid.com/>.  Envy my creativity!
