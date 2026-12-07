@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
-<div class="page wrap">
+<div class="page wrap page-shell">
   <header class="page-header">
     <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Writing</p>
     <h1 class="page-title">{{ page.title }}</h1>

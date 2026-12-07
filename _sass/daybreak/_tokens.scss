@@ -1,8 +1,9 @@
 // Daybreak (light) and Nightbreak (dark) palettes.
 //
 // The bright accents are for dots, rules, bars, and tints. Text uses the
-// "-ink" variants (and --muted-ink), which meet WCAG AA (4.5:1) on every
-// background and tile tint they sit on. Re-check contrast if you change them.
+// "-ink" variants (and --muted-ink), which reach at least 5:1 on every
+// background, tile tint, and badge tint they sit on. Re-check contrast with
+// bin/contrast if you change them.
 
 @mixin light {
   color-scheme: light;
@@ -14,18 +15,18 @@
   --fg: #383a42;
   --strong: #202227;
   --muted: #696c77;
-  --muted-ink: #62646f;
+  --muted-ink: #5b5d67;
   --faint: #a0a1a7;
   --blue: #4078f2;
   --magenta: #a626a4;
   --green: #50a14f;
   --yellow: #c18401;
   --red: #ca1243;
-  --blue-ink: #3361c4;
-  --magenta-ink: #a626a4;
-  --green-ink: #397238;
-  --yellow-ink: #885d01;
-  --red-ink: #c81242;
+  --blue-ink: #2f59b4;
+  --magenta-ink: #9f249d;
+  --green-ink: #346934;
+  --yellow-ink: #7e5601;
+  --red-ink: #b8113d;
   --tint: 7%;
   --header-bg: rgb(250 250 250 / 0.86);
   --shadow: 0 1px 2px rgb(32 34 39 / 0.04), 0 8px 24px rgb(32 34 39 / 0.06);
@@ -43,18 +44,18 @@
   --fg: #c8ccd4;
   --strong: #e6e8ec;
   --muted: #828997;
-  --muted-ink: #a5aab5;
+  --muted-ink: #b4b8c2;
   --faint: #5c6370;
   --blue: #6cb6ff;
   --magenta: #d197e8;
   --green: #a5d080;
   --yellow: #ecc48d;
   --red: #f07178;
-  --blue-ink: #6cb6ff;
-  --magenta-ink: #d197e8;
+  --blue-ink: #7bbdff;
+  --magenta-ink: #d8a7eb;
   --green-ink: #a5d080;
   --yellow-ink: #ecc48d;
-  --red-ink: #f39096;
+  --red-ink: #f5a2a7;
   --tint: 10%;
   --header-bg: rgb(30 33 39 / 0.86);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.18);

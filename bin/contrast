@@ -1,0 +1,56 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Check WCAG contrast of the Daybreak/Nightbreak text tokens against every
+# background they sit on: the page, cards, surfaces, tinted home tiles
+# (accent mixed into --card at --tint), and badge/date tints (13%).
+#
+# Usage: bin/contrast [minimum]   # default minimum 5.0; exits 1 below it
+TOKENS = File.expand_path('../_sass/daybreak/_tokens.scss', __dir__)
+ACCENTS = %w[blue magenta green yellow red].freeze
+TEXT = %w[muted-ink fg strong] + ACCENTS.map { |a| "#{a}-ink" }
+
+def palette(scss, name)
+  body = scss[/@mixin #{name} \{(.*?)\n\}/m, 1]
+  body.scan(/--([\w-]+): (#\h{6});/).to_h
+end
+
+def rgb(hex) = hex.delete('#').scan(/../).map { |c| c.to_i(16) }
+
+def mix(accent, base, weight) = accent.zip(base).map { |a, b| ((a * weight) + (b * (1 - weight))).round }
+
+def luminance(color)
+  r, g, b = color.map do |c|
+    c /= 255.0
+    c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055)**2.4
+  end
+  (0.2126 * r) + (0.7152 * g) + (0.0722 * b)
+end
+
+def ratio(one, two)
+  hi, lo = [luminance(one), luminance(two)].minmax.reverse
+  (hi + 0.05) / (lo + 0.05)
+end
+
+def backgrounds(colors, tint)
+  plain = %w[bg card surface].to_h { |k| [k, rgb(colors[k])] }
+  ACCENTS.each_with_object(plain) do |a, all|
+    all["#{a} tile"] = mix(rgb(colors[a]), rgb(colors['card']), tint)
+    all["#{a} badge"] = mix(rgb(colors[a]), rgb(colors['card']), 0.13)
+  end
+end
+
+minimum = Float(ARGV.fetch(0, '5.0'))
+scss = File.read(TOKENS)
+failed = false
+%w[light dark].each do |name|
+  colors = palette(scss, name)
+  tint = scss[/@mixin #{name} \{.*?--tint: (\d+)%/m, 1].to_f / 100
+  backs = backgrounds(colors, tint)
+  TEXT.each do |token|
+    worst, back = backs.map { |k, v| [ratio(rgb(colors[token]), v), k] }.min
+    failed ||= worst < minimum
+    puts format('%-5s %-12s min %5.2f:1 (on %s)%s', name, token, worst, back, worst < minimum ? '  FAIL' : '')
+  end
+end
+exit(failed ? 1 : 0)

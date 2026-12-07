@@ -14,14 +14,14 @@ To fix this in IE, move the DIV block JavaScript code near the bottom of your HT
 It is worth noting that this "fix" does not break functionality in Firefox. And, really, who cares about the other browsers? Communists and robots, my friend.
 
 In the HEAD of your page, you may include the initial JavaScript
-<blockquote><code>&lt;script src="http://maps.google.com/maps?file=api&v=1&key=BLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAH" mce_src="http://maps.google.com/maps?file=api&v=1&key=BLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAH" type="text/javascript"&gt;&lt;/script&gt;</code>Â </blockquote>
+<blockquote><code>&lt;script src="http://maps.google.com/maps?file=api&v=1&key=BLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAH" mce_src="http://maps.google.com/maps?file=api&v=1&key=BLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAHBLAH" type="text/javascript"&gt;&lt;/script&gt;</code> </blockquote>
 Though it surprised me that I couldn't remove the terminating SCRIPT tag and instead make the first SCRIPT tag self-terminating, i.e., instead of <code>&lt;script foo="bar"&gt;&lt;/script&gt;</code>, I tried <code>&lt;script foo="bar"/&gt;</code> and it didn't work.
 
 The JavaScript that actually renders the map within the DIV tag, <em>cleverly</em> named "map", should look similar to the following:
 <blockquote><code>
 &lt;/BODY&gt;
 &lt;script type="text/javascript"&gt;
-//&lt;![CDATA[Â
+//&lt;![CDATA[
 
 var map = new GMap(document.getElementById("map"));
 map.setMapType(G_HYBRID_TYPE);

@@ -1,8 +1,12 @@
 ## Experience
 
+<div class="job-head" markdown="1">
+
 ### Senior Software Engineer & Architect at [Stanford University Libraries](https://library.stanford.edu/)
 
 September 2015 - Present
+
+</div>
 
 * **Accomplishments**
   * Helped migrate the Stanford Digital Repository to a new datastore and data model, co-authored a [*Code4Lib Journal* article](https://journal.code4lib.org/articles/17290) on the strategies we used, and presented the work at Code4Lib 2023 and Open Repositories 2024.
@@ -31,9 +35,13 @@ NOTE: From September 2015 through November 2017, this position was funded by the
 * Adjudicated overall technical design and direction on the team
 * Responsible for coordinating with the Product Manager, Project Manager and User Experience Designers on cross-functional issues
 
+<div class="job-head" markdown="1">
+
 ### Digital Library Architect at [The Pennsylvania State University](https://www.psu.edu/)
 
 December 2009 – September 2015
+
+</div>
 
 * **Accomplishments**
   * Conducted a systematic review of platforms used by the University Libraries to deliver digital content.
@@ -57,9 +65,13 @@ December 2009 – September 2015
 * Liaised among IT software development, operations, and security teams, and between IT and the University Libraries/Archives to build broad support for an institutional information strategy.
 * Collaborated with stakeholders, curators, archivists, and senior IT staff to provide preservation planning and repository audit & certification.
 
+<div class="job-head" markdown="1">
+
 ### Information Technology Specialist at [The Library of Congress](http://www.loc.gov)
 
 October 2007 – December 2009 <span class="tag">2.5-yr. position</span>
+
+</div>
 
 * Designed, developed, and managed the descriptive metadata mapping utility for the World Digital Library project's cataloging application.
 * Coordinated the assembly, packaging, and transfer of digital objects between the World Digital Library cataloging application and exhibit application.
@@ -69,17 +81,25 @@ October 2007 – December 2009 <span class="tag">2.5-yr. position</span>
 * Developed use cases, unit tests, and workflows for the National Digital Newspaper Program's transfer subsystem.
 * Automated transport of digital content from the Library's partners -- e.g., from the National Digital Information Infrastructure and Preservation Program (NDIIPP) -- to archival storage, accommodating integrity checking and inventory operations.
 
+<div class="job-head" markdown="1">
+
 ### Software Engineering Consultant for [Project Conifer](http://conifer.mcmaster.ca/)
 
 May 2008 – August 2008 <span class="tag">Freelance</span>
+
+</div>
 
 * Developed components of acquisitions and serials modules for the open-source integrated library system Evergreen for Knowledge Ontario's Project Conifer.
 * Worked on a Ruby client for the OpenSRF messaging back-end.
 * Researched how to handle EDI for vendor transactions, e.g., exchange of purchase orders.
 
+<div class="job-head" markdown="1">
+
 ### Web Development Consultant for [Western New York Library Resources Council](http://wnylrcwatch.org/)
 
 February 2007 – June 2008 <span class="tag">Freelance</span>
+
+</div>
 
 Designed and developed websites including:
 
@@ -88,15 +108,23 @@ Designed and developed websites including:
 * Theme and plugin editing
 * Working with WordPress, bbPress, and MediaWiki software
 
+<div class="job-head" markdown="1">
+
 ### Web Development Consultant for [Designing Better Libraries](http://dbl.lishost.org/)
 
 January 2007 – Present <span class="tag">Freelance</span>
 
+</div>
+
 * Designed and developed the WordPress-based Designing Better Libraries blog. Continuing to manage, upgrade, and modify the blog as needs arise.
+
+<div class="job-head" markdown="1">
 
 ### Digital Library Applications Programmer at [Princeton University Library](http://library.princeton.edu/)
 
 October 2006 – October 2007 <span class="tag">1 yr. position</span>
+
+</div>
 
 * Developed software and metadata (METS, MODS, EAD, MPEG-21) for digital collections.
 * Led in selection, design, and development of a digital collections repository.
@@ -105,9 +133,13 @@ October 2006 – October 2007 <span class="tag">1 yr. position</span>
 * Released all source code via an open-source MIT/X11 license.
 * Managed source code repositories and project management sites.
 
+<div class="job-head" markdown="1">
+
 ### Senior Computer Specialist at Information Technology Services, [University of Washington Libraries](http://www.lib.washington.edu/)
 
 November 2005 – September 2006
+
+</div>
 
 * Designed and developed an interface between campus course management system and library resources.
 * Contributed technical expertise, analysis, troubleshooting, and operational support to the Libraries' Windows- and Linux-based systems.
@@ -116,9 +148,13 @@ November 2005 – September 2006
 * Served as an information assistant at the Suzzallo and Allen Library Information Desks.
 * Prepares and maintains procedural and architectural documentation of software and systems, and end-user documentation.
 
+<div class="job-head" markdown="1">
+
 ### Network/Systems Administrator at [Scholarly Communication Center](http://www.scc.rutgers.edu/), Rutgers University Libraries
 
 July 2000 – September 2005
+
+</div>
 
 * **Technical Project Coordinator** of [New Jersey Digital Highway](http://www.njdigitalhighway.org/)
   * Served as release manager for the New Jersey Digital Highway project.
@@ -134,9 +170,13 @@ July 2000 – September 2005
 * Acted as technical advisor to library faculty and staff in developing electronic resources.
 * Supervised a small systems staff comprised of undergraduate students who were responsible for assisting with systems and network administration tasks in addition to end-user technical support.
 
+<div class="job-head" markdown="1">
+
 ### Systems Programmer/Analyst at Library of Science and Medicine, [Rutgers University Libraries](http://www.libraries.rutgers.edu/)
 
 January 1999 – July 2000
+
+</div>
 
 * Researched and deployed numerous methods of publishing databases to the web
 * Designed and implemented computer programs and documentation in support of library instruction and information services.
@@ -146,9 +186,13 @@ January 1999 – July 2000
 * Provided computer application software support to science libraries staff.
 * Provided computer application software training to library-wide staff
 
+<div class="job-head" markdown="1">
+
 ### Technologist at Waystation Networking
 
 June 1996 – June 1999
+
+</div>
 
 * Maintained BSD/OS UNIX system & fulfilled UNIX sysadmin duties.
 * Monitored system resources, user quotas, & device integrity.

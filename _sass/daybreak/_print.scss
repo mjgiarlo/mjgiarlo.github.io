@@ -9,9 +9,12 @@
 }
 
 @media print {
-  // Always print the light palette, whatever the screen theme.
+  // Always print the light palette, whatever the screen theme. Each selector
+  // matches the specificity of a screen-theme selector in _tokens.scss (incl.
+  // the no-JS :root:not([data-theme]) dark rule) and wins by coming later.
   :root,
-  :root[data-theme] {
+  :root[data-theme],
+  :root:not([data-theme]) {
     @include tokens.light;
     --bg: #ffffff;
     --card: #ffffff;
@@ -40,6 +43,19 @@
     padding: 0;
   }
 
+  // Drop the centered column and the sticky navs.
+  .page-shell,
+  .blog-shell {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .section-nav,
+  .year-index {
+    display: none !important;
+  }
+
   .tile,
   .post-card {
     box-shadow: none;
@@ -51,8 +67,25 @@
   }
 
   // ---- The vita as a CV ----------------------------------------------------
+  // Fit the printable area (letter minus the @page margins): no fixed widths,
+  // and long words and URLs wrap instead of running off the right edge.
+  .site-main,
+  .page-main,
+  .is-printable {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .is-printable img,
+  .is-printable pre,
+  .is-printable table {
+    max-width: 100%;
+  }
+
   .is-printable {
     padding: 0;
+    overflow-wrap: break-word;
     color: #202227;
     font-size: 9.5pt;
     line-height: 1.42;
@@ -65,7 +98,6 @@
   }
 
   .is-printable .page-header,
-  .is-printable .jump-links,
   .is-printable .page-updated {
     display: none !important;
   }
@@ -114,6 +146,7 @@
     content: " (" attr(href) ")";
     color: #62646f;
     font: 400 8pt var(--mono);
+    overflow-wrap: anywhere;
   }
 
   .is-printable h2 {
@@ -141,6 +174,33 @@
     break-after: avoid;
   }
 
+  // A job (_includes/vita-body.md wraps each title and date line in
+  // .job-head): title on the left, dates and any badge right-aligned on the
+  // same line, wrapping under the title when they do not fit.
+  .is-printable .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 12pt;
+    margin: 10pt 0 4pt;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .is-printable .job-head h3 {
+    flex: 1 1 60%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .is-printable .job-head h3 + p {
+    flex: 0 1 auto;
+    margin: 0 0 0 auto;
+    text-align: right;
+    white-space: nowrap;
+  }
+
   .is-printable p,
   .is-printable ul,
   .is-printable ol {
@@ -149,6 +209,11 @@
 
   .is-printable ul {
     padding-left: 1.2em;
+  }
+
+  .is-printable li > ul {
+    margin: 1pt 0 2pt;
+    padding-left: 1em;
   }
 
   .is-printable li {
@@ -179,11 +244,14 @@
   }
 
   .is-printable dl.dates dd {
+    min-width: 0;
     break-inside: avoid;
     line-height: 1.38;
   }
 
+  // Narrow fixed date column; the entries flex to fill the rest.
   .is-printable .date {
+    white-space: nowrap;
     padding: 0;
     border: 0;
     background: none;

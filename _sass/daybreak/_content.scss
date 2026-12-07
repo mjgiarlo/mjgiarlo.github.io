@@ -1,10 +1,184 @@
 // Pages, posts, the blog list, the archive, and the long-form "prose" styles
 // that legacy WordPress/Octopress HTML relies on.
 
-// ---- Page and post headers -----------------------------------------------
+// ---- Page shells -----------------------------------------------------------
+// Pages, the archive, and the blog sit in a centered column instead of hugging
+// the left edge of the 1200px wrap. The vita adds a sticky section nav on the
+// left; the blog adds a sticky year index on the right.
 .page {
   padding-block: 40px 8px;
 }
+
+.page-shell {
+  --column: 780px;
+  max-width: calc(var(--column) + 2 * var(--pad));
+}
+
+.page-shell .page-header,
+.page-shell .page-body,
+.page-shell .post-list,
+.page-shell .pager,
+.page-shell .archive-year {
+  max-width: none;
+}
+
+// Three tracks: the column sits in the middle track and the rail in a side
+// gutter. When the window is wide enough both gutters are equal, so the
+// column is centered on the page; when it is narrower, the empty gutter
+// shrinks first.
+.page-shell--nav,
+.blog-shell {
+  --column: 780px;
+  --rail: 176px;
+  --rail-gap: 48px;
+  display: grid;
+  align-items: start;
+  column-gap: var(--rail-gap);
+  max-width: calc(var(--column) + 2 * (var(--rail) + var(--rail-gap)) + 2 * var(--pad));
+}
+
+.page-shell--nav {
+  grid-template-columns: minmax(var(--rail), 1fr) minmax(0, var(--column)) minmax(0, 1fr);
+}
+
+.blog-shell {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--column)) minmax(var(--rail), 1fr);
+}
+
+.page-shell--nav > .section-nav {
+  grid-column: 1;
+  justify-self: end;
+  width: var(--rail);
+}
+
+.page-shell--nav > .page-main,
+.blog-shell > .blog-main {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.blog-shell > .year-index {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  width: var(--rail);
+}
+
+.blog-main .page-header,
+.blog-main .post-list,
+.blog-main .pager {
+  max-width: none;
+}
+
+.section-nav,
+.year-index {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  max-height: calc(100vh - var(--header-h) - 48px);
+  overflow-y: auto;
+  padding-top: 6px;
+}
+
+.section-nav__label {
+  margin: 0 0 10px;
+  color: var(--muted-ink);
+  font: 500 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-nav__list,
+.year-index__list {
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+
+.section-nav__list a,
+.year-index__list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-left: -1px;
+  padding: 5px 12px;
+  border-left: 2px solid transparent;
+  color: var(--fg);
+  font: 500 0.85rem/1.4 var(--mono);
+  text-decoration: none;
+}
+
+.section-nav__list a:hover,
+.year-index__list a:hover {
+  border-left-color: var(--blue);
+  color: var(--blue-ink);
+}
+
+.year-index__count {
+  color: var(--muted-ink);
+  font-weight: 400;
+}
+
+// The vita headings land below the sticky site header.
+.page-shell--nav .prose h2 {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+@media (max-width: 999px) {
+  .page-shell--nav,
+  .blog-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: calc(var(--column) + 2 * var(--pad));
+  }
+
+  .page-shell--nav > .section-nav,
+  .page-shell--nav > .page-main,
+  .blog-shell > .blog-main,
+  .blog-shell > .year-index {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .section-nav,
+  .year-index {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .section-nav__list,
+  .year-index__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-left: 0;
+  }
+
+  .section-nav__list a,
+  .year-index__list a {
+    margin: 0;
+    padding: 0.3em 0.85em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+  }
+
+  .section-nav__list a:hover,
+  .year-index__list a:hover {
+    border-color: var(--blue);
+  }
+
+  .year-index {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+}
+
+// ---- Page and post headers -----------------------------------------------
 
 .page-header {
   max-width: 72ch;
@@ -216,6 +390,12 @@
   clear: both;
 }
 
+// The clearfix above stops the last block's margin from collapsing, so
+// drop it; .post-nav sets the space before the pager.
+.post-body > :last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 560px) {
   .prose img[align],
   .prose img[style*="float"],
@@ -389,26 +569,37 @@
   margin-left: 0.5em;
 }
 
-.jump-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+// A badge in a date line sits on the dates' baseline (the default .tag lift
+// of 0.1em would put it off the line). _print.scss keeps it there too.
+.job-head .tag {
+  vertical-align: baseline;
 }
 
-.prose .jump-links a {
-  display: inline-flex;
-  padding: 0.3em 0.85em;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--fg);
-  font: 500 0.8rem/1.3 var(--mono);
-  text-decoration: none;
-}
+// A vita job (_includes/vita-body.md wraps each title and date line in
+// .job-head). On wide screens, as in print: title on the left, dates and
+// any badge right-aligned on the same line as the title's first line (a long
+// title wraps within its own column). Below 700px they stack.
+@media (min-width: 700px) {
+  .prose .job-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.25rem;
+    margin: 2em 0 0.6em;
+  }
 
-.prose .jump-links a:hover {
-  border-color: var(--blue);
-  color: var(--blue-ink);
+  .prose .job-head h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .prose .job-head h3 + p {
+    flex: none;
+    margin: 0 0 0 auto;
+    text-align: right;
+    white-space: nowrap;
+  }
 }
 
 // Talks and publications (rendered from _data).
@@ -660,8 +851,8 @@ a.pager__link:hover {
   align-items: stretch;
   gap: 12px;
   max-width: 70ch;
-  margin-top: 48px;
-  padding-top: 24px;
+  margin-top: 32px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 

@@ -60,6 +60,39 @@
   margin: 0;
 }
 
+// Pin each "All … →" link to the bottom of its tile, so tiles that share a
+// row (stretched by the grid) end on the same line. (.tile p above would
+// otherwise reset the auto margin.)
+.tile .tile__more {
+  margin-top: auto;
+}
+
+// Within a stretched tile, spread the list's leftover height between its
+// items, so the last item sits just above the pinned link instead of
+// leaving one gap at the bottom.
+@media (min-width: 760px) {
+  .tile--talks .item-list,
+  .tile--pubs .item-list {
+    flex: 1 0 auto;
+    align-content: space-between;
+  }
+}
+
+// Talks and Publications balance differently per layout: side by side
+// (760–1039px) Talks shows 4 and Publications 4; at 1040px and up Talks spans
+// two rows beside Writing and Publications, so it shows 5 and Publications 3.
+@media (min-width: 760px) and (max-width: 1039.98px) {
+  .item-list__wide-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1040px) {
+  .item-list__mid-only {
+    display: none !important;
+  }
+}
+
 @media (min-width: 760px) {
   .tile--hello,
   .tile--writing,
@@ -75,6 +108,10 @@
   }
 }
 
+// Two balanced blocks: Hello (two rows) beside Now over Numbers, then
+// Writing over Publications beside the tall Talks list (two rows). Tiles
+// stretch to fill their rows, so each block shares a bottom edge; Elsewhere
+// closes the grid as a full-width strip.
 @media (min-width: 1040px) {
   .tile--hello {
     grid-column: 1 / span 7;
@@ -86,20 +123,18 @@
     grid-column: span 5;
   }
 
-  .tile--writing {
-    grid-column: span 8;
+  .tile--writing,
+  .tile--pubs {
+    grid-column: 1 / span 8;
   }
 
   .tile--talks {
-    grid-column: span 4;
-  }
-
-  .tile--pubs {
-    grid-column: span 7;
+    grid-column: 9 / span 4;
+    grid-row: span 2;
   }
 
   .tile--elsewhere {
-    grid-column: span 5;
+    grid-column: span 12;
   }
 }
 
@@ -304,6 +339,14 @@
   background: var(--accent);
   opacity: 0.85;
   transition: opacity 0.15s;
+}
+
+// Bar heights in 5% steps; _layouts/home.html picks the class. Classes, not
+// inline style="--h: …", because the CSP's style-src allows no inline styles.
+@for $i from 0 through 20 {
+  .year-chart__bar.h-#{$i * 5} {
+    --h: #{$i * 5};
+  }
 }
 
 .year-chart__year {

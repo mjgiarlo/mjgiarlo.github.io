@@ -13,4 +13,4 @@ And finally, what is all this talk of the Web 2.0? Here's a more or less <a href
 
 In the meantime, I'm still cranking away on my NLB'd terminal servers.
 
-(And another <a href="https://mike.giarlo.name/blog/2005/12/12/ruby-on-rails-revisited/">trackback test</a>).Â Â
+(And another <a href="https://mike.giarlo.name/blog/2005/12/12/ruby-on-rails-revisited/">trackback test</a>).  

@@ -4,35 +4,54 @@ sitemap: false
 ---
 {%- comment -%}
 Search index for the command palette (assets/js/daybreak.js): posts (first
-~300 words), talks, and publications.
+~300 words), talks, and publications. Every entry has a distinct url (talks
+and publications get #talk-N / #pub-N anchors), so entries that share a title,
+such as a book chapter and the journal article of the same work, stay
+separate; publications carry their venue so the results can tell them apart.
+
+Each type has its own array, and commas come only from forloop.last within
+it, so the file stays valid JSON when any collection is empty.
+
+Post text is plain text: some posts quote markup as &lt;tag&gt; (kramdown
+escapes block tags that start mid-paragraph), so those entities are decoded
+before strip_html (with a space before block tags so words do not run
+together), and any < or > left over (code like "a > b") goes back to an
+entity for the JS to decode.
 {%- endcomment -%}
-[
-{%- for post in site.posts -%}
-  {
-    "type": "post",
-    "title": {{ post.title | strip_html | jsonify }},
-    "url": {{ post.url | relative_url | jsonify }},
-    "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
-    "text": {{ post.content | strip_html | normalize_whitespace | truncatewords: 300, "…" | jsonify }}
-  },
-{%- endfor -%}
-{%- for t in site.data.talks -%}
-  {%- capture talk_text -%}{{ t.role }}{% if t.with %} ({{ t.with_label | default: "with" }} {{ t.with }}){% endif %}{% if t.event %}, {{ t.event | markdownify | strip_html | strip }}{% endif %}{% if t.location %}, {{ t.location }}{% endif %}{%- endcapture -%}
-  {
-    "type": "talk",
-    "title": {{ t.title | default: t.event | markdownify | strip_html | strip | jsonify }},
-    "url": {{ "/presentations/" | relative_url | append: "#talk-" | append: forloop.rindex | jsonify }},
-    "date": {{ t.date | append: "-01" | date: "%B %Y" | jsonify }},
-    "text": {{ talk_text | normalize_whitespace | jsonify }}
-  },
-{%- endfor -%}
-{%- for p in site.data.publications -%}
-  {
-    "type": "publication",
-    "title": {{ p.title | markdownify | strip_html | strip | jsonify }},
-    "url": {{ "/publications/" | relative_url | append: "#pub-" | append: forloop.rindex | jsonify }},
-    "date": {{ p.year | append: "" | jsonify }},
-    "text": {{ p.authors | append: " " | append: p.venue | markdownify | strip_html | normalize_whitespace | jsonify }}
-  }{% unless forloop.last %},{% endunless %}
-{%- endfor %}
-]
+{
+  "posts": [
+  {%- for post in site.posts %}
+    {
+      "type": "post",
+      "title": {{ post.title | strip_html | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "text": {{ post.content | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "<blockquote", " <blockquote" | replace: "<p>", " <p>" | replace: "<ol", " <ol" | replace: "<ul", " <ul" | replace: "<li", " <li" | strip_html | replace: "<", "&lt;" | replace: ">", "&gt;" | normalize_whitespace | truncatewords: 300, "…" | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
+  "talks": [
+  {%- for t in site.data.talks %}
+    {%- capture talk_text -%}{{ t.role }}{% if t.with %} ({{ t.with_label | default: "with" }} {{ t.with }}){% endif %}{% if t.event %}, {{ t.event | markdownify | strip_html | strip }}{% endif %}{% if t.location %}, {{ t.location }}{% endif %}{%- endcapture %}
+    {
+      "type": "talk",
+      "title": {{ t.title | default: t.event | markdownify | strip_html | strip | jsonify }},
+      "url": {{ "/presentations/" | relative_url | append: "#talk-" | append: forloop.rindex | jsonify }},
+      "date": {{ t.date | append: "-01" | date: "%B %Y" | jsonify }},
+      "text": {{ talk_text | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
+  "publications": [
+  {%- for p in site.data.publications %}
+    {
+      "type": "publication",
+      "title": {{ p.title | markdownify | strip_html | strip | jsonify }},
+      "url": {{ "/publications/" | relative_url | append: "#pub-" | append: forloop.rindex | jsonify }},
+      "date": {{ p.year | append: "" | jsonify }},
+      "venue": {{ p.venue | markdownify | strip_html | normalize_whitespace | strip | jsonify }},
+      "text": {{ p.authors | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ]
+}

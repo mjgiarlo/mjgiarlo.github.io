@@ -5,7 +5,7 @@ wordpress_id: 277
 wordpress_url: https://mike.giarlo.name/blog/?p=277
 date: 2009-01-29 01:15:43 -05:00
 ---
-<a href="http://lackoftalent.org/music/2009/"><img style="float: left; margin: 5px;" src="/assets/images/blog/burlap_overseas_thumb.jpg" alt="Lack of Talent :: The Burlap Overseas" /></a>
+<a href="http://lackoftalent.org/music/2009/"><img class="alignleft" src="/assets/images/blog/burlap_overseas_thumb.jpg" alt="Lack of Talent :: The Burlap Overseas" /></a>
 
 Lack of Talent, its hour come round at last, slouches towards <a href="http://lackoftalent.org/music/2009/">podcastdom</a> to be born.
 

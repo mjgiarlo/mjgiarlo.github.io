@@ -1,20 +1,12 @@
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- comment -%}
 Set the theme before any CSS loads so the page never paints in the wrong
-theme: a saved choice wins, then the system preference.
+theme. A blocking external script (not inline) keeps the CSP free of
+'unsafe-inline'; see assets/js/theme-init.js.
 {%- endcomment %}
-<script>
-  (function () {
-    var root = document.documentElement, theme;
-    root.classList.add("js");
-    try { theme = localStorage.getItem("theme"); } catch (e) {}
-    if (theme !== "light" && theme !== "dark") {
-      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    root.setAttribute("data-theme", theme);
-  })();
-</script>
+<script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
 <link rel="preload" href="{{ '/assets/fonts/roboto-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/iosevka-term-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
@@ -23,6 +15,18 @@ theme: a saved choice wins, then the system preference.
 <meta name="theme-color" content="#1e2127" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{ '/favicon.png' | relative_url }}" type="image/png">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
-{% seo %}
+{%- comment -%}
+jekyll-seo-tag, minus its <link rel="next"/"prev">: Firefox prefetches
+rel=next, and the CSP's default-src 'none' blocks (and reports) that fetch.
+The pagers in the page keep their rel=next/prev links.
+{%- endcomment -%}
+{%- capture seo_tags -%}{% seo %}{%- endcapture -%}
+{%- assign seo_lines = seo_tags | split: "
+" -%}
+{%- for line in seo_lines -%}
+{%- unless line contains '<link rel="next"' or line contains '<link rel="prev"' %}
+{{ line }}
+{%- endunless -%}
+{%- endfor %}
 {% feed_meta %}
 <script src="{{ '/assets/js/daybreak.js' | relative_url }}" defer></script>

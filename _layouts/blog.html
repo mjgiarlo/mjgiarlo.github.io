@@ -3,32 +3,43 @@ layout: default
 ---
 {%- comment -%}
 Paginated post list (jekyll-paginate-v2; see `pagination` in _config.yml and
-the page front matter).
+the page front matter), beside a sticky year index.
 {%- endcomment -%}
-<div class="page wrap">
-  <header class="page-header">
-    <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Writing{% if paginator.page > 1 %} · page {{ paginator.page }} of {{ paginator.total_pages }}{% endif %}</p>
-    <h1 class="page-title">Blog</h1>
-    <div class="page-lede">{{ content }}</div>
-    <p class="page-links">
-      <a class="chip" href="{{ '/blog/archive/' | relative_url }}">Archive by year</a>
-      <a class="chip" href="{{ '/blog/archive/' | relative_url }}" data-search-open>Search posts</a>
-    </p>
-  </header>
-  <ol class="post-list">
-    {%- for post in paginator.posts %}
-    {% include post-card.html post=post %}
-    {%- endfor %}
-  </ol>
-  {%- if paginator.total_pages > 1 %}
-  <nav class="pager" aria-label="Blog pages">
-    {%- if paginator.previous_page %}
-    <a class="pager__link" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">{% include icon.html name="arrow-left" %}Newer</a>
-    {%- else %}<span class="pager__link is-disabled" aria-hidden="true">{% include icon.html name="arrow-left" %}Newer</span>{% endif %}
-    <span class="pager__count">{{ paginator.page }} / {{ paginator.total_pages }}</span>
-    {%- if paginator.next_page %}
-    <a class="pager__link" href="{{ paginator.next_page_path | relative_url }}" rel="next">Older{% include icon.html name="arrow-right" %}</a>
-    {%- else %}<span class="pager__link is-disabled" aria-hidden="true">Older{% include icon.html name="arrow-right" %}</span>{% endif %}
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+<div class="page wrap blog-shell">
+  <div class="blog-main">
+    <header class="page-header">
+      <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Writing{% if paginator.page > 1 %} · page {{ paginator.page }} of {{ paginator.total_pages }}{% endif %}</p>
+      <h1 class="page-title">Blog</h1>
+      <div class="page-lede">{{ content }}</div>
+      <p class="page-links">
+        <a class="chip" href="{{ '/blog/archive/' | relative_url }}">Archive by year</a>
+        <a class="chip" href="{{ '/blog/archive/' | relative_url }}" data-search-open>Search posts</a>
+      </p>
+    </header>
+    <ol class="post-list">
+      {%- for post in paginator.posts %}
+      {% include post-card.html post=post %}
+      {%- endfor %}
+    </ol>
+    {%- if paginator.total_pages > 1 %}
+    <nav class="pager" aria-label="Blog pages">
+      {%- if paginator.previous_page %}
+      <a class="pager__link" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">{% include icon.html name="arrow-left" %}Newer</a>
+      {%- else %}<span class="pager__link is-disabled" aria-hidden="true">{% include icon.html name="arrow-left" %}Newer</span>{% endif %}
+      <span class="pager__count">{{ paginator.page }} / {{ paginator.total_pages }}</span>
+      {%- if paginator.next_page %}
+      <a class="pager__link" href="{{ paginator.next_page_path | relative_url }}" rel="next">Older{% include icon.html name="arrow-right" %}</a>
+      {%- else %}<span class="pager__link is-disabled" aria-hidden="true">Older{% include icon.html name="arrow-right" %}</span>{% endif %}
+    </nav>
+    {%- endif %}
+  </div>
+  <nav class="year-index" aria-label="Posts by year">
+    <p class="section-nav__label">Posts by year</p>
+    <ol class="year-index__list">
+      {%- for year in years %}
+      <li><a href="{{ '/blog/archive/' | relative_url }}#{{ year.name }}"><span>{{ year.name }}</span><span class="year-index__count">{{ year.size }}</span></a></li>
+      {%- endfor %}
+    </ol>
   </nav>
-  {%- endif %}
 </div>

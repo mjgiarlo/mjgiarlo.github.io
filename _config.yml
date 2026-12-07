@@ -46,6 +46,7 @@ include:
 # Gemfile.lock, node_modules, vendor/, etc.).
 exclude:
   - README.md
+  - bin
   - mise.toml
   - package.json
   - package-lock.json

@@ -62,8 +62,9 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
       <figure class="year-chart">
         <ol class="year-chart__bars">
           {%- for y in years %}
-          {%- assign pct = y.size | times: 100 | divided_by: max_year %}
-          <li class="year-chart__bar" style="--h: {{ pct }}">
+          {%- comment -%} Bar height as a class in 5% steps (h-5…h-100, see _home.scss): the CSP allows no inline styles. {%- endcomment -%}
+          {%- assign pct = y.size | times: 100.0 | divided_by: max_year | divided_by: 5 | round | times: 5 | at_least: 5 %}
+          <li class="year-chart__bar h-{{ pct }}">
             <a href="{{ '/blog/archive/' | relative_url }}#{{ y.name }}" aria-label="{{ y.name }}: {{ y.size }} posts">
               <span class="year-chart__count" aria-hidden="true">{{ y.size }}</span>
               <span class="year-chart__fill" aria-hidden="true"></span>
@@ -107,9 +108,10 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
   <section class="tile tile--talks tile--blue" aria-labelledby="tile-talks">
     <h2 class="tile__label" id="tile-talks"><span class="dot" aria-hidden="true"></span>Latest talks</h2>
     <ol class="item-list">
+      {%- comment -%} The 5th talk hides while Talks sits beside Publications (760–1039px; see _home.scss). {%- endcomment -%}
       {%- for t in talks limit: 5 %}
       {%- assign talk_title = t.title | default: t.event | markdownify | strip_html | strip %}
-      <li>
+      <li{% if forloop.index == 5 %} class="item-list__wide-only"{% endif %}>
         <time datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%b %Y" }}</time>
         <a href="{{ '/presentations/' | relative_url }}#talk-{{ talks.size | minus: forloop.index0 }}">{{ talk_title }}</a>
         <span class="item-list__meta">{{ t.event | markdownify | strip_html | strip }}</span>
@@ -122,8 +124,9 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
   <section class="tile tile--pubs tile--red" aria-labelledby="tile-pubs">
     <h2 class="tile__label" id="tile-pubs"><span class="dot" aria-hidden="true"></span>Publications</h2>
     <ol class="item-list">
-      {%- for p in pubs limit: 3 %}
-      <li>
+      {%- comment -%} The 4th publication shows only while Publications sits beside Talks (760–1039px; see _home.scss). {%- endcomment -%}
+      {%- for p in pubs limit: 4 %}
+      <li{% if forloop.index == 4 %} class="item-list__mid-only"{% endif %}>
         <time>{{ p.year }}</time>
         <a href="{{ '/publications/' | relative_url }}#pub-{{ pubs.size | minus: forloop.index0 }}">{{ p.title | markdownify | strip_html | strip }}</a>
         <span class="item-list__meta">{{ p.venue | markdownify | strip_html | strip }}</span>

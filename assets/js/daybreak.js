@@ -25,18 +25,24 @@
     });
   }
 
+  // The visitor's explicit choice for this page view. It is kept here as well
+  // as in localStorage, so the choice holds even when storage is unavailable.
+  var chosenTheme = null;
+
   function initTheme() {
-    applyTheme(storedTheme() || (systemDark.matches ? "dark" : "light"));
+    chosenTheme = storedTheme();
+    applyTheme(chosenTheme || (systemDark.matches ? "dark" : "light"));
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
       button.addEventListener("click", function () {
         var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        chosenTheme = next;
         try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* private mode */ }
         applyTheme(next);
       });
     });
     // Follow live system changes until the visitor makes a choice.
     systemDark.addEventListener("change", function (event) {
-      if (!storedTheme()) applyTheme(event.matches ? "dark" : "light");
+      if (!chosenTheme && !storedTheme()) applyTheme(event.matches ? "dark" : "light");
     });
   }
 
@@ -88,6 +94,37 @@
     return decoder.value;
   }
 
+  // Plain text for display: decode entities first, then drop any tags the
+  // decoding revealed (posts that quoted markup as &lt;tag&gt;).
+  function plainText(text) {
+    return decodeEntities(text).replace(/<\/?[a-zA-Z][^<>]*>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  // Only same-origin http(s) links may come out of the index. A path that
+  // starts with one slash (not "//" or "/\", which browsers read as another
+  // host, and with no backslashes or control characters, which URL parsing
+  // drops or rewrites) is taken as is; anything else must resolve to this
+  // origin.
+  function safeUrl(url) {
+    if (typeof url !== "string" || url === "") return null;
+    if (/^\/(?![\/\\])[^\\\u0000-\u001f\u007f]*$/.test(url)) return url;
+    var parsed;
+    try {
+      parsed = new URL(url, window.location.origin);
+    } catch (e) {
+      return null;
+    }
+    if (parsed.origin !== window.location.origin) return null;
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    return parsed.pathname + parsed.search + parsed.hash;
+  }
+
+  // search.json groups entries by type, so an empty group cannot break it.
+  function flattenIndex(data) {
+    if (Array.isArray(data)) return data;
+    return [].concat(data.posts || [], data.talks || [], data.publications || []);
+  }
+
   function tokenize(query) {
     return query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(function (t) { return t.length > 0; });
   }
@@ -101,15 +138,16 @@
     return count;
   }
 
-  // Every token must match the title or text; title hits weigh most.
+  // Every token must match the title, venue, or text; title hits weigh most.
   function score(doc, tokens) {
     var total = 0;
     for (var i = 0; i < tokens.length; i++) {
       var token = tokens[i];
       var inTitle = countOf(doc.titleLower, token);
+      var inVenue = countOf(doc.venueLower, token);
       var inText = countOf(doc.textLower, token);
-      if (!inTitle && !inText) return 0;
-      total += inTitle * 10 + inText;
+      if (!inTitle && !inVenue && !inText) return 0;
+      total += inTitle * 10 + inVenue * 2 + inText;
       if (inTitle && new RegExp("(^|[^\\p{L}\\p{N}])" + escapeRegExp(token), "u").test(doc.titleLower)) total += 5;
     }
     return total;
@@ -183,14 +221,19 @@
           return response.json();
         })
         .then(function (data) {
-          docs = data.map(function (doc) {
-            var title = decodeEntities(doc.title || "");
-            var text = decodeEntities(doc.text || "");
-            return {
-              type: doc.type, url: doc.url, date: doc.date || "",
-              title: title, text: text,
-              titleLower: title.toLowerCase(), textLower: text.toLowerCase()
-            };
+          docs = [];
+          flattenIndex(data).forEach(function (doc) {
+            var url = doc && safeUrl(doc.url);
+            if (!url || !TYPE_LABELS.hasOwnProperty(doc.type)) return;
+            var title = plainText(String(doc.title || ""));
+            var text = plainText(String(doc.text || ""));
+            var venue = plainText(String(doc.venue || ""));
+            docs.push({
+              type: doc.type, url: url, date: String(doc.date || ""),
+              title: title, text: text, venue: venue,
+              titleLower: title.toLowerCase(), textLower: text.toLowerCase(),
+              venueLower: venue.toLowerCase()
+            });
           });
           render();
         })
@@ -240,14 +283,18 @@
         li.setAttribute("role", "option");
         li.setAttribute("aria-selected", "false");
         li.className = "search-result search-result--" + doc.type;
+        // The title gets the full width (two lines at most); the badge, date,
+        // and venue share a meta line under it. The venue tells apart works
+        // that share a title (e.g. a book chapter and a journal article).
         li.innerHTML =
           '<a class="search-result__link" href="' + escapeHtml(doc.url) + '" tabindex="-1">' +
-          '<span class="search-result__head">' +
-          '<span class="badge badge--' + doc.type + '">' + TYPE_LABELS[doc.type] + "</span>" +
           '<span class="search-result__title">' + highlight(doc.title, tokens) + "</span>" +
+          '<span class="search-result__meta">' +
+          '<span class="badge badge--' + doc.type + '">' + TYPE_LABELS[doc.type] + "</span>" +
           '<span class="search-result__date">' + escapeHtml(doc.date) + "</span>" +
+          (doc.venue ? '<span class="search-result__venue">' + highlight(doc.venue, tokens) + "</span>" : "") +
           "</span>" +
-          '<span class="search-result__snippet">' + highlight(snippet(doc, tokens), tokens) + "</span>" +
+          (doc.text ? '<span class="search-result__snippet">' + highlight(snippet(doc, tokens), tokens) + "</span>" : "") +
           "</a>";
         li.addEventListener("mousemove", function () { if (active !== i) setActive(i); });
         list.appendChild(li);
@@ -310,10 +357,54 @@
         var item = active >= 0 ? list.querySelectorAll("[role=option]")[active] : null;
         if (item) {
           event.preventDefault();
-          window.location.href = item.querySelector("a").href;
+          var href = item.querySelector("a").href;
+          if (event.metaKey || event.ctrlKey) {
+            dialog.close();
+            window.open(href, "_blank", "noopener");
+          } else if (!jumpWithinPage(href)) {
+            dialog.close();
+            window.location.href = href;
+          }
         }
       }
     });
+
+    // Clicks: a plain click on a result for this page jumps to it; any other
+    // click (another page, or a middle/modifier click that opens a new tab or
+    // window) keeps the browser's default and just closes the dialog.
+    list.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest("a.search-result__link");
+      if (!link || event.button !== 0) return;
+      var modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      if (!modified && jumpWithinPage(link.href)) {
+        event.preventDefault();
+      } else {
+        dialog.close();
+      }
+    });
+    list.addEventListener("auxclick", function (event) {
+      var link = event.target.closest && event.target.closest("a.search-result__link");
+      if (link && event.button === 1) dialog.close();
+    });
+
+    // A result on the current page (e.g. a talk while on /presentations/):
+    // close the dialog, update the hash, and bring the target into view with
+    // focus on it. Returns false for results on other pages.
+    function jumpWithinPage(href) {
+      var url = new URL(href, window.location.href);
+      var here = window.location;
+      if (!url.hash || url.origin !== here.origin || url.pathname !== here.pathname || url.search !== here.search) {
+        return false;
+      }
+      var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return false;
+      dialog.close();
+      if (here.hash !== url.hash) here.hash = url.hash;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.scrollIntoView({ block: "start" });
+      target.focus({ preventScroll: true });
+      return true;
+    }
 
     // A click on the backdrop (outside the panel) closes the dialog.
     dialog.addEventListener("click", function (event) {

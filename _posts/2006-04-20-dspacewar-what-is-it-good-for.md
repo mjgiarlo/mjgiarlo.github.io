@@ -7,4 +7,4 @@ date: 2006-04-20 15:58:48 -04:00
 ---
 Absolutely nothin'!
 
-Â (Feeling both punchy and worn out by DSpace today.)
+ (Feeling both punchy and worn out by DSpace today.)
