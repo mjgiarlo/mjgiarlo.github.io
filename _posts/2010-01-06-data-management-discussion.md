@@ -1,6 +1,6 @@
 ---
 title: "Data management discussion"
-date: 2010-01-06 12:52:51 -07:00
+date: 2010-01-06 15:52:09 -05:00
 ---
 My first week on campus is cruising by.  On Monday I sat in on a meeting called by our Chief Information Officer (and [my boss](http://www.personal.psu.edu/mum28/blogs/Mairead/)'s boss), [Kevin Morooney](http://www.personal.psu.edu/kxm/blogs/LibertyRoad/), to discuss what data management means to folks in Penn State's central information technology group, [Information Technology Services](http://its.psu.edu/).
 

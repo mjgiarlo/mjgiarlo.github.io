@@ -49,7 +49,7 @@ December 2009 – September 2015
   * Served as Co-Principal Investigator and technical project manager of the [Databib](http://databib.org/) project, a crowdsourced annotated bibliography of research data repositories.
   * Invited to serve on numerous federal grant panels and review boards.
   * Led Penn State's effort to join the [Hydra Project](http://projecthydra.org/) as an adopter and then as a partner.
-  * Designed the architectures, and co-developed the code, for the [prototype repository](http://stewardship.psu.edu/2011/02/caps-a-curation-platform-prototype.html), the [ScholarSphere](http://scholarsphere.psu.edu/) research repository service, and other repository services and components.
+  * Designed the architectures, and co-developed the code, for the [prototype repository](/blog/2011/02/11/caps-a-curation-platform-prototype/), the [ScholarSphere](http://scholarsphere.psu.edu/) research repository service, and other repository services and components.
   * Served as Program Chair of the 2012 [Research Data Access & Preservation Summit](http://www.asis.org/rdap/).
   * Served as Program Co-Chair of the 2014 [International Conference on Open Repositories](http://or2014.helsinki.fi/).
   * Served on Advisory Board of the 2015 [Advancing Research Communication & Scholarship](http://arcscon.tumblr.com/) conference.

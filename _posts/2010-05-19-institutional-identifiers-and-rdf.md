@@ -1,6 +1,6 @@
 ---
 title: "Institutional Identifiers and RDF"
-date: 2010-05-19 06:38:51 -07:00
+date: 2010-05-19 09:38:51 -05:00
 ---
 In my last [braindump](/blog/2010/04/06/braindump-for-q2-2010/), I wrote:
 

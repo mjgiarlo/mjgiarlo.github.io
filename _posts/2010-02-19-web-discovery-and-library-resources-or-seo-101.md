@@ -1,6 +1,6 @@
 ---
 title: "Web discovery and library resources, or, SEO 101"
-date: 2010-02-19 12:08:51 -07:00
+date: 2010-02-19 15:08:15 -05:00
 ---
 I attended the Penn State library faculty research [colloquium](http://search.twitter.com/search?q=psulrq) on Wednesday, during which I learned all sorts of things about the interesting research being done by my colleagues in the University Libraries.  One very interesting talk was by Doris Malkmus, one of our archivists, who was studying how history professors use primary sources, online and otherwise, in their undergraduate lectures.  It was no surprise to me that the #1 discovery method for online primary sources was Google, and that institutional repositories hardly rank at all.
 

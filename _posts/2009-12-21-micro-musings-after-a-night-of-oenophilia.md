@@ -1,6 +1,6 @@
 ---
 title: "Micro-musings after a night of oenophilia"
-date: 2009-12-21 20:16:51 -07:00
+date: 2009-12-21 23:16:58 -05:00
 ---
 Here's a list of questions I hope to grapple with.  And, yes, I am fixating on terms a bit here.  I blame it on the philosophy courses.
 

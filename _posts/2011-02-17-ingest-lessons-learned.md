@@ -1,6 +1,6 @@
 ---
 title: "Ingest: Lessons learned"
-date: 2011-02-17 05:13:51 -07:00
+date: 2011-02-17 08:13:46 -05:00
 ---
 Now that we have a by-no-means-complete-but-still-useful [list of common barriers to ingest](/blog/2011/02/11/ingest-is-a-barrier-to-ingest/), I thought I'd share the lessons learned.  We hope to apply these lessons in building [CAPS](https://github.com/DanCoughlin/caps), our prototype curation services platform.
 

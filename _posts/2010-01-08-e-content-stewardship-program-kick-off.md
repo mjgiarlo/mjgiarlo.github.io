@@ -1,6 +1,6 @@
 ---
 title: "e-Content Stewardship program kick-off"
-date: 2010-01-08 10:46:51 -07:00
+date: 2010-01-08 13:46:51 -05:00
 ---
 One of my primary foci is a new program jointly undertaken by the libraries and ITS, known as e-Content Stewardship.  (For more background information, Mairead Martin [set the scene](http://www.personal.psu.edu/mum28/blogs/Mairead/2009/04/e-content-stewardship-program.html).)  The program is largely the brain-child of Mairead (Sr. Director of Digital Library Technologies), [Mike Furlough](http://www.libraries.psu.edu/psul/admin/adsc.html) (Assistant Dean for Scholarly Communications), and [Lisa German](http://www.libraries.psu.edu/psul/admin/adtcs.html) (Assistant Dean for Technical and Collections Services), but has doubtless been shaped by many others in the libraries and scholarly communication circles.
 

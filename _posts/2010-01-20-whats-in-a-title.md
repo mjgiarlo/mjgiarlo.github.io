@@ -1,6 +1,6 @@
 ---
 title: "What's in a title?"
-date: 2010-01-20 05:31:51 -07:00
+date: 2010-01-20 08:31:32 -05:00
 ---
 Hamlet.  The Declaration of Independence.  Gutenberg Bible.  Holy Roman Emperor.  All of these are words, but more than being words they are titles.  Titles are names we give things, things such as works of art and stations we hold.
 

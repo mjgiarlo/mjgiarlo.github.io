@@ -1,6 +1,6 @@
 ---
 title: "Digital curation community"
-date: 2010-06-24 18:44:51 -07:00
+date: 2010-06-24 21:44:05 -05:00
 ---
 I wrote [before](/blog/2010/04/06/braindump-for-q2-2010/) about a potential [curation technology unconference](http://groups.google.com/group/digital-curation/web/curation-technology-sig) which has been dubbed CURATEcamp 2010.  Not in my wildest dreams could I have imagined just how receptive folks have been to the idea.
 

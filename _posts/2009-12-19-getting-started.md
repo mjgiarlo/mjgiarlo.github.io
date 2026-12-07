@@ -1,6 +1,6 @@
 ---
 title: "Getting Started (with Digital Library Architecture)"
-date: 2009-12-19 15:41:51 -07:00
+date: 2009-12-19 18:41:01 -05:00
 ---
 I'm not particularly fond of the term "digital library architecture" because it suggests capital 'A' architecture.  It's big; it's monolithic.  The term leaves lots of room for abstraction and complexity and formalism, and I am a fan of simplicity and practicality.  I have tried to be upfront about my inclinations, and so I can only assume that the hiring committee found them acceptable. Great.
 

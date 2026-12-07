@@ -1,6 +1,6 @@
 ---
 title: "Impressions from Open Repositories 2010"
-date: 2010-07-28 06:34:51 -07:00
+date: 2010-07-28 09:34:11 -05:00
 ---
 One minor concern I brought to the [conference](http://or2010.fecyt.es/publico/Home/index.aspx), which has roots in my attendance at the 2007 conference, was whether it would be too system-oriented to be relevant, since Penn State doesn't plan to use Fedora, DSpace, or ePrints.  I was pleased to see the increased attention to alternative approaches to preservation and to repositories as a set of services rather than (necessarily) as a system.
 

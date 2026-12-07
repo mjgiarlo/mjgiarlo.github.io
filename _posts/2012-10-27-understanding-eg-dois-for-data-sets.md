@@ -1,6 +1,6 @@
 ---
 title: "Understanding (e.g.) DOIs for data sets"
-date: 2012-10-27 18:06:51 -07:00
+date: 2012-10-27 21:06:19 -05:00
 ---
 Data citation is a topic that frequently comes up in conversations around data management. During a call with a community of data curators yesterday, I was asked whether ScholarSphere supported [DOIs](http://www.doi.org/) for citing data sets.
 

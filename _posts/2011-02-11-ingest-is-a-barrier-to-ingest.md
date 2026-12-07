@@ -1,6 +1,6 @@
 ---
 title: "Ingest is a barrier to ingest"
-date: 2011-02-11 11:35:51 -07:00
+date: 2011-02-11 14:35:14 -05:00
 ---
 Last week I attended the latest iteration of one of my favorite conferences, [Code4Lib 2011](http://code4lib.org/conference/2011), which included a full-day [CURATEcamp](http://curatecamp.org/) hackfest as a pre-conference session (sponsored by the [Digital Library Federation](http://www.clir.org/dlf.html)).  Rather than writing up a full report of the event -- no one really reads those, right? -- I wanted to comment on a conversation from the hackfest.
 
