@@ -154,7 +154,7 @@
 
 @media (min-width: 1040px) {
   .now-activity .activity-chart__bars {
-    height: 160px;
+    height: 120px;
   }
 }
 
@@ -298,11 +298,6 @@
   color: var(--strong);
   font-weight: 500;
   line-height: 1.4;
-}
-
-.hello__tagline {
-  color: var(--muted-ink);
-  font-style: italic;
 }
 
 .hello__location {

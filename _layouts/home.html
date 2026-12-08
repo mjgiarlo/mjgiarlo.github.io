@@ -22,15 +22,14 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
       <img class="hello__avatar" src="{{ profile.avatar | relative_url }}" alt="Portrait of {{ profile.name }}" width="400" height="400">
       <div class="hello__id">
         <p class="hello__name">{{ profile.name }}</p>
-        <p class="hello__role">{{ profile.role }}</p>
-        <p class="hello__tagline">{{ profile.tagline }}</p>
+        <p class="hello__role">{{ profile.tagline }}</p>
         <p class="hello__location"><span class="dot dot--green" aria-hidden="true"></span>{{ profile.location }}</p>
       </div>
     </div>
     <div class="hello__bio">
       {{ content }}
     </div>
-    <p class="tile__more"><a href="{{ '/about/' | relative_url }}">Full bio →</a></p>
+    <p class="tile__more"><a href="{{ '/about/' | relative_url }}">More about me →</a></p>
   </section>
 
   <section class="tile tile--now tile--green" aria-labelledby="tile-now">
@@ -88,9 +87,9 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
           <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
           {%- endfor %}
         </ul>
-        <p class="tile__more"><a href="{{ '/blog/' | relative_url }}">Browse all {{ site.posts.size }} posts →</a></p>
       </div>
     </div>
+    <p class="tile__more"><a href="{{ '/blog/' | relative_url }}">All {{ site.posts.size }} posts →</a></p>
   </section>
 
   <section class="tile tile--talks tile--blue" aria-labelledby="tile-talks">

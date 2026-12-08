@@ -2,11 +2,8 @@
 {%- assign card_excerpt = post.excerpt | strip_html | strip -%}
 {%- if card_excerpt == "" -%}{%- assign card_excerpt = post.content | strip_html | strip -%}{%- endif -%}
 <li class="post-card">
-  <p class="post-card__meta">
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-    <span aria-hidden="true">·</span>
-    <span>{% include reading-time.html content=post.content %}</span>
-  </p>
+  <time class="pill post-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
   <h2 class="post-card__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <p class="post-card__excerpt">{{ card_excerpt | truncatewords: 45 }}</p>
+  <p class="post-card__excerpt">{{ card_excerpt | truncatewords: 60 }}</p>
+  <p class="post-card__time">{% include reading-time.html content=post.content %}</p>
 </li>

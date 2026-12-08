@@ -1,11 +1,11 @@
 {%- comment -%}
-Icon links to Mike elsewhere (the site footer). Pass class="..." to style
-the list.
+Icon links to Mike elsewhere (the site footer), each in its Daybreak accent
+(`accent` in _data/profile.yml). Pass class="..." to style the list.
 {%- endcomment -%}
 <ul class="social {{ include.class }}">
-  <li><a class="social__link" href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icon.html name="email" %}</a></li>
+  <li><a class="social__link social__link--yellow" href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icon.html name="email" %}</a></li>
   {%- for link in site.data.profile.links %}
-  <li><a class="social__link" href="{{ link.url }}" aria-label="{{ link.label }}" title="{{ link.label }}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% include icon.html name=link.icon %}</a></li>
+  <li><a class="social__link social__link--{{ link.accent | default: 'blue' }}" href="{{ link.url }}" aria-label="{{ link.label }}" title="{{ link.label }}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% include icon.html name=link.icon %}</a></li>
   {%- endfor %}
-  <li><a class="social__link" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a></li>
+  <li><a class="social__link social__link--red" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a></li>
 </ul>

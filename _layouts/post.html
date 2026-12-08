@@ -1,14 +1,16 @@
 ---
 layout: default
 ---
-<article class="post wrap wrap--reading" itemscope itemtype="https://schema.org/BlogPosting">
+{%- comment -%}
+A post, in the blog's colors: magenta (section pill, title rule, headings,
+the prev/next tiles) and cyan (date and reading-time pills).
+{%- endcomment -%}
+<article class="post wrap wrap--reading accent--magenta accent2--cyan" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-header">
     <p class="post-meta">
-      <a class="post-meta__section" href="{{ '/blog/' | relative_url }}">Blog</a>
-      <span aria-hidden="true">·</span>
-      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y-%m-%d" }}</time>
-      <span aria-hidden="true">·</span>
-      <span>{% include reading-time.html content=content %}</span>
+      <a class="pill pill--main post-meta__section" href="{{ '/blog/' | relative_url }}">Blog</a>
+      <time class="pill" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y-%m-%d" }}</time>
+      <span class="pill">{% include reading-time.html content=content %}</span>
     </p>
     <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
   </header>

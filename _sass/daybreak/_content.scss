@@ -1,10 +1,12 @@
 // Pages, posts, the blog list, the archive, and the long-form "prose" styles
 // that legacy WordPress/Octopress HTML relies on.
+@use "base";
 
 // ---- Page shells -----------------------------------------------------------
-// Pages, the archive, and the blog sit in a centered column instead of hugging
-// the left edge of the 1200px wrap. The vita adds a sticky section nav on the
-// left; the blog adds a sticky year index on the right.
+// Pages sit in a centered column instead of hugging the left edge of the
+// 1200px wrap; card-grid pages (`wide: true`) get a wider one. The vita adds
+// a sticky section nav on the left; the blog and archive put a wide card
+// column beside a sticky year index on the right.
 .page {
   padding-block: 40px 8px;
 }
@@ -14,35 +16,41 @@
   max-width: calc(var(--column) + 2 * var(--pad));
 }
 
+.page-shell--wide {
+  --column: 1100px;
+}
+
 .page-shell .page-header,
-.page-shell .page-body,
-.page-shell .post-list,
-.page-shell .pager,
-.page-shell .archive-year {
+.page-shell .page-body {
   max-width: none;
+}
+
+.page-shell--nav,
+.blog-shell {
+  --rail: 176px;
+  --rail-gap: 48px;
+  display: grid;
+  align-items: start;
+  column-gap: var(--rail-gap);
 }
 
 // Three tracks: the column sits in the middle track and the rail in a side
 // gutter. When the window is wide enough both gutters are equal, so the
 // column is centered on the page; when it is narrower, the empty gutter
 // shrinks first.
-.page-shell--nav,
-.blog-shell {
+.page-shell--nav {
   --column: 780px;
-  --rail: 176px;
-  --rail-gap: 48px;
-  display: grid;
-  align-items: start;
-  column-gap: var(--rail-gap);
+  grid-template-columns: minmax(var(--rail), 1fr) minmax(0, var(--column)) minmax(0, 1fr);
   max-width: calc(var(--column) + 2 * (var(--rail) + var(--rail-gap)) + 2 * var(--pad));
 }
 
-.page-shell--nav {
-  grid-template-columns: minmax(var(--rail), 1fr) minmax(0, var(--column)) minmax(0, 1fr);
-}
-
+// Two tracks, centered together: room for three post cards beside the rail
+// at 1280px.
 .blog-shell {
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--column)) minmax(var(--rail), 1fr);
+  --column: 1100px;
+  grid-template-columns: minmax(0, var(--column)) var(--rail);
+  justify-content: center;
+  max-width: calc(var(--column) + var(--rail) + var(--rail-gap) + 2 * var(--pad));
 }
 
 .page-shell--nav > .section-nav {
@@ -53,22 +61,22 @@
 
 .page-shell--nav > .page-main,
 .blog-shell > .blog-main {
-  grid-column: 2;
   grid-row: 1;
   min-width: 0;
 }
 
-.blog-shell > .year-index {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: start;
-  width: var(--rail);
+.page-shell--nav > .page-main {
+  grid-column: 2;
 }
 
-.blog-main .page-header,
-.blog-main .post-list,
-.blog-main .pager {
-  max-width: none;
+.blog-shell > .blog-main {
+  grid-column: 1;
+}
+
+.blog-shell > .year-index {
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--rail);
 }
 
 .section-nav,
@@ -109,14 +117,18 @@
   text-decoration: none;
 }
 
+// Rails take their shell's accent: yellow on the vita, magenta on the blog.
 .section-nav__list a:hover,
 .year-index__list a:hover {
-  border-left-color: var(--blue);
-  color: var(--blue-ink);
+  border-left-color: var(--accent, var(--blue));
+  color: var(--ink, var(--blue-ink));
 }
 
 .year-index__count {
-  color: var(--muted-ink);
+  @include base.pill-tint(var(--accent), var(--ink));
+  padding: 0 0.55em;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 400;
 }
 
@@ -169,7 +181,7 @@
 
   .section-nav__list a:hover,
   .year-index__list a:hover {
-    border-color: var(--blue);
+    border-color: var(--accent, var(--blue));
   }
 
   .year-index {
@@ -205,7 +217,6 @@
   margin: 0;
 }
 
-.page-links,
 .page-actions {
   display: flex;
   flex-wrap: wrap;
@@ -245,17 +256,49 @@
   font: 400 0.85rem/1.4 var(--mono);
 }
 
+// The section link is a main-accent pill (.pill--main); the date and
+// reading time are secondary-accent pills.
 .post-meta__section {
-  color: var(--magenta-ink);
-  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
 }
 
+a.post-meta__section:hover {
+  border-color: var(--accent);
+}
+
 .post-title {
   font-size: clamp(1.75rem, 3.6vw, 2.4rem);
   line-height: 1.18;
+}
+
+// A short accent rule under the title.
+.post-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+// Section headings in a post get the same rule, shorter, before the text
+// (inline, so headings with links or emphasis still wrap as text).
+.post-body h2::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 0.55em;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.post-body h3 {
+  color: var(--ink);
 }
 
 // ---- Prose ------------------------------------------------------------------
@@ -602,7 +645,37 @@
   }
 }
 
-// Talks and publications (rendered from _data).
+// Vita color, screen only (print keeps the CV styling in _print.scss):
+// section headings get a short main-accent (yellow) rule on their hairline,
+// each job heading a main-accent bar down its left edge, and the dates
+// become secondary-accent (green) pills.
+@media screen {
+  .page-shell--nav .page-body h2 {
+    padding-bottom: 0.45em;
+    background:
+      linear-gradient(var(--accent), var(--accent)) left bottom / 48px 3px no-repeat,
+      linear-gradient(var(--line), var(--line)) left bottom / 100% 1px no-repeat;
+  }
+
+  .prose .job-head {
+    padding-left: 14px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .prose .job-head h3 + p,
+  .prose dl.dates .date {
+    @include base.pill-tint(var(--accent-2), var(--ink-2));
+  }
+
+  .prose .job-head h3 + p {
+    width: fit-content;
+    padding: 0.1em 0.75em;
+    border-radius: 999px;
+  }
+}
+
+// Talks and publications (rendered from _data). The rules up to the screen
+// block below are the plain date-column list, which print keeps.
 .page-intro {
   color: var(--muted-ink);
   font: 400 0.9rem/1.5 var(--mono);
@@ -627,16 +700,6 @@
 
 .entry:first-child {
   border-top: 0;
-}
-
-.entry:target {
-  background: color-mix(in srgb, var(--blue) var(--tint), var(--card));
-}
-
-.entries--pubs .date {
-  border-color: color-mix(in srgb, var(--red) 26%, var(--card));
-  background: color-mix(in srgb, var(--red) 8%, var(--card));
-  color: var(--red-ink);
 }
 
 .entry__body {
@@ -667,16 +730,16 @@
   font-weight: 500;
 }
 
-.entry__links {
+// (Specific enough to beat `.entry__body p` without !important.)
+.entry__body .entry__links {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 0.35rem !important;
+  margin-top: 0.35rem;
 }
 
 @media (max-width: 640px) {
-  .prose dl.dates,
-  .entry {
+  .prose dl.dates {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -685,37 +748,115 @@
   }
 }
 
+// On screen the entries are cards in the page's accent (red publications,
+// blue talks) with secondary-accent date and link pills: one column on
+// phones, two from 760px, three on the widest screens. The card keeps the
+// entry's id (pub-N, talk-N), so search and home-tile links still land on it.
+@media screen {
+  .entries {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+
+  .entries .entry {
+    @include base.accent-card;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px;
+  }
+
+  .entries .entry:hover {
+    border-color: var(--accent);
+  }
+
+  // Arriving from search or a home tile: ring the card in its accent.
+  .entries .entry:target {
+    border-color: var(--accent);
+    box-shadow: inset 0 3px 0 var(--accent), 0 0 0 2px var(--accent), var(--shadow);
+  }
+
+  .entries .date {
+    @include base.pill-tint(var(--accent-2), var(--ink-2));
+    align-self: flex-start;
+  }
+
+  // Pin the link pills to the bottom, so cards sharing a row line them up.
+  .entries .entry__body {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .entries .entry__links {
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+
+  .entries .link-pill {
+    border-color: color-mix(in srgb, var(--accent-2) 34%, var(--card));
+    color: var(--ink-2);
+  }
+
+  .entries .link-pill:hover {
+    @include base.pill-tint(var(--accent-2), var(--ink-2));
+    border-color: var(--accent-2);
+  }
+}
+
+@media screen and (min-width: 760px) {
+  .entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1800px) {
+  .entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 // ---- Blog list --------------------------------------------------------------
+// Posts as magenta cards: one column on phones, two from 600px, three from
+// 1100px (beside the year rail). Each card is a link target as a whole (the
+// title link's ::after covers it), with the reading time pinned to the
+// bottom so cards sharing a row end on the same line.
 .post-list {
   display: grid;
-  gap: 12px;
-  max-width: 820px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 600px) {
+  .post-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .post-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .post-card {
-  display: grid;
-  gap: 6px;
-  padding: 18px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  transition: border-color 0.15s;
+  @include base.accent-card;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
 }
 
 .post-card:hover {
-  border-color: color-mix(in srgb, var(--magenta) 45%, var(--card));
-}
-
-.post-card__meta {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  color: var(--muted-ink);
-  font: 400 0.8rem/1.4 var(--mono);
+  border-color: var(--accent);
 }
 
 .post-card__title {
@@ -730,8 +871,15 @@
   text-decoration: none;
 }
 
-.post-card__title a:hover {
-  color: var(--magenta-ink);
+.post-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card:hover .post-card__title a {
+  color: var(--ink);
   text-decoration: underline;
 }
 
@@ -743,8 +891,14 @@
   font-size: 0.95rem;
   line-height: 1.55;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+.post-card__time {
+  margin: auto 0 0;
+  color: var(--muted-ink);
+  font: 400 0.8rem/1.4 var(--mono);
 }
 
 .pager {
@@ -752,7 +906,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  max-width: 820px;
   margin-top: 28px;
 }
 
@@ -770,8 +923,8 @@
 }
 
 a.pager__link:hover {
-  border-color: var(--blue);
-  color: var(--blue-ink);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 .pager__link.is-disabled {
@@ -784,32 +937,26 @@ a.pager__link:hover {
 }
 
 // ---- Archive ----------------------------------------------------------------
-.year-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 1.1rem;
-}
-
+// Each year is a magenta card: the year in magenta ink with a cyan count
+// pill, and its posts in two columns (newest first, down then across) where
+// they fit.
 .archive-year {
-  max-width: 820px;
-  margin-top: 36px;
+  @include base.accent-card;
+  margin-top: var(--gap);
+  padding: 22px;
 }
 
 .archive-year__title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  margin: 0 0 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  margin: 0 0 12px;
+  color: var(--ink);
   font-size: 1.6rem;
 }
 
 .archive-year__count {
-  color: var(--magenta-ink);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -818,6 +965,8 @@ a.pager__link:hover {
   margin: 0;
   padding: 0;
   list-style: none;
+  columns: 2 22rem;
+  column-gap: 32px;
 }
 
 .archive-list__item {
@@ -826,6 +975,7 @@ a.pager__link:hover {
   gap: 12px;
   padding: 6px 0;
   line-height: 1.45;
+  break-inside: avoid;
 }
 
 .archive-list__item time {
@@ -840,7 +990,7 @@ a.pager__link:hover {
 }
 
 .archive-list__item a:hover {
-  color: var(--blue-ink);
+  color: var(--ink);
   text-decoration: underline;
 }
 
@@ -856,23 +1006,24 @@ a.pager__link:hover {
   border-top: 1px solid var(--line);
 }
 
+// Older/newer posts as small accent cards, like the blog list.
 .post-nav__link {
+  @include base.accent-card;
   display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
   text-decoration: none;
 }
 
 .post-nav__link--empty {
   border: 0;
   background: none;
+  box-shadow: none;
 }
 
 a.post-nav__link:hover {
-  border-color: var(--blue);
+  border-color: var(--accent);
 }
 
 .post-nav__link--next {
@@ -883,7 +1034,7 @@ a.post-nav__link:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--muted-ink);
+  color: var(--ink);
   font: 500 0.75rem/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -910,8 +1061,8 @@ a.post-nav__link:hover {
 }
 
 .post-nav__archive:hover {
-  border-color: var(--blue);
-  color: var(--blue-ink);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 @media (max-width: 640px) {

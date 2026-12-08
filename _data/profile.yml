@@ -1,9 +1,10 @@
-# Profile data used by the Daybreak layouts (home "Hello" tile, footer,
-# "Elsewhere" links, vita print header). Email comes from site.email.
+# Profile data used by the Daybreak layouts (home "Hello" tile, footer and
+# its icon links, vita print header). Email comes from site.email.
 name: Mike Giarlo
 wordmark: mike.giarlo
 role: Senior Software Engineer & Architect, Stanford University Libraries
-tagline: Mike Giarlo is a coder for libraries
+# Under the name in the home "Hello" tile (role is for the vita's print header).
+tagline: a coder for libraries
 location: Seattle, WA, US
 avatar: /assets/images/2026_mjgiarlo.jpg
 domain: mike.giarlo.name
@@ -11,34 +12,45 @@ orcid: 0000-0002-2100-6108
 # The career start year for "years in libraries" on the home page.
 libraries_since: 1999
 
-# "Elsewhere" links. `icon` names an SVG in _includes/icon.html. Email and RSS
-# are added by the template (from site.email and /feed.xml).
+# The footer's icon links. `icon` names an SVG in _includes/icon.html;
+# `accent` is the Daybreak color the icon takes (named by color, never by
+# service: ad blockers hide elements with service-named classes). Email and
+# RSS are added by the template (from site.email and /feed.xml).
 links:
   - label: GitHub
     icon: github
+    accent: green
     url: https://github.com/mjgiarlo
   - label: Mastodon
     icon: mastodon
+    accent: magenta
     rel: me
     url: https://code4lib.social/@mjgiarlo
   - label: Bluesky
     icon: bluesky
+    accent: blue
     url: https://bsky.app/profile/mjgiarlo.bsky.social
   - label: ORCID
     icon: orcid
+    accent: green
     url: https://orcid.org/0000-0002-2100-6108
   - label: LinkedIn
     icon: linkedin
+    accent: cyan
     url: https://www.linkedin.com/in/mjgiarlo
   - label: Twitter / X
     icon: x
+    accent: red
     url: https://twitter.com/mjgiarlo
   - label: Instagram
     icon: instagram
+    accent: magenta
     url: https://www.instagram.com/mjgiarlo/
   - label: Facebook
     icon: facebook
+    accent: blue
     url: https://www.facebook.com/mjgiarlo
   - label: Keybase
     icon: keybase
+    accent: yellow
     url: https://keybase.io/mjgiarlo

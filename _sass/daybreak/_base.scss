@@ -188,6 +188,56 @@ mark {
   }
 }
 
+// Section accents. A page shell (from `accent:` and `accent2:` front matter,
+// or hard-coded in the blog layouts) names a main accent and a secondary one;
+// cards, rules, and pills inside it read --accent/--ink and
+// --accent-2/--ink-2. Text sits only on the tints bin/contrast checks: the
+// tile tint (--tint) and the 13% badge tint.
+@each $name in blue, magenta, green, yellow, red, cyan {
+  .accent--#{$name} {
+    --accent: var(--#{$name});
+    --ink: var(--#{$name}-ink);
+  }
+
+  .accent2--#{$name} {
+    --accent-2: var(--#{$name});
+    --ink-2: var(--#{$name}-ink);
+  }
+}
+
+// A tinted card in the current accent, echoing the home tiles, with a thin
+// accent stripe along the top (an inset shadow, so it follows the radius).
+@mixin accent-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--card));
+  box-shadow: inset 0 3px 0 var(--accent), var(--shadow);
+  transition: border-color 0.15s;
+}
+
+// The colors of a pill tinted in $color: the 13% badge tint, with $ink text.
+@mixin pill-tint($color, $ink) {
+  border: 1px solid color-mix(in srgb, #{$color} 26%, var(--card));
+  background: color-mix(in srgb, #{$color} 13%, var(--card));
+  color: $ink;
+}
+
+// Small mono pill in the secondary accent (dates, reading times);
+// .pill--main uses the main accent instead.
+.pill {
+  @include pill-tint(var(--accent-2, var(--blue)), var(--ink-2, var(--blue-ink)));
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  font: 500 0.78rem/1.5 var(--mono);
+  white-space: nowrap;
+}
+
+.pill--main {
+  @include pill-tint(var(--accent, var(--blue)), var(--ink, var(--blue-ink)));
+}
+
 .eyebrow {
   display: flex;
   align-items: center;
@@ -196,29 +246,6 @@ mark {
   font: 500 0.75rem/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted-ink);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.35em 0.85em;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--fg);
-  font: 500 0.8rem/1.2 var(--mono);
-  text-decoration: none;
-  transition: border-color 0.15s, color 0.15s;
-}
-
-.chip:hover {
-  border-color: var(--blue);
-  color: var(--blue-ink);
-}
-
-.chip__count {
   color: var(--muted-ink);
 }
 

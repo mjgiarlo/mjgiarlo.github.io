@@ -1,6 +1,7 @@
 # The home page "Now" tile.
 - name: Roper Center for Public Opinion Research
   role: Board of Directors
+  url: https://ropercenter.cornell.edu/
   dates: 2025–
 - name: Stanford Digital Repository
   role: Design, development & maintenance

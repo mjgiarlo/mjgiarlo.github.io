@@ -4,9 +4,9 @@ title: 'Blog'
 permalink: /blog/
 pagination:
   enabled: true
-  per_page: 10
+  per_page: 12
   limit: 0
   title: 'Blog - Page :num'
 ---
 
-These posts date from 2005–2012. They are kept as they were, link rot and all.
+{% assign oldest = site.posts | last %}{{ site.posts.size }} posts since {{ oldest.date | date: "%Y" }}, newest first.

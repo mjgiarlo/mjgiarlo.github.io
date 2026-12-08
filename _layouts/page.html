@@ -9,8 +9,13 @@ Standard page: a centered content column. Front matter:
   sections:  optional list of {id, label}; adds a sticky section nav beside
              the column (screen only). Each id must match a heading id in
              the page body.
+  accent:    main section color (default blue): the eyebrow dot, and the
+             accent--* class that cards, rules, and pills read
+  accent2:   optional secondary color for pills (accent2--* class)
+  wide:      true widens the column for card grids (publications, talks)
 {%- endcomment -%}
-<div class="page wrap page-shell{% if page.sections %} page-shell--nav{% endif %}">
+{%- assign accent = page.accent | default: 'blue' -%}
+<div class="page wrap page-shell{% if page.sections %} page-shell--nav{% endif %}{% if page.wide %} page-shell--wide{% endif %} accent--{{ accent }}{% if page.accent2 %} accent2--{{ page.accent2 }}{% endif %}">
   {%- if page.sections %}
   <nav class="section-nav screen-only" aria-label="On this page">
     <p class="section-nav__label">On this page</p>
@@ -30,7 +35,7 @@ Standard page: a centered content column. Front matter:
     </header>
     {%- endif %}
     <header class="page-header">
-      <p class="eyebrow"><span class="dot dot--{{ page.accent | default: 'blue' }}" aria-hidden="true"></span>{{ page.eyebrow | default: site.data.profile.wordmark }}</p>
+      <p class="eyebrow"><span class="dot dot--{{ accent }}" aria-hidden="true"></span>{{ page.eyebrow | default: site.data.profile.wordmark }}</p>
       <h1 class="page-title">{{ page.title }}</h1>
       {%- if page.lede %}
       <p class="page-lede">{{ page.lede | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>

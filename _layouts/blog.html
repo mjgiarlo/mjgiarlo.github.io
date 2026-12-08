@@ -3,19 +3,16 @@ layout: default
 ---
 {%- comment -%}
 Paginated post list (jekyll-paginate-v2; see `pagination` in _config.yml and
-the page front matter), beside a sticky year index.
+the page front matter) as a grid of cards, beside a sticky year index. Posts
+are magenta, with cyan pills.
 {%- endcomment -%}
 {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
-<div class="page wrap blog-shell">
+<div class="page wrap blog-shell accent--magenta accent2--cyan">
   <div class="blog-main">
     <header class="page-header">
       <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Posts{% if paginator.page > 1 %} · page {{ paginator.page }} of {{ paginator.total_pages }}{% endif %}</p>
       <h1 class="page-title">Blog</h1>
       <div class="page-lede">{{ content }}</div>
-      <p class="page-links">
-        <a class="chip" href="{{ '/blog/archive/' | relative_url }}">Archive by year</a>
-        <a class="chip" href="{{ '/blog/archive/' | relative_url }}" data-search-open>Search posts</a>
-      </p>
     </header>
     <ol class="post-list">
       {%- for post in paginator.posts %}
