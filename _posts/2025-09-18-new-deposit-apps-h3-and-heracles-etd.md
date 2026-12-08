@@ -1,0 +1,16 @@
+---
+title: "New deposit apps: H3 and Heracles ETD"
+date: 2025-09-18 15:00:00 -07:00
+---
+
+This morning at 9 Pacific, we launched [Heracles ETD](https://github.com/sul-dlss/heracles-etd) to production. It's Stanford's new application for submitting and approving electronic theses and dissertations, used by students and by staff in both the Office of the Registrar and the Libraries, and it replaces [Hydra ETD](https://github.com/sul-dlss-deprecated/hydra_etd), which we're retiring this month.
+
+We rebuilt the seventeen-year-old ETD codebase as a new application, porting code where it made sense and bringing the rest up to current maintenance standards; it now lives in a public GitHub repository. Along the way we modernized the submission interface, informed by user testing with a small group of PhD candidates, and the administrative interface staff use for tracking and reporting; fixed the accessibility issues within our control that Stanford's Office of Digital Accessibility identified; and made error messages clearer. There are new integrations, too: every ETD now gets a DOI and a ROR identifier on submission, and authors can create an ORCID iD, if they don't already have one, and allow Stanford to post their ETD citation to their ORCID record. I served as scrum lead for the work cycle, alongside Aaron Collier and Justin Littman on development.
+
+It's the second deposit application we've replaced this year. In July, we moved everyone from [H2]({% post_url 2021-09-09-h2-and-leaving-fedora-3 %}) to [H3](https://github.com/sul-dlss/hungry-hungry-hippo), the new self-deposit application for the Stanford Digital Repository (SDR), now live at [sdr.stanford.edu](https://sdr.stanford.edu). In the three-plus years since H2 launched, we'd learned a lot about how people use it, and the improvements we most wanted to make had become difficult, or impossible, in its code base. So we started over, with a new form design, better file upload (more files, file hierarchies, and Globus for large deposits), improved accessibility, and SDR itself as the datastore for descriptive metadata instead of a separate application database.
+
+A couple of things from the H3 work stick with me. After a work-cycle retrospective in March, the team was worried that H3 leaned too heavily on system tests, so we [measured it](https://github.com/sul-dlss/hungry-hungry-hippo/issues/1152): with system specs excluded, coverage of controllers dropped from about 98% to 60%, and of components from 99% to 82%. System tests are entirely appropriate for verifying JavaScript and Turbo interactions; for most other things, they were standing in for unit tests we hadn't written. I also spiked [a set of refactorings](https://github.com/sul-dlss/hungry-hungry-hippo/pull/1109) to give our service classes clearer homes—synchronizers, generators, importers, mappers, and so on.
+
+Earlier this year, a separate work cycle moved Argo and `sul_pub`, the last of our infrastructure services on MariaDB, to Postgres.
+
+Thanks to Amy Hodge and the H3 team; to Cathy Aster, Emma Stanford, Alan Lundgard, Arcadia Falcone, and Vivian Wong on the ETD team; and to the Office of the Registrar and University IT for working with us on the launch.
