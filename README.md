@@ -40,7 +40,7 @@ The home page's "This week on GitHub" tile is built from `_data/github_activity.
 - **In CI:** the workflow fetches with its own `GITHUB_TOKEN` (read-only, public contributions only). A failed fetch builds the site without the tile.
 - **Daily refresh:** a scheduled run (23:37 UTC) rebuilds the site and deploys only if the week's data differs from the live `/assets/github-activity.json`. If the fetch fails, it leaves the live site alone.
 - **Staleness:** if the deployed data is more than three days old by the visitor's clock, `assets/js/daybreak.js` retitles the tile "Recently on GitHub" and shows a note.
-- **The 60-day rule:** GitHub turns off scheduled workflows in public repositories after 60 days without activity. If that happens, turn the schedule back on under Actions → "Build and deploy".
+- **The 60-day rule:** GitHub turns off scheduled workflows in public repositories after 60 days without a commit. Once `main`'s last commit is 45 days old, the workflow's `keepalive` job re-enables it through the API, which commits nothing. GitHub doesn't document that this restarts the count, so if the schedule is ever turned off anyway, turn it back on under Actions → "Build and deploy".
 
 ## Notes
 
