@@ -429,7 +429,7 @@
   }
 }
 
-// Writing archive: year chart plus latest and long reads
+// Posts archive: year chart plus the latest posts
 .writing {
   display: grid;
   gap: 22px;
@@ -548,14 +548,9 @@
   line-height: 1.4;
 }
 
-.post-mini time,
-.post-mini__note {
+.post-mini time {
   color: var(--muted-ink);
   font-size: 0.75rem;
-}
-
-.post-mini__note {
-  font-family: var(--mono);
 }
 
 .post-mini a,

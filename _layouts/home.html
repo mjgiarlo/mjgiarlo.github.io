@@ -81,29 +81,11 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
         </ol>
         <figcaption class="year-chart__caption">Posts per year, {{ first_year }}–{{ last_year }}</figcaption>
       </figure>
-      {%- comment -%} Long reads: the three longest posts outside the newest two. {%- endcomment -%}
-      {%- assign keyed = "" -%}
-      {%- for post in site.posts offset: 2 -%}
-        {%- assign w = post.content | strip_html | number_of_words | plus: 1000000 -%}
-        {%- assign i = forloop.index0 | plus: 2 -%}
-        {%- assign keyed = keyed | append: w | append: ":" | append: i | append: "," -%}
-      {%- endfor -%}
-      {%- assign long_reads = keyed | split: "," | sort | reverse -%}
       <div class="writing__lists">
         <h3 class="mini-label">Latest</h3>
         <ul class="post-mini">
-          {%- for post in site.posts limit: 2 %}
+          {%- for post in site.posts limit: 5 %}
           <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-          {%- endfor %}
-        </ul>
-        <h3 class="mini-label">Long reads</h3>
-        <ul class="post-mini">
-          {%- for key in long_reads limit: 3 %}
-          {%- assign parts = key | split: ":" %}
-          {%- assign idx = parts[1] | plus: 0 %}
-          {%- assign post = site.posts[idx] %}
-          {%- assign minutes = parts[0] | minus: 1000000 | plus: 100 | divided_by: 200 %}
-          <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="post-mini__note">{{ minutes }} min</span></li>
           {%- endfor %}
         </ul>
         <p class="tile__more"><a href="{{ '/blog/' | relative_url }}">Browse all {{ site.posts.size }} posts →</a></p>
