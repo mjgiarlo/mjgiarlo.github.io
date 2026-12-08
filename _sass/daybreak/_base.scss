@@ -14,12 +14,12 @@ html {
   zoom: var(--zoom);
 }
 
-// Type one step below the browser default (15px of 16px), so every rem
+// Type two steps below the browser default (14px of 16px), so every rem
 // size comes down together (user, 2026-12-08). Screen only: print keeps
 // its own sizes.
 @media screen {
   html {
-    font-size: 93.75%;
+    font-size: 87.5%;
   }
 }
 

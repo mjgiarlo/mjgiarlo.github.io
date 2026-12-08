@@ -108,7 +108,7 @@
 }
 
 // Hello beside Now (with its GitHub activity section), By the numbers as a
-// full-width strip under both, then Posts archive over Publications beside
+// full-width strip under both, then Posts over Publications beside
 // the tall Talks list (two rows). Tiles stretch to fill their rows, so each
 // block shares a bottom edge. (Social links live in the footer.)
 @media (min-width: 1040px) {
@@ -429,7 +429,7 @@
   }
 }
 
-// Posts archive: year chart plus the latest posts
+// Posts: year chart plus the latest posts
 .writing {
   display: grid;
   gap: 22px;
@@ -571,7 +571,7 @@
   flex-direction: column;
 }
 
-// Latest talks and publications
+// Talks and publications
 .item-list {
   display: grid;
   margin: 0;

@@ -63,7 +63,7 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
   </section>
 
   <section class="tile tile--writing tile--magenta" aria-labelledby="tile-writing">
-    <h2 class="tile__label" id="tile-writing"><span class="dot" aria-hidden="true"></span>Posts archive</h2>
+    <h2 class="tile__label" id="tile-writing"><span class="dot" aria-hidden="true"></span>Posts</h2>
     <div class="writing">
       <figure class="year-chart">
         <ol class="year-chart__bars">
@@ -94,7 +94,7 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
   </section>
 
   <section class="tile tile--talks tile--blue" aria-labelledby="tile-talks">
-    <h2 class="tile__label" id="tile-talks"><span class="dot" aria-hidden="true"></span>Latest talks</h2>
+    <h2 class="tile__label" id="tile-talks"><span class="dot" aria-hidden="true"></span>Talks</h2>
     <ol class="item-list">
       {%- comment -%} The 5th talk hides while Talks sits beside Publications (760–1039px; see _home.scss). {%- endcomment -%}
       {%- for t in talks limit: 5 %}
