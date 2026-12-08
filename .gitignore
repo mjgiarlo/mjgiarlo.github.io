@@ -4,5 +4,7 @@ _site
 .jekyll-metadata
 vendor/
 node_modules/
+# Browser-automation snapshots and logs (may contain page content).
+.playwright-cli/
 # Overrides a global ignore: CI reads the Ruby version from this file.
 !mise.toml
