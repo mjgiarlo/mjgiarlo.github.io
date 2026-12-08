@@ -1,4 +1,6 @@
 [tools]
 ruby = "3.4"
+# Lints the GitHub Actions workflows in .github/workflows.
+actionlint = "1"
 # Converts the self-hosted fonts to woff2 (see bin/fonts).
 "pipx:fonttools" = { version = "4", extras = "woff" }

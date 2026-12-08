@@ -15,19 +15,32 @@ mise exec -- bundle exec jekyll serve --drafts   # include _drafts/
 
 ## Checks
 
-CI runs the first three on every pull request and before every deploy.
+CI runs the first five on every pull request and before every deploy.
 
 ```bash
+mise exec -- bundle exec rspec      # specs for lib/ and bin/github-activity
+node --test spec/js/*.test.mjs      # the activity tile's stale check in daybreak.js
 JEKYLL_ENV=production mise exec -- bundle exec jekyll build
 mise exec -- bin/proof              # internal links, images, and scripts
 npx markdownlint-cli2               # config in .markdownlint-cli2.yaml
 mise exec -- bin/proof --external   # external links (slow; CI runs it weekly and doesn't block on it)
 mise exec -- bin/contrast           # WCAG contrast of the theme's color tokens
+mise exec -- actionlint             # the GitHub Actions workflows
 ```
 
 ## Deploying
 
 Pushing to `main` builds the site and deploys it (`.github/workflows/pages.yml`). Pull requests build and run the checks but don't deploy.
+
+## GitHub activity tile
+
+The home page's "This week on GitHub" tile is built from `_data/github_activity.json`, which `bin/github-activity` writes at build time from GitHub's GraphQL API. The file is gitignored, and visitors' browsers never call the API.
+
+- **Locally:** `GITHUB_TOKEN=$(gh auth token) mise exec -- bin/github-activity`, then build. Without the file, the tile is omitted. Your own token can see contributions the workflow's can't, so local numbers may run higher than the live tile's.
+- **In CI:** the workflow fetches with its own `GITHUB_TOKEN` (read-only, public contributions only). A failed fetch builds the site without the tile.
+- **Daily refresh:** a scheduled run (23:37 UTC) rebuilds the site and deploys only if the week's data differs from the live `/assets/github-activity.json`. If the fetch fails, it leaves the live site alone.
+- **Staleness:** if the deployed data is more than three days old by the visitor's clock, `assets/js/daybreak.js` retitles the tile "Recently on GitHub" and shows a note.
+- **The 60-day rule:** GitHub turns off scheduled workflows in public repositories after 60 days without activity. If that happens, turn the schedule back on under Actions → "Build and deploy".
 
 ## Notes
 

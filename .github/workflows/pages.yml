@@ -40,6 +40,8 @@ jobs:
           bundler-cache: true
       - name: Run specs
         run: bundle exec rspec
+      - name: Run JavaScript tests
+        run: node --test spec/js/*.test.mjs
       - name: Fetch a week of GitHub activity (read-only; on failure the tile is omitted)
         id: activity
         continue-on-error: true
