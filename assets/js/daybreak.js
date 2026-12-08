@@ -1,5 +1,5 @@
-// Daybreak theme behavior: theme toggle, mobile nav, vita printing, and the
-// command-palette search. Plain ES2017, no dependencies.
+// Daybreak theme behavior: theme toggle, mobile nav, vita printing, the
+// GitHub activity tile's stale check, and the command-palette search. Plain ES2017, no dependencies.
 (function () {
   "use strict";
 
@@ -71,6 +71,23 @@
     document.querySelectorAll("[data-print]").forEach(function (button) {
       button.addEventListener("click", function () { window.print(); });
     });
+  }
+
+  // ---- GitHub activity tile -------------------------------------------------
+  // The tile is built daily; if the deployed data is older than this (by the
+  // visitor's clock), it stops claiming to be "this week". No network calls.
+  var ACTIVITY_STALE_MS = 3 * 24 * 60 * 60 * 1000;
+
+  function initActivity() {
+    var tile = document.querySelector("[data-activity-generated]");
+    if (!tile) return;
+    var generated = Date.parse(tile.getAttribute("data-activity-generated"));
+    if (isNaN(generated) || Date.now() - generated <= ACTIVITY_STALE_MS) return;
+    var title = tile.querySelector("[data-activity-title]");
+    var note = tile.querySelector("[data-activity-stale]");
+    if (title) title.textContent = "Recently on GitHub";
+    if (note) note.hidden = false;
+    tile.classList.add("tile--stale");
   }
 
   // ---- Search --------------------------------------------------------------
@@ -416,6 +433,7 @@
     initTheme();
     initNav();
     initPrint();
+    initActivity();
     initSearch();
   }
 

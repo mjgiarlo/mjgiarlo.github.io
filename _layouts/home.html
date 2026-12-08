@@ -136,8 +136,15 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
     <p class="tile__more"><a href="{{ '/publications/' | relative_url }}">All {{ pubs.size }} publications →</a></p>
   </section>
 
-  <section class="tile tile--elsewhere tile--magenta" aria-labelledby="tile-elsewhere">
+  {% include github-activity.html %}
+
+  <section class="tile tile--elsewhere tile--magenta{% if site.data.github_activity %} tile--paired{% endif %}" aria-labelledby="tile-elsewhere">
     <h2 class="tile__label" id="tile-elsewhere"><span class="dot" aria-hidden="true"></span>Elsewhere</h2>
+    {%- comment -%} Beside the GitHub tile, labeled links fill the shared row's height. {%- endcomment -%}
+    {%- if site.data.github_activity %}
+    {% include social-links.html class="social--tile" labeled=true %}
+    {%- else %}
     {% include social-links.html class="social--tile" %}
+    {%- endif %}
   </section>
 </div>

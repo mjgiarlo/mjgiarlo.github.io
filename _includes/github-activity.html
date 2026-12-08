@@ -1,0 +1,46 @@
+{%- comment -%}
+"This week on GitHub": a week of activity from _data/github_activity.json,
+written at build time by bin/github-activity. Renders nothing without data.
+{%- endcomment -%}
+{%- assign activity = site.data.github_activity -%}
+{%- if activity -%}
+{%- assign max_day = 1 -%}
+{%- for day in activity.days -%}{%- if day.count > max_day -%}{%- assign max_day = day.count -%}{%- endif -%}{%- endfor -%}
+{%- assign totals = activity.totals -%}
+{%- comment -%}
+A deployed page can outlive its data (failed fetches, a paused schedule), so
+assets/js/daybreak.js compares data-activity-generated with the visitor's
+clock and, past a few days, retitles the tile and shows the stale note.
+{%- endcomment %}
+<section class="tile tile--activity tile--green" aria-labelledby="tile-activity" data-activity-generated="{{ activity.generated_at | escape }}">
+  <h2 class="tile__label" id="tile-activity"><span class="dot" aria-hidden="true"></span><span data-activity-title>This week on GitHub</span></h2>
+  <p class="activity__stale" data-activity-stale hidden>These numbers haven’t been refreshed lately; newer activity is on GitHub.</p>
+  {%- if activity.quiet %}
+  <p class="activity__quiet">A quiet week on GitHub.</p>
+  {%- else %}
+  <figure class="activity-chart">
+    <ol class="activity-chart__bars">
+      {%- for day in activity.days %}
+      {%- comment -%} Bar height as a class in 5% steps (h-0…h-100, see _home.scss): the CSP allows no inline styles. {%- endcomment -%}
+      {%- if day.count == 0 -%}{%- assign pct = 0 -%}{%- else -%}{%- assign pct = day.count | times: 100.0 | divided_by: max_day | divided_by: 5 | round | times: 5 | at_least: 5 -%}{%- endif %}
+      <li class="activity-chart__bar h-{{ pct }}">
+        <span class="visually-hidden">{{ day.date | date: "%A, %B %-d" }}: {{ day.count }} contribution{% if day.count != 1 %}s{% endif %}</span>
+        <span class="activity-chart__fill" aria-hidden="true"></span>
+        <span class="activity-chart__day" aria-hidden="true">{{ day.date | date: "%a" }}</span>
+      </li>
+      {%- endfor %}
+    </ol>
+    <figcaption class="activity-chart__caption">Contributions per day, {{ activity.days.first.date | date: "%b %-d" }}–{{ activity.days.last.date | date: "%b %-d" }}</figcaption>
+  </figure>
+  <p class="activity__totals">{{ totals.commits }} commit{% if totals.commits != 1 %}s{% endif %} · {{ totals.pull_requests }} PR{% if totals.pull_requests != 1 %}s{% endif %} · {{ totals.reviews }} review{% if totals.reviews != 1 %}s{% endif %}</p>
+  {%- if activity.repositories.size > 0 %}
+  <ul class="activity__repos">
+    {%- for repo in activity.repositories %}
+    <li><a href="{{ repo.url | escape }}">{{ repo.name | escape }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- endif %}
+  <p class="tile__more"><a href="https://github.com/mjgiarlo">On GitHub →</a> <span class="activity__updated">Updated <time datetime="{{ activity.generated_at }}">{{ activity.generated_at | date: "%b %-d" }}</time></span></p>
+</section>
+{%- endif -%}

@@ -138,6 +138,127 @@
   }
 }
 
+// GitHub activity shares the last row with Elsewhere when it has data
+// (_includes/github-activity.html renders nothing otherwise).
+@media (min-width: 760px) {
+  .tile--activity,
+  .tile--elsewhere.tile--paired {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1040px) {
+  .tile--activity {
+    grid-column: span 5;
+  }
+
+  .tile--elsewhere.tile--paired {
+    grid-column: span 7;
+  }
+}
+
+.activity-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.activity-chart__bars {
+  display: flex;
+  gap: 6px;
+  height: 96px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.activity-chart__bar {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.activity-chart__fill {
+  height: calc((100% - 1.2rem) * var(--h) / 100);
+  min-height: 2px;
+  border-radius: 4px 4px 1px 1px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+// A day with no activity keeps a hairline so the week still reads as seven days.
+.activity-chart__bar.h-0 .activity-chart__fill {
+  opacity: 0.3;
+}
+
+// Bar heights in 5% steps, as for the year chart (the CSP allows no inline styles).
+@for $i from 0 through 20 {
+  .activity-chart__bar.h-#{$i * 5} {
+    --h: #{$i * 5};
+  }
+}
+
+.activity-chart__day {
+  order: 3;
+  padding-top: 4px;
+  color: var(--muted-ink);
+  font: 500 0.7rem/1 var(--mono);
+  text-align: center;
+}
+
+.activity-chart__caption,
+.activity__updated {
+  color: var(--muted-ink);
+  font: 400 0.78rem/1.4 var(--mono);
+}
+
+.activity__totals {
+  color: var(--strong);
+  font: 500 0.9rem/1.4 var(--mono);
+}
+
+.activity__quiet,
+.activity__stale {
+  color: var(--muted-ink);
+}
+
+.activity__stale[hidden] {
+  display: none;
+}
+
+.activity__repos {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.activity__repos a {
+  color: var(--strong);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.activity__repos a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.tile--activity .tile__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
 // Hello
 .hello {
   display: flex;

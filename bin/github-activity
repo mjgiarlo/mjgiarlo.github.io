@@ -1,0 +1,34 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Write a week of GitHub activity to _data/github_activity.json for the
+# home-page tile. Read-only: it only queries the GitHub GraphQL API.
+#
+# Usage: GITHUB_TOKEN=... bin/github-activity [login]   # default login: mjgiarlo
+#
+# Exits non-zero (and writes nothing) if the token is missing or GitHub can't
+# supply the data; CI then builds the site without the tile.
+
+$LOAD_PATH.unshift(File.expand_path("../lib", __dir__))
+
+require "date"
+require "fileutils"
+require "json"
+require "github_activity/client"
+require "github_activity/fetcher"
+
+OUTPUT = File.expand_path("../_data/github_activity.json", __dir__)
+login = ARGV.fetch(0, "mjgiarlo")
+token = ENV.fetch("GITHUB_TOKEN", "")
+abort "bin/github-activity: set GITHUB_TOKEN to query GitHub" if token.empty?
+
+begin
+  now = Time.now.utc
+  snapshot = GithubActivity::Fetcher.new(client: GithubActivity::Client.new(token: token), login: login)
+                                    .call(today: now.to_date)
+  FileUtils.mkdir_p(File.dirname(OUTPUT))
+  File.write(OUTPUT, "#{JSON.pretty_generate(snapshot.to_h(generated_at: now))}\n")
+  puts "Wrote #{OUTPUT}"
+rescue GithubActivity::FetchError => e
+  abort "bin/github-activity: #{e.message}"
+end

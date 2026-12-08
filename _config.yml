@@ -47,6 +47,9 @@ include:
 exclude:
   - README.md
   - bin
+  - lib
+  - spec
+  - .rspec
   - mise.toml
   - package.json
   - package-lock.json

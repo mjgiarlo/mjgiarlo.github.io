@@ -1,5 +1,7 @@
 # Build the site with Jekyll 4 (versions pinned by mise.toml and Gemfile.lock)
 # and deploy it to GitHub Pages. Pull requests build but do not deploy.
+# A daily scheduled run refreshes the home page's GitHub activity tile and
+# deploys only when that week of activity differs from the live site's.
 name: Build and deploy
 
 on:
@@ -7,6 +9,9 @@ on:
     branches: ["main"]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Late in the UTC day, so "today" on the tile is mostly complete.
+    - cron: "37 23 * * *"
 
 permissions:
   contents: read
@@ -22,13 +27,25 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.compare.outputs.deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Set up Ruby (version from mise.toml)
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+      - name: Run specs
+        run: bundle exec rspec
+      - name: Fetch a week of GitHub activity (read-only; on failure the tile is omitted)
+        id: activity
+        continue-on-error: true
+        run: bin/github-activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Pages
         id: pages
         uses: actions/configure-pages@v6
@@ -38,11 +55,37 @@ jobs:
           JEKYLL_ENV: production
       - name: Check internal links, images, and scripts
         run: bin/proof
+      - name: Compare activity with the live site (scheduled runs only)
+        id: compare
+        if: github.event_name == 'schedule'
+        env:
+          FETCH_OUTCOME: ${{ steps.activity.outcome }}
+          LIVE_URL: ${{ steps.pages.outputs.base_url }}/assets/github-activity.json
+        run: |
+          # A failed fetch would deploy a site without the tile; keep the live one.
+          if [ "$FETCH_OUTCOME" != "success" ]; then
+            echo "Activity fetch failed; not deploying."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          built=$(jq -S 'del(.generated_at)' _site/assets/github-activity.json)
+          # No live copy (first deploy, outage) reads as changed, so the site deploys.
+          live=$(curl -fsSL --proto '=https' --proto-redir '=https' --max-time 15 --max-filesize 100000 "$LIVE_URL" \
+            | jq -S 'del(.generated_at)' || true)
+          if [ "$built" = "$live" ]; then
+            echo "Activity unchanged since the last deploy; not deploying."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload artifact
+        if: github.event_name != 'schedule' || steps.compare.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'schedule' || needs.build.outputs.deploy == 'true')
     needs: [lint, build]
     runs-on: ubuntu-latest
     permissions:
