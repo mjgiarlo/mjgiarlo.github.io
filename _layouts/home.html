@@ -68,7 +68,7 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
             <a href="{{ '/blog/archive/' | relative_url }}#{{ y.name }}" aria-label="{{ y.name }}: {{ y.size }} posts">
               <span class="year-chart__count" aria-hidden="true">{{ y.size }}</span>
               <span class="year-chart__fill" aria-hidden="true"></span>
-              <span class="year-chart__year" aria-hidden="true">’{{ y.name | slice: 2, 2 }}</span>
+              <span class="year-chart__year" aria-hidden="true">{{ y.name | slice: 2, 2 }}</span>
             </a>
           </li>
           {%- endfor %}

@@ -322,10 +322,15 @@
   text-decoration: none;
 }
 
+// With ~20 years the bars are narrower than their labels. Keep each label on
+// one line and centered over its bar (a centered flex row overflows evenly
+// into the gaps on both sides, where text-align would overflow to the right).
 .year-chart__count,
 .year-chart__year {
+  display: flex;
+  justify-content: center;
   font: 500 0.72rem/1 var(--mono);
-  text-align: center;
+  white-space: nowrap;
 }
 
 .year-chart__count {
