@@ -30,7 +30,7 @@ Standard page: a centered content column. Front matter:
     </header>
     {%- endif %}
     <header class="page-header">
-      <p class="eyebrow"><span class="dot dot--blue" aria-hidden="true"></span>{{ page.eyebrow | default: site.data.profile.wordmark }}</p>
+      <p class="eyebrow"><span class="dot dot--{{ page.accent | default: 'blue' }}" aria-hidden="true"></span>{{ page.eyebrow | default: site.data.profile.wordmark }}</p>
       <h1 class="page-title">{{ page.title }}</h1>
       {%- if page.lede %}
       <p class="page-lede">{{ page.lede | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>

@@ -252,7 +252,7 @@ html:not(.js) .theme-toggle {
   color: var(--blue-ink);
 }
 
-// Icon link lists (footer and the "Elsewhere" tile).
+// Icon link list (the footer).
 .social {
   display: flex;
   flex-wrap: wrap;
@@ -277,48 +277,3 @@ html:not(.js) .theme-toggle {
   color: var(--blue-ink);
 }
 
-.social--tile {
-  gap: 10px;
-}
-
-.social--tile .social__link {
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--fg);
-}
-
-.social--tile .social__link:hover {
-  border-color: var(--accent);
-  color: var(--ink);
-}
-
-.social--tile .icon {
-  width: 22px;
-  height: 22px;
-}
-
-// Labeled variant (Elsewhere beside the GitHub tile): name beside each icon,
-// in two columns that fill the tile.
-.social--labeled {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  flex: 1 0 auto;
-  align-content: space-between;
-}
-
-.social--labeled .social__link {
-  display: flex;
-  justify-content: flex-start;
-  gap: 10px;
-  width: auto;
-  padding: 0 12px;
-  font: 500 0.85rem/1.2 var(--sans);
-}
-
-.social__label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}

@@ -59,6 +59,7 @@ sass:
 
 plugins:
   - jekyll-paginate-v2
+  - jekyll-redirect-from
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag

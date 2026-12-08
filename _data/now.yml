@@ -5,6 +5,3 @@
 - name: Stanford Digital Repository
   role: Design, development & maintenance
   url: https://sdr.library.stanford.edu/
-- name: OCFL Extensions
-  role: Contributor
-  url: https://github.com/OCFL/extensions

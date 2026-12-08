@@ -7,7 +7,7 @@
 #
 # Usage: bin/contrast [minimum]   # default minimum 5.0; exits 1 below it
 TOKENS = File.expand_path('../_sass/daybreak/_tokens.scss', __dir__)
-ACCENTS = %w[blue magenta green yellow red].freeze
+ACCENTS = %w[blue magenta green yellow red cyan].freeze
 TEXT = %w[muted-ink fg strong] + ACCENTS.map { |a| "#{a}-ink" }
 
 def palette(scss, name)

@@ -4,7 +4,7 @@ layout: default
 {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 <div class="page wrap page-shell">
   <header class="page-header">
-    <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Writing</p>
+    <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Posts</p>
     <h1 class="page-title">{{ page.title }}</h1>
     <p class="page-lede">All {{ site.posts.size }} posts, {{ years.last.name }}–{{ years.first.name }}, newest first.</p>
     <nav class="year-jump" aria-label="Years">

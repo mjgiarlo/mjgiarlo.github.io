@@ -3,7 +3,7 @@ Site header: wordmark, primary nav (collapses into a menu below 760px), the
 search button (a plain link to the archive without JavaScript), and the theme
 toggle.
 {%- endcomment -%}
-{%- assign nav = "Blog|/blog/,Vita|/vita/,Talks|/presentations/,Publications|/publications/,Projects|/projects/,About|/bio/" | split: "," -%}
+{%- assign nav = "Blog|/blog/,Vita|/vita/,Presentations|/presentations/,Publications|/publications/,Projects|/projects/,About|/about/" | split: "," -%}
 {%- if page.collection == "posts" -%}{%- assign section = "/blog/" -%}{%- else -%}{%- assign section = page.url -%}{%- endif -%}
 <header class="site-header">
   <div class="site-header__inner wrap">

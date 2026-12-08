@@ -22,11 +22,15 @@
   --green: #50a14f;
   --yellow: #c18401;
   --red: #ca1243;
+  // From ef-daybreak's generated palette: a sixth accent, so every home
+  // tile can have its own.
+  --cyan: #005e8b;
   --blue-ink: #2f59b4;
   --magenta-ink: #9f249d;
   --green-ink: #346934;
   --yellow-ink: #7e5601;
   --red-ink: #b8113d;
+  --cyan-ink: #005e8b;
   --tint: 7%;
   --header-bg: rgb(250 250 250 / 0.86);
   --shadow: 0 1px 2px rgb(32 34 39 / 0.04), 0 8px 24px rgb(32 34 39 / 0.06);
@@ -51,11 +55,14 @@
   --green: #a5d080;
   --yellow: #ecc48d;
   --red: #f07178;
+  // From ef-nightbreak's generated palette.
+  --cyan: #00d3d0;
   --blue-ink: #7bbdff;
   --magenta-ink: #d8a7eb;
   --green-ink: #a5d080;
   --yellow-ink: #ecc48d;
   --red-ink: #f5a2a7;
+  --cyan-ink: #00d3d0;
   --tint: 10%;
   --header-bg: rgb(30 33 39 / 0.86);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.18);

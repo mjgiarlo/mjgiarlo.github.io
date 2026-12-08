@@ -13,8 +13,13 @@ theme. A blocking external script (not inline) keeps the CSP free of
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e2127" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="{{ '/favicon.png' | relative_url }}" type="image/png">
-<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+{%- comment -%}
+The SVG monogram for browsers that take it; the 32px ICO (with 16 and 48)
+for the rest; the photo for iOS home screens.
+{%- endcomment %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 {%- comment -%}
 jekyll-seo-tag, minus its <link rel="next"/"prev">: Firefox prefetches
 rel=next, and the CSP's default-src 'none' blocks (and reports) that fetch.

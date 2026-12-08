@@ -1,6 +1,10 @@
 ---
-title: "Bio"
-permalink: /bio/
+title: "About"
+eyebrow: "Bio"
+accent: yellow
+permalink: /about/
+redirect_from:
+  - /bio/
 date: 2021-03-23 16:28
 ---
 

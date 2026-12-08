@@ -23,7 +23,7 @@
   box-shadow: var(--shadow);
 }
 
-@each $name in blue, magenta, green, yellow, red {
+@each $name in blue, magenta, green, yellow, red, cyan {
   .tile--#{$name} {
     --accent: var(--#{$name});
     --ink: var(--#{$name}-ink);
@@ -95,31 +95,28 @@
 
 @media (min-width: 760px) {
   .tile--hello,
-  .tile--writing,
-  .tile--elsewhere {
+  .tile--now,
+  .tile--numbers,
+  .tile--writing {
     grid-column: span 12;
   }
 
-  .tile--now,
-  .tile--numbers,
   .tile--talks,
   .tile--pubs {
     grid-column: span 6;
   }
 }
 
-// Two balanced blocks: Hello (two rows) beside Now over Numbers, then
-// Writing over Publications beside the tall Talks list (two rows). Tiles
-// stretch to fill their rows, so each block shares a bottom edge; Elsewhere
-// closes the grid as a full-width strip.
+// Hello beside Now (with its GitHub activity section), By the numbers as a
+// full-width strip under both, then Posts archive over Publications beside
+// the tall Talks list (two rows). Tiles stretch to fill their rows, so each
+// block shares a bottom edge. (Social links live in the footer.)
 @media (min-width: 1040px) {
   .tile--hello {
     grid-column: 1 / span 7;
-    grid-row: span 2;
   }
 
-  .tile--now,
-  .tile--numbers {
+  .tile--now {
     grid-column: span 5;
   }
 
@@ -132,29 +129,42 @@
     grid-column: 9 / span 4;
     grid-row: span 2;
   }
-
-  .tile--elsewhere {
-    grid-column: span 12;
-  }
 }
 
-// GitHub activity shares the last row with Elsewhere when it has data
-// (_includes/github-activity.html renders nothing otherwise).
-@media (min-width: 760px) {
-  .tile--activity,
-  .tile--elsewhere.tile--paired {
-    grid-column: span 6;
-  }
+// GitHub activity, as the lower section of the Now tile, under a rule.
+// Beside Hello (1040px and up) the row stretches the tile: the section fills
+// the spare height with a taller chart (capped, so bars don't turn into
+// slabs) and spreads what's left between its parts, instead of leaving one
+// gap above it.
+.now-activity {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 10px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+
+.now-activity .activity-chart {
+  gap: 12px;
+}
+
+// space-between spreads the spare height; the tile-wide auto margin on
+// .tile__more would otherwise take it all above the footer line.
+.tile .now-activity .tile__more {
+  margin-top: 0;
 }
 
 @media (min-width: 1040px) {
-  .tile--activity {
-    grid-column: span 5;
+  .now-activity .activity-chart__bars {
+    height: 160px;
   }
+}
 
-  .tile--elsewhere.tile--paired {
-    grid-column: span 7;
-  }
+.now-activity__label {
+  font-size: 0.7rem;
 }
 
 .activity-chart {
@@ -252,7 +262,7 @@
   text-decoration: underline;
 }
 
-.tile--activity .tile__more {
+.now-activity .tile__more {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -329,7 +339,7 @@
 // Now
 .now-list {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -377,6 +387,28 @@
   grid-column: 1 / -1;
 }
 
+// As a full-width strip: three across (the date range taking two), then
+// all five in one row once there's room.
+@media (min-width: 760px) {
+  .numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .numbers__item--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1040px) {
+  .numbers {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr);
+  }
+
+  .numbers__item--wide {
+    grid-column: auto;
+  }
+}
+
 .numbers dt {
   color: var(--muted-ink);
   font: 500 0.7rem/1.3 var(--mono);
@@ -391,7 +423,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@each $name in blue, magenta, green, yellow, red {
+@each $name in blue, magenta, green, yellow, red, cyan {
   .numbers__item--#{$name} dd {
     color: var(--#{$name}-ink);
   }

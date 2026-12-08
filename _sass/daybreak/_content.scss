@@ -75,7 +75,7 @@
 .year-index {
   position: sticky;
   top: calc(var(--header-h) + 24px);
-  max-height: calc(100vh - var(--header-h) - 48px);
+  max-height: calc(100vh / var(--zoom) - var(--header-h) - 48px);
   overflow-y: auto;
   padding-top: 6px;
 }

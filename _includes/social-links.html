@@ -1,11 +1,11 @@
 {%- comment -%}
-Icon links to Mike elsewhere. Pass class="..." to style the list, and
-labeled=true to show each link's name beside its icon.
+Icon links to Mike elsewhere (the site footer). Pass class="..." to style
+the list.
 {%- endcomment -%}
-<ul class="social {{ include.class }}{% if include.labeled %} social--labeled{% endif %}">
-  <li><a class="social__link" href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icon.html name="email" %}{% if include.labeled %}<span class="social__label" aria-hidden="true">Email</span>{% endif %}</a></li>
+<ul class="social {{ include.class }}">
+  <li><a class="social__link" href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icon.html name="email" %}</a></li>
   {%- for link in site.data.profile.links %}
-  <li><a class="social__link" href="{{ link.url }}" aria-label="{{ link.label }}" title="{{ link.label }}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% include icon.html name=link.icon %}{% if include.labeled %}<span class="social__label" aria-hidden="true">{{ link.label }}</span>{% endif %}</a></li>
+  <li><a class="social__link" href="{{ link.url }}" aria-label="{{ link.label }}" title="{{ link.label }}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% include icon.html name=link.icon %}</a></li>
   {%- endfor %}
-  <li><a class="social__link" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}{% if include.labeled %}<span class="social__label" aria-hidden="true">RSS feed</span>{% endif %}</a></li>
+  <li><a class="social__link" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a></li>
 </ul>

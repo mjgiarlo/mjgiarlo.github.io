@@ -7,14 +7,32 @@
 }
 
 html {
+  --zoom: 1;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  zoom: var(--zoom);
+}
+
+// Very wide screens: scale the whole design up, as browser zoom would, so
+// text, header, tiles, and images grow together instead of the 1200px wrap
+// sitting small in the middle (user, 2026-12-08: mockup D). Zoom scales vh
+// lengths too, so heights tied to the window divide by --zoom.
+@media screen and (min-width: 1800px) {
+  html {
+    --zoom: 1.125;
+  }
+}
+
+@media screen and (min-width: 2300px) {
+  html {
+    --zoom: 1.4;
+  }
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -154,7 +172,7 @@ mark {
   background: var(--accent, var(--blue));
 }
 
-@each $name in blue, magenta, green, yellow, red {
+@each $name in blue, magenta, green, yellow, red, cyan {
   .dot--#{$name} {
     --accent: var(--#{$name});
   }

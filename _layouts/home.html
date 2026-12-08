@@ -16,7 +16,7 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
 <div class="bento wrap">
   <h1 class="visually-hidden">{{ profile.name }}</h1>
 
-  <section class="tile tile--hello tile--blue" aria-labelledby="tile-hello">
+  <section class="tile tile--hello tile--yellow" aria-labelledby="tile-hello">
     <h2 class="tile__label" id="tile-hello"><span class="dot" aria-hidden="true"></span>Hello</h2>
     <div class="hello">
       <img class="hello__avatar" src="{{ profile.avatar | relative_url }}" alt="Portrait of {{ profile.name }}" width="400" height="400">
@@ -30,7 +30,7 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
     <div class="hello__bio">
       {{ content }}
     </div>
-    <p class="tile__more"><a href="{{ '/bio/' | relative_url }}">Full bio →</a></p>
+    <p class="tile__more"><a href="{{ '/about/' | relative_url }}">Full bio →</a></p>
   </section>
 
   <section class="tile tile--now tile--green" aria-labelledby="tile-now">
@@ -43,21 +43,27 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
       </li>
       {%- endfor %}
     </ul>
+    {% include github-activity.html %}
   </section>
 
-  <section class="tile tile--numbers tile--yellow" aria-labelledby="tile-numbers">
+  {%- comment -%}
+  Each number takes its section's color (Talks blue, Publications red,
+  Posts magenta; years yellow like the bio). Every home tile has its own
+  accent; Numbers takes cyan, from Daybreak's generated palette.
+  {%- endcomment %}
+  <section class="tile tile--numbers tile--cyan" aria-labelledby="tile-numbers">
     <h2 class="tile__label" id="tile-numbers"><span class="dot" aria-hidden="true"></span>By the numbers</h2>
     <dl class="numbers">
-      <div class="numbers__item numbers__item--blue"><dt>Years in libraries</dt><dd>{{ site.time | date: "%Y" | minus: profile.libraries_since }}</dd></div>
-      <div class="numbers__item numbers__item--magenta"><dt>Talks</dt><dd>{{ talks.size }}</dd></div>
-      <div class="numbers__item numbers__item--green"><dt>Publications</dt><dd>{{ pubs.size }}</dd></div>
-      <div class="numbers__item numbers__item--red"><dt>Posts</dt><dd>{{ site.posts.size }}</dd></div>
-      <div class="numbers__item numbers__item--yellow numbers__item--wide"><dt>Blogging</dt><dd>{{ first_year }}–{{ last_year }}</dd></div>
+      <div class="numbers__item numbers__item--yellow"><dt>Years in libraries</dt><dd>{{ site.time | date: "%Y" | minus: profile.libraries_since }}</dd></div>
+      <div class="numbers__item numbers__item--blue"><dt>Talks</dt><dd>{{ talks.size }}</dd></div>
+      <div class="numbers__item numbers__item--red"><dt>Publications</dt><dd>{{ pubs.size }}</dd></div>
+      <div class="numbers__item numbers__item--magenta"><dt>Posts</dt><dd>{{ site.posts.size }}</dd></div>
+      <div class="numbers__item numbers__item--green numbers__item--wide"><dt>Blogging</dt><dd>{{ first_year }}–{{ last_year }}</dd></div>
     </dl>
   </section>
 
   <section class="tile tile--writing tile--magenta" aria-labelledby="tile-writing">
-    <h2 class="tile__label" id="tile-writing"><span class="dot" aria-hidden="true"></span>Writing archive</h2>
+    <h2 class="tile__label" id="tile-writing"><span class="dot" aria-hidden="true"></span>Posts archive</h2>
     <div class="writing">
       <figure class="year-chart">
         <ol class="year-chart__bars">
@@ -134,17 +140,5 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
       {%- endfor %}
     </ol>
     <p class="tile__more"><a href="{{ '/publications/' | relative_url }}">All {{ pubs.size }} publications →</a></p>
-  </section>
-
-  {% include github-activity.html %}
-
-  <section class="tile tile--elsewhere tile--magenta{% if site.data.github_activity %} tile--paired{% endif %}" aria-labelledby="tile-elsewhere">
-    <h2 class="tile__label" id="tile-elsewhere"><span class="dot" aria-hidden="true"></span>Elsewhere</h2>
-    {%- comment -%} Beside the GitHub tile, labeled links fill the shared row's height. {%- endcomment -%}
-    {%- if site.data.github_activity %}
-    {% include social-links.html class="social--tile" labeled=true %}
-    {%- else %}
-    {% include social-links.html class="social--tile" %}
-    {%- endif %}
   </section>
 </div>

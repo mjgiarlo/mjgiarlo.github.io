@@ -32,14 +32,14 @@ mise exec -- actionlint             # the GitHub Actions workflows
 
 Pushing to `main` builds the site and deploys it (`.github/workflows/pages.yml`). Pull requests build and run the checks but don't deploy.
 
-## GitHub activity tile
+## GitHub activity
 
-The home page's "This week on GitHub" tile is built from `_data/github_activity.json`, which `bin/github-activity` writes at build time from GitHub's GraphQL API. The file is gitignored, and visitors' browsers never call the API.
+The "This week on GitHub" section at the bottom of the home page's Now tile is built from `_data/github_activity.json`, which `bin/github-activity` writes at build time from GitHub's GraphQL API. The file is gitignored, and visitors' browsers never call the API.
 
-- **Locally:** `GITHUB_TOKEN=$(gh auth token) mise exec -- bin/github-activity`, then build. Without the file, the tile is omitted. Your own token can see contributions the workflow's can't, so local numbers may run higher than the live tile's.
-- **In CI:** the workflow fetches with its own `GITHUB_TOKEN` (read-only, public contributions only). A failed fetch builds the site without the tile.
+- **Locally:** `GITHUB_TOKEN=$(gh auth token) mise exec -- bin/github-activity`, then build. Without the file, the section is omitted and the Now tile shows only its roles. Your own token can see contributions the workflow's can't, so local numbers may run higher than the live site's.
+- **In CI:** the workflow fetches with its own `GITHUB_TOKEN` (read-only, public contributions only). A failed fetch builds the site without the section.
 - **Daily refresh:** a scheduled run (23:37 UTC) rebuilds the site and deploys only if the week's data differs from the live `/assets/github-activity.json`. If the fetch fails, it leaves the live site alone.
-- **Staleness:** if the deployed data is more than three days old by the visitor's clock, `assets/js/daybreak.js` retitles the tile "Recently on GitHub" and shows a note.
+- **Staleness:** if the deployed data is more than three days old by the visitor's clock, `assets/js/daybreak.js` retitles the section "Recently on GitHub" and shows a note.
 - **The 60-day rule:** GitHub turns off scheduled workflows in public repositories after 60 days without a commit. Once `main`'s last commit is 45 days old, the workflow's `keepalive` job re-enables it through the API, which commits nothing. GitHub doesn't document that this restarts the count, so if the schedule is ever turned off anyway, turn it back on under Actions → "Build and deploy".
 
 ## Notes

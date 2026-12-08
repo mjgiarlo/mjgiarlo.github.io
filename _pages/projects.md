@@ -1,5 +1,7 @@
 ---
 title: "Projects"
+eyebrow: "Work streams"
+accent: green
 permalink: /projects/
 date: 2012-04-21 22:23
 last_modified_at: 2026-12-05

@@ -1,5 +1,7 @@
 ---
 title: "Publications"
+eyebrow: "Writing"
+accent: red
 permalink: /publications/
 date: 2013-12-21 22:28
 last_modified_at: 2026-12-05

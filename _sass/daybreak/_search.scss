@@ -4,7 +4,9 @@
   width: min(680px, calc(100vw - 24px));
   max-width: none;
   max-height: none;
-  margin: min(12vh, 96px) auto auto;
+  // vh lengths divide by --zoom (see _base.scss) so the dialog fits short,
+  // very wide windows.
+  margin: min(12vh / var(--zoom), 96px) auto auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -32,7 +34,7 @@
 .search__panel {
   display: flex;
   flex-direction: column;
-  max-height: min(72vh, 640px);
+  max-height: min(72vh / var(--zoom), 640px);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;

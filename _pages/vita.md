@@ -1,6 +1,7 @@
 ---
 title: "Vita"
 eyebrow: "Curriculum vitae"
+accent: yellow
 permalink: /vita/
 date: 2012-04-21 22:28
 last_modified_at: 2026-12-05
