@@ -95,7 +95,7 @@
 
 @media (min-width: 760px) {
   .tile--hello,
-  .tile--now,
+  .tile--recent,
   .tile--numbers,
   .tile--writing {
     grid-column: span 12;
@@ -107,17 +107,23 @@
   }
 }
 
-// Hello beside Now (with its GitHub activity section), By the numbers as a
-// full-width strip under both, then Posts over Publications beside
-// the tall Talks list (two rows). Tiles stretch to fill their rows, so each
-// block shares a bottom edge. (Social links live in the footer.)
+// Hello, World (bio and what I'm doing now) beside Recent work (a week of
+// GitHub activity), By the numbers as a full-width strip under both, then
+// Posts over Publications beside the tall Talks list (two rows). Tiles
+// stretch to fill their rows, so each block shares a bottom edge. (Social
+// links live in the footer.)
 @media (min-width: 1040px) {
   .tile--hello {
     grid-column: 1 / span 7;
   }
 
-  .tile--now {
+  .tile--recent {
     grid-column: span 5;
+  }
+
+  // No activity data, so no Recent work tile: Hello takes the row.
+  .tile--hello.tile--solo {
+    grid-column: 1 / -1;
   }
 
   .tile--writing,
@@ -131,19 +137,28 @@
   }
 }
 
-// GitHub activity, as the lower section of the Now tile, under a rule.
-// Beside Hello (1040px and up) the row stretches the tile: the section fills
-// the spare height with a taller chart (capped, so bars don't turn into
-// slabs) and spreads what's left between its parts, instead of leaving one
-// gap above it.
+// GitHub activity, the body of the Recent work tile. Beside Hello (1040px and
+// up) the row stretches the tile: the section fills the spare height with a
+// taller chart (capped, so bars don't turn into slabs) and spreads what's
+// left between its parts, instead of leaving one gap at the bottom.
 .now-activity {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+
+// What I'm doing now, under the bio in Hello, World.
+.hello-now .now-list {
+  gap: 10px;
+}
+
+// Full width (no Recent work tile), keep the bio and Now list to a
+// readable measure.
+.tile--solo .hello__bio,
+.tile--solo .hello-now {
+  max-width: 75ch;
 }
 
 // space-between spreads the spare height; the tile-wide auto margin on
@@ -156,10 +171,6 @@
   .now-activity .activity-chart__bars {
     height: 120px;
   }
-}
-
-.now-activity__label {
-  font-size: 0.7rem;
 }
 
 .activity-chart {

@@ -1,7 +1,7 @@
 {%- comment -%}
 "This week on GitHub": a week of activity from _data/github_activity.json,
-written at build time by bin/github-activity, as a section of the Now tile
-(taking its green). Renders nothing without data.
+written at build time by bin/github-activity, as the body of the home page's
+Recent work tile. Renders nothing without data.
 {%- endcomment -%}
 {%- assign activity = site.data.github_activity -%}
 {%- if activity -%}
@@ -14,7 +14,8 @@ assets/js/daybreak.js compares data-activity-generated with the visitor's
 clock and, past a few days, retitles the tile and shows the stale note.
 {%- endcomment %}
 <section class="now-activity" aria-labelledby="tile-activity" data-activity-generated="{{ activity.generated_at | escape }}">
-  <h3 class="tile__label now-activity__label" id="tile-activity"><span data-activity-title>This week on GitHub</span></h3>
+  {%- comment -%} Named for screen readers; the tile's own label ("Recent work") is what shows. {%- endcomment %}
+  <h3 class="visually-hidden" id="tile-activity"><span data-activity-title>This week on GitHub</span></h3>
   <p class="activity__stale" data-activity-stale hidden>These numbers haven’t been refreshed lately; newer activity is on GitHub.</p>
   {%- if activity.quiet %}
   <p class="activity__quiet">A quiet week on GitHub.</p>

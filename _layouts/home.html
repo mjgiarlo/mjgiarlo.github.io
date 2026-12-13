@@ -16,8 +16,13 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
 <div class="bento wrap">
   <h1 class="visually-hidden">{{ profile.name }}</h1>
 
-  <section class="tile tile--hello tile--yellow" aria-labelledby="tile-hello">
-    <h2 class="tile__label" id="tile-hello"><span class="dot" aria-hidden="true"></span>Hello</h2>
+  {%- comment -%}
+  Hello, World: who I am, a short bio, and what I'm doing now (_data/now.yml).
+  Beside it, Recent work: a week of GitHub activity. Without activity data
+  that tile is left out and Hello takes the whole row (.tile--solo).
+  {%- endcomment %}
+  <section class="tile tile--hello tile--yellow{% unless site.data.github_activity %} tile--solo{% endunless %}" aria-labelledby="tile-hello">
+    <h2 class="tile__label" id="tile-hello"><span class="dot" aria-hidden="true"></span>Hello, World</h2>
     <div class="hello">
       <img class="hello__avatar" src="{{ profile.avatar | relative_url }}" alt="Portrait of {{ profile.name }}" width="400" height="400">
       <div class="hello__id">
@@ -29,21 +34,27 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
     <div class="hello__bio">
       {{ content }}
     </div>
+    <div class="hello-now">
+      <h3 class="mini-label">Now</h3>
+      <ul class="now-list">
+        {%- for item in site.data.now %}
+        <li>
+          <p class="now-list__name">{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</p>
+          <p class="now-list__role">{{ item.role }}{% if item.dates %} <span class="mono">({{ item.dates }})</span>{% endif %}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
     <p class="tile__more"><a href="{{ '/about/' | relative_url }}">More about me →</a></p>
   </section>
 
-  <section class="tile tile--now tile--green" aria-labelledby="tile-now">
-    <h2 class="tile__label" id="tile-now"><span class="dot" aria-hidden="true"></span>Now</h2>
-    <ul class="now-list">
-      {%- for item in site.data.now %}
-      <li>
-        <p class="now-list__name">{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</p>
-        <p class="now-list__role">{{ item.role }}{% if item.dates %} <span class="mono">({{ item.dates }})</span>{% endif %}</p>
-      </li>
-      {%- endfor %}
-    </ul>
+  {%- if site.data.github_activity %}
+
+  <section class="tile tile--recent tile--green" aria-labelledby="tile-recent">
+    <h2 class="tile__label" id="tile-recent"><span class="dot" aria-hidden="true"></span>Recent work</h2>
     {% include github-activity.html %}
   </section>
+  {%- endif %}
 
   {%- comment -%}
   Each number takes its section's color (Talks blue, Publications red,
