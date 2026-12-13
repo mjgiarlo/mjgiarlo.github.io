@@ -16,6 +16,7 @@ September 2015 - Present
   * Contributed to the [Oxford Common File Layout Extensions](https://github.com/OCFL/extensions).
   * Contributed to RIALTO, Stanford's research intelligence system, and to the Libraries' Data Service Charrette on data for large corpus text analysis and model training.
   * Served on the Samvera Steering Group.
+  * Completed the Stanford Technical Leadership Program (2021), and co-led and co-presented the cohort project *The Future of Work at Stanford*.
 * Focuses on the design, development, and maintenance of Stanford's digital library, especially the Stanford Digital Repository (SDR)
 * Coordinates the agile- and community-based development of SDR and its components, working extensively with open source software and projects
 * Performs difficult or complex programming and analysis work typically involving multi-project leadership and broad responsibility
@@ -221,6 +222,24 @@ June 1996 – June 1999
 <dt><span class="date">May 1995</span></dt>
 
 <dd markdown="span">Associate of Arts in Liberal Arts, Middlesex County College, Edison, NJ, US</dd>
+
+</dl>
+
+## Professional Development
+
+<dl class="dates">
+
+<dt><span class="date">2021</span></dt>
+
+<dd markdown="span">[Stanford Technical Leadership Program (STLP)](https://itcommunity.stanford.edu/programs/leadership/stlp), Stanford University IT Community: a nine-month leadership program for Stanford technical staff, led by MOR Associates ("Lead From Where You Are"). Co-led the cohort project _The Future of Work at Stanford_ with Pauline Becker, Cindy Berhtram, Supriya Bhagwat, Aaron Collier, James Dornan, Chris Guest, and Kingshuk Roy: cross-campus discussions with Stanford offices including the Graduate School of Business, University Human Resources, and Parking & Transportation; a staff survey (85 responses); and recommendations for supporting staff in all work modalities, presented to the STLP 2021 cohort.</dd>
+
+<dt><span class="date">2011–2014</span></dt>
+
+<dd markdown="span">Deviate, while at The Pennsylvania State University: communication training for the Digital Library Technologies team with Ryan Blanck and Angela Clark (2011–2012), followed by professional coaching with Ryan Blanck (2012–2014).</dd>
+
+<dt><span class="date">2009–2010</span></dt>
+
+<dd markdown="span">Action Learning Program, MOR Associates, The Pennsylvania State University: a facilitated program in which teams of IT staff worked on university initiatives. Served on the Data Storage working group's team, which split into a steering committee pursuing a vendor storage solution and a technical team pursuing metadata archiving.</dd>
 
 </dl>
 

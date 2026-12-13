@@ -14,6 +14,8 @@ sections:
     label: Experience
   - id: education
     label: Education
+  - id: professional-development
+    label: Development
   - id: honors-and-awards
     label: Honors
   - id: professional-memberships

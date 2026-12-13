@@ -234,6 +234,64 @@
   max-width: 78ch;
 }
 
+// A collapsible third-person bio on the About page (a native <details>, so it
+// needs no script and works by keyboard): a tinted card in the page's accent, its
+// summary a full-width toggle with a chevron that turns when open.
+.bio-short {
+  @include base.accent-card;
+  margin-top: 2rem;
+  padding: 0 18px;
+}
+
+.bio-short > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  color: var(--ink);
+  font: 500 0.95rem/1.4 var(--mono);
+  list-style: none;
+  cursor: pointer;
+}
+
+.bio-short > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bio-short > summary::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.bio-short[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.bio-short > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.bio-short[open] {
+  padding-bottom: 4px;
+}
+
+@media print {
+  .bio-short {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
 .post {
   padding-block: 40px 8px;
 }
