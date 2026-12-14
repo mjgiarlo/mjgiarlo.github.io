@@ -1,0 +1,25 @@
+# Where I've worked, oldest first: the About page's career path strip
+# (_includes/career-path.html). Freelance work stays on the vita.
+#
+# where:  the institution, short
+# years:  as shown on the strip
+# color:  a Daybreak color for the stop's dot
+
+- where: Rutgers
+  years: 1999–2005
+  color: red
+- where: Univ. of Washington
+  years: 2005–2006
+  color: magenta
+- where: Princeton
+  years: 2006–2007
+  color: yellow
+- where: Library of Congress
+  years: 2007–2009
+  color: blue
+- where: Penn State
+  years: 2009–2015
+  color: green
+- where: Stanford
+  years: 2015–
+  color: cyan

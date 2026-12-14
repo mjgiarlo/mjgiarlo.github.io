@@ -1,0 +1,13 @@
+{%- comment -%}
+The About page's career path: one stop per institution in _data/career.yml,
+oldest first, on a line (a row on wide screens, a column on phones).
+{%- endcomment -%}
+<ol class="career-path" aria-label="Where I've worked">
+  {%- for c in site.data.career %}
+  <li class="career-path__stop career-path__stop--{{ c.color }}">
+    <span class="career-path__dot" aria-hidden="true"></span>
+    <span class="career-path__where">{{ c.where | escape }}</span>
+    <span class="career-path__years">{{ c.years | escape }}</span>
+  </li>
+  {%- endfor %}
+</ol>

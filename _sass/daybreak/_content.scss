@@ -246,61 +246,180 @@
   max-width: 78ch;
 }
 
-// A collapsible third-person bio on the About page (a native <details>, so it
-// needs no script and works by keyboard): a tinted card in the page's accent, its
-// summary a full-width toggle with a chevron that turns when open.
-.bio-short {
-  @include base.accent-card;
-  margin-top: 2rem;
-  padding: 0 18px;
+// ---- About page -------------------------------------------------------------
+// All written in Markdown, with kramdown classes ({: .lead} and friends):
+// a portrait floated beside a larger opening paragraph, a career path strip
+// (_includes/career-path.html), a pull quote, and the third-person short bio
+// as a tinted card. Everything takes the page accent (cyan).
+.prose .about-portrait {
+  float: right;
+  width: 168px;
+  height: 168px;
+  margin: 0.2rem 0 1rem 1.75rem;
+  border: 4px solid var(--card);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow);
 }
 
-.bio-short > summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 0;
-  color: var(--ink);
-  font: 500 0.95rem/1.4 var(--mono);
+.prose .lead {
+  color: var(--strong);
+  font-size: 1.3rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .prose .about-portrait {
+    width: 112px;
+    height: 112px;
+    margin-left: 1rem;
+  }
+
+  .prose .lead {
+    font-size: 1.15rem;
+  }
+}
+
+// Oldest to newest along a line, each stop a colored dot over the
+// institution and years. A column with the line on the left on phones.
+.prose .career-path {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  clear: both;
+  margin: 2rem 0;
+  padding: 18px 20px 16px;
   list-style: none;
-  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--card));
 }
 
-.bio-short > summary::-webkit-details-marker {
-  display: none;
+.prose .career-path__stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0 4px;
+  text-align: center;
 }
 
-.bio-short > summary::before {
+// The line between stops: from this dot's center to the next one's.
+.career-path__stop:not(:last-child)::after {
   content: "";
-  flex: none;
-  width: 0.5em;
-  height: 0.5em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.15s;
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: color-mix(in srgb, var(--accent) 40%, var(--card));
 }
 
-.bio-short[open] > summary::before {
-  transform: rotate(45deg);
+.career-path__dot {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin-bottom: 6px;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-.bio-short > summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px;
+@each $name in blue, magenta, green, yellow, red, cyan {
+  .career-path__stop--#{$name} {
+    --dot: var(--#{$name});
+  }
 }
 
-.bio-short[open] {
-  padding-bottom: 4px;
+.career-path__where {
+  color: var(--strong);
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.career-path__years {
+  color: var(--ink);
+  font: 500 0.78rem/1.4 var(--mono);
+}
+
+@media (max-width: 640px) {
+  .prose .career-path {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .prose .career-path__stop {
+    grid-template-columns: 16px auto 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .career-path__dot {
+    margin: 0;
+  }
+
+  .career-path__years {
+    justify-self: end;
+  }
+
+  .career-path__stop:not(:last-child)::after {
+    top: 50%;
+    left: 7px;
+    width: 2px;
+    height: calc(100% + 10px);
+  }
+}
+
+// A line pulled from the opening paragraph, set large between the cyan
+// rules, instead of the usual (magenta) blockquote card.
+.prose .pull-quote {
+  margin: 2.25rem 0;
+  padding: 1.1rem 0;
+  border: 0;
+  border-block: 2px solid var(--accent);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.prose .pull-quote p::before {
+  content: "\201C";
+}
+
+.prose .pull-quote p::after {
+  content: "\201D";
+}
+
+// The third-person bio: a tinted card in the page accent, ready to copy.
+.prose .bio-card {
+  @include base.accent-card;
+  padding: 1.1rem 1.4rem;
+  border-left: 1px solid var(--line);
 }
 
 @media print {
-  .bio-short {
+  .prose .bio-card {
     padding: 0;
     border: 0;
     background: none;
     box-shadow: none;
+  }
+
+  .career-path {
+    break-inside: avoid;
   }
 }
 
