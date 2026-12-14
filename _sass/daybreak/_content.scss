@@ -887,37 +887,6 @@ a.post-meta__section:hover {
   }
 }
 
-// Compact entries (the projects page's "Other past projects"): name and pill
-// only, in smaller cards, more to a row.
-@media screen {
-  .entries--compact {
-    gap: 12px;
-  }
-
-  .entries--compact .entry {
-    gap: 6px;
-    padding: 14px 16px;
-  }
-}
-
-@media screen and (min-width: 600px) {
-  .entries--compact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media screen and (min-width: 760px) {
-  .entries--compact {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media screen and (min-width: 1800px) {
-  .entries--compact {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 // ---- Blog list --------------------------------------------------------------
 // Posts as magenta cards: one column on phones, two from 600px, three from
 // 1100px (beside the year rail). Each card is a link target as a whole (the

@@ -1,102 +1,152 @@
-# Projects, rendered on /projects/ by _includes/projects-list.html.
-#
-# current:  projects I work on now
-# past:     earlier projects, with a description
-# other:    smaller past projects, shown as compact cards
+# Projects, rendered on /projects/ by _includes/projects-list.html and in
+# search.json. A moderate list of the highest-impact work, newest first:
+# ongoing projects (years ending in "–") by start year, then the rest by end
+# year, most recent first. Keep the file in that order; it renders as-is.
 #
 # name:     project name (the card's title)
 # url:      link for the name (optional)
-# where:    where the work happened; shown as the card's pill
-# summary:  one or two sentences; may contain inline Markdown (current, past)
+# years:    "2018–" (ongoing), "2015–2018", or "2022"; shown as the card's pill
+# where:    where the work happened
+# summary:  one or two sentences; may contain inline Markdown
 # links:    list of {label, url} (optional)
 
-current:
-  - name: Stanford Digital Repository (SDR)
-    url: https://sdr.library.stanford.edu/
-    where: Stanford Libraries
-    summary: Stanford's preservation and access repository, which I help design, build, and maintain. Our team migrated SDR to a new datastore and data model, an effort we wrote up for the *Code4Lib Journal*.
-    links:
-      - label: Argo
-        url: https://github.com/sul-dlss/argo
-      - label: cocina-models
-        url: https://github.com/sul-dlss/cocina-models
-      - label: dor-services-app
-        url: https://github.com/sul-dlss/dor-services-app
-      - label: preservation_catalog
-        url: https://github.com/sul-dlss/preservation_catalog
-      - label: sdr-client
-        url: https://github.com/sul-dlss/sdr-client
-      - label: Article
-        url: https://journal.code4lib.org/articles/17290
+- name: Argo B3
+  url: https://github.com/sul-dlss/argo-b3
+  years: 2025–
+  where: Stanford Libraries
+  summary: A rebuild of Argo, the app staff use to manage everything in the Stanford Digital Repository. I was scrum lead for its fall 2025 work cycle.
 
-  - name: Oxford Common File Layout (OCFL)
-    url: https://ocfl.io/
-    where: OCFL community
-    summary: A specification for storing digital objects in a transparent, application-independent way. I contributed to the OCFL Extensions.
-    links:
-      - label: OCFL Extensions
-        url: https://github.com/OCFL/extensions
+- name: H3
+  url: https://github.com/sul-dlss/hungry-hungry-hippo
+  years: 2024–
+  where: Stanford Libraries
+  summary: The self-deposit app for the Stanford Digital Repository, where Stanford researchers deposit their work. It replaced H2 in 2025.
 
-past:
-  - name: Hyku and Hydra-in-a-Box
-    url: https://github.com/samvera/hyku
-    where: Stanford Libraries
-    summary: I was the technical manager of the Hydra-in-a-Box project (2015–2017) and the product owner of Hyku, the multi-tenant Samvera repository the project produced.
+- name: cocina-models
+  url: https://github.com/sul-dlss/cocina-models
+  years: 2019–
+  where: Stanford Libraries
+  summary: SDR's data model, the JSON schema and Ruby library every SDR application shares. I've been a core contributor since it started in 2019.
 
-  - name: Hyrax
-    url: https://github.com/samvera/hyrax
-    where: Samvera community
-    summary: A Samvera-based repository front end, extracted from Sufia and CurationConcerns. I contributed to it and served as a product owner for community development sprints.
+- name: Stanford Digital Repository (SDR)
+  url: https://sdr.library.stanford.edu/
+  years: 2018–
+  where: Stanford Libraries
+  summary: Stanford's preservation and access repository, which I help design, build, and maintain. Our team migrated SDR to a new datastore and data model, an effort we wrote up for the *Code4Lib Journal*.
+  links:
+    - label: Argo
+      url: https://github.com/sul-dlss/argo
+    - label: preservation_catalog
+      url: https://github.com/sul-dlss/preservation_catalog
+    - label: sdr-client
+      url: https://github.com/sul-dlss/sdr-client
+    - label: Article
+      url: https://journal.code4lib.org/articles/17290
 
-  - name: Samvera (née Hydra Project)
-    url: https://samvera.org/
-    where: Samvera community
-    summary: A community that collaboratively develops open source repository software. I served on its Steering Group, starting in 2014, and contributed to its interest and working group framework and to the charter of its Code of Conduct working group.
+- name: dor-services-app
+  url: https://github.com/sul-dlss/dor-services-app
+  years: 2018–
+  where: Stanford Libraries
+  summary: The core service behind SDR, an HTTP API the other SDR applications use to create, update, version, and preserve objects. I've been one of its main contributors since 2018.
 
-  - name: RIALTO
-    url: https://doi.org/10.7490/f1000research.1116750.1
-    where: Stanford Libraries
-    summary: Stanford's research intelligence system, for which I was part of the development team.
+- name: Deployment and developer tooling
+  years: 2015–
+  where: Stanford Libraries
+  summary: The shared tools our team uses to deploy and maintain dozens of applications, and the playbook of practices behind them. I'm among the top contributors to each.
+  links:
+    - label: dlss-capistrano
+      url: https://github.com/sul-dlss/dlss-capistrano
+    - label: sdr-deploy
+      url: https://github.com/sul-dlss/sdr-deploy
+    - label: DeveloperPlaybook
+      url: https://github.com/sul-dlss/DeveloperPlaybook
 
-  - name: ScholarSphere
-    url: https://github.com/psu-stewardship/scholarsphere
-    where: Penn State
-    summary: Penn State's institutional repository, a Ruby on Rails application built on Blacklight and Hydra, with Solr for search and indexing and Fedora Commons for digital asset management.
+- name: Heracles ETD
+  url: https://github.com/sul-dlss/heracles-etd
+  years: "2025"
+  where: Stanford Libraries
+  summary: The app Stanford students use to deposit their theses and dissertations into SDR, which replaced a legacy Hydra app when it launched in September 2025.
 
-  - name: ArchiveSphere
-    url: https://github.com/psu-stewardship/archivesphere
-    where: Penn State
-    summary: A Hydra-based web application providing archival collections management and delivery for the Special Collections Library and University Archives.
+- name: H2
+  url: https://github.com/sul-dlss-deprecated/happy-heron
+  years: 2020–2025
+  where: Stanford Libraries
+  summary: SDR's self-deposit app before H3. I led the migration of deposits from Hydrus, the app it replaced in 2021.
 
-  - name: Digital Stewardship
-    url: http://stewardship.psu.edu/
-    where: Penn State
-    summary: An institutional initiative to address digital content and data management needs in areas such as digital library collections, scholarly communications, electronic records archiving, and research data management.
+- name: Engineering architecture decision records
+  url: https://github.com/sul-dlss-labs/engineering-design-adrs
+  years: 2019–2024
+  where: Stanford Libraries
+  summary: Architecture decision records for Stanford Libraries' digital library engineering team, written so decisions and their reasons outlive the meetings that made them. I was the most active contributor.
 
-  - name: CURATEcamp
-    url: http://curatecamp.org/
-    where: Community
-    summary: A series of unconference-style events connecting practitioners and technologists interested in digital curation.
+- name: RIALTO
+  url: https://doi.org/10.7490/f1000research.1116750.1
+  years: 2017–2021
+  where: Stanford Libraries
+  summary: Stanford's research intelligence system, for which I was part of the development team.
+  links:
+    - label: rialto-etl
+      url: https://github.com/sul-dlss-deprecated/rialto-etl
 
-other:
-  - {name: Hacking Science, url: "http://sites.psu.edu/hackingscience/", where: Penn State}
-  - {name: active-fedora, url: "https://github.com/psu-stewardship/active_fedora", where: Penn State}
-  - {name: noid, url: "https://github.com/psu-stewardship/noid", where: Penn State}
-  - {name: Databib, url: "http://databib.org/", where: Penn State}
-  - {name: CAPS, url: "https://github.com/psu-stewardship/caps", where: Penn State}
-  - {name: World Digital Library, url: "http://www.wdl.org/", where: Library of Congress}
-  - {name: NISO Institutional Identifiers, url: "http://www.niso.org/workrooms/i2", where: NISO}
-  - {name: arkpy, url: "https://github.com/mjgiarlo/arkpy", where: Open source}
-  - {name: RESTful Bag Server, url: "https://github.com/mjgiarlo/restful-bag-server", where: Open source}
-  - {name: Pairtree, url: "https://github.com/mjgiarlo/pairtree", where: Open source}
-  - {name: Namaste, url: "https://github.com/mjgiarlo/namaste", where: Open source}
-  - {name: Dflat, url: "https://github.com/mjgiarlo/dflat", where: Open source}
-  - {name: Library-Callnumber-LC, url: "https://github.com/mjgiarlo/library-callnumber-lc", where: Open source}
-  - {name: Noidman, url: "http://code.google.com/p/noidman/", where: Open source}
-  - {name: xqOAI, url: "http://code.google.com/p/xqoai/", where: Open source}
-  - {name: JSONovich (Firefox), url: "https://addons.mozilla.org/en-US/firefox/addon/jsonovich/", where: Open source}
-  - {name: unAPI (WordPress), url: "http://wordpress.org/extend/plugins/unapi/", where: Open source}
-  - {name: OAI-ORE (WordPress), url: "http://wordpress.org/extend/plugins/oai-ore/", where: Open source}
-  - {name: LinkPURL (WordPress), url: "http://wordpress.org/extend/plugins/linkpurl/", where: Open source}
-  - {name: OpenWMS, url: "http://rucore.libraries.rutgers.edu/open/projects/openwms/", where: Rutgers}
-  - {name: NJ Digital Highway, url: "http://www.njdigitalhighway.org/", where: Rutgers}
+- name: Code4Lib Code of Conduct
+  url: https://github.com/code4lib/code-of-conduct
+  years: 2012–2021
+  where: Code4Lib community
+  summary: The code of conduct for Code4Lib's conferences, chat, and mailing lists, which I helped write and maintain.
+
+- name: Hyrax
+  url: https://github.com/samvera/hyrax
+  years: 2016–2020
+  where: Samvera community
+  summary: The most widely used Samvera repository front end, extracted from Sufia and CurationConcerns. I contributed to it and served as a product owner for community development sprints.
+
+- name: Hyku and Hydra-in-a-Box
+  url: https://github.com/samvera/hyku
+  years: 2015–2018
+  where: Stanford Libraries
+  summary: I was the technical manager of the IMLS-funded Hydra-in-a-Box project and the product owner of Hyku, the multi-tenant Samvera repository the project produced.
+
+- name: Sufia
+  url: https://github.com/samvera-deprecated/sufia
+  years: 2012–2018
+  where: Penn State, then Samvera
+  summary: A Hydra repository front end we extracted from ScholarSphere so other institutions could build on it. It became the basis of Hyrax.
+
+- name: ScholarSphere
+  url: https://github.com/psu-libraries/scholarsphere-3
+  years: 2011–2015
+  where: Penn State
+  summary: Penn State's institutional repository, built on Hydra, Blacklight, Solr, and Fedora. I designed its architecture and co-developed it, as part of Penn State's Digital Stewardship program.
+
+- name: Databib
+  url: https://web.archive.org/web/20141217004839/http://databib.org/
+  years: 2011–2013
+  where: Penn State and Purdue
+  summary: A crowdsourced annotated bibliography of research data repositories, later merged into re3data.org. I was co-principal investigator and technical project manager.
+
+- name: CURATEcamp
+  url: http://curatecamp.org/
+  years: 2010–2012
+  where: Digital curation community
+  summary: A series of unconferences connecting practitioners and technologists interested in digital curation. I co-founded it and facilitated several events.
+
+- name: NISO Institutional Identifiers (I²)
+  url: https://www.niso.org/standards-committees/institutional-identifiers
+  years: 2008–2012
+  where: NISO
+  summary: A NISO working group on identifiers for institutions. I served on its core group and co-chaired its institutional repositories scenario group.
+  links:
+    - label: Survey report
+      url: https://doi.org/10.3789/isqv21n4.200907
+
+- name: World Digital Library
+  url: https://www.loc.gov/collections/world-digital-library/
+  years: 2007–2009
+  where: Library of Congress
+  summary: An international digital library of cultural treasures. I built the descriptive metadata mapping utility for its cataloging application and coordinated packaging and transfer between its cataloging and exhibit applications.
+
+- name: New Jersey Digital Highway
+  url: https://njdigitalhighway.org/
+  years: 2002–2005
+  where: Rutgers
+  summary: A statewide initiative to discover and provide access to New Jersey's cultural heritage. I designed its infrastructure, with Rutgers' RUcore repository, and served as release manager.

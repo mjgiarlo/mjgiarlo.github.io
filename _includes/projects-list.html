@@ -1,15 +1,15 @@
 {%- comment -%}
-Renders a list from _data/projects.yml as entry cards, like the talks and
-publications lists. Pass items=site.data.projects.current (or .past, .other);
-compact=true renders name and pill only, in a denser grid. Ids (project-slug)
-let other pages link to a card.
+Renders _data/projects.yml as entry cards, like the talks and publications
+lists: years as the pill, then name, where, summary, and links. Ids
+(project-slug) let other pages link to a card.
 {%- endcomment -%}
-<ol class="entries entries--projects{% if include.compact %} entries--compact{% endif %}">
-  {%- for p in include.items %}
+<ol class="entries entries--projects">
+  {%- for p in site.data.projects %}
   <li class="entry" id="project-{{ p.name | slugify }}">
-    <span class="date">{{ p.where | escape }}</span>
+    <span class="date">{{ p.years | escape }}</span>
     <div class="entry__body">
       <p class="entry__title">{% if p.url %}<a href="{{ p.url }}">{{ p.name | escape }}</a>{% else %}{{ p.name | escape }}{% endif %}</p>
+      <p class="entry__meta">{{ p.where | escape }}</p>
       {%- if p.summary %}
       <p class="entry__venue">{{ p.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       {%- endif %}
