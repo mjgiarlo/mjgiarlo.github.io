@@ -10,7 +10,12 @@ html {
   --zoom: 1;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  // --sticky-h: the sticky page header's height, set by daybreak.js. The
+  // 24px buffer and the bottom padding keep a keyboard-focused link from
+  // ending up under the sticky headers or just off the bottom of the window
+  // (WCAG 2.4.11/2.4.12; seen tabbing through the vita in Firefox).
+  scroll-padding-top: calc(var(--header-h) + var(--sticky-h, 0px) + 24px);
+  scroll-padding-bottom: 40px;
   zoom: var(--zoom);
 }
 

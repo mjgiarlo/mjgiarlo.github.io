@@ -57,11 +57,6 @@
   color: var(--ink, var(--blue-ink));
 }
 
-// Section headings land below the sticky site header.
-.page-shell--sections .prose h2 {
-  scroll-margin-top: calc(var(--header-h) + 16px);
-}
-
 // The "Posts by year" label (blog and archive headers).
 .section-nav__label {
   margin: 0 0 10px;
@@ -136,6 +131,38 @@
 .page-header {
   max-width: 72ch;
   margin-bottom: 32px;
+}
+
+// The page header, whole, sticks under the site header on wide,
+// tall-enough screens (on phones it would eat the viewport). Once stuck,
+// daybreak.js adds .is-stuck, which only draws a hairline and a soft
+// shadow under it (user, 2026-12-14: keep the full header, not a condensed
+// one). The match must stay in step with STICKY_QUERY in daybreak.js.
+// Screen only: print is untouched.
+.page-header__sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+}
+
+@media screen and (min-width: 760px) and (min-height: 760px) {
+  .page-header {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 10;
+    background: var(--bg);
+  }
+
+  // Padding in both states, so sticking doesn't change the height (and
+  // --sticky-h stays true).
+  .page-header {
+    padding-block: 12px;
+    border-bottom: 1px solid transparent;
+  }
+
+  .page-header.is-stuck {
+    border-bottom-color: var(--line);
+    box-shadow: 0 10px 18px -16px rgb(0 0 0 / 0.35);
+  }
 }
 
 .page-title,

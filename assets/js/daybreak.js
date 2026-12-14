@@ -1,5 +1,6 @@
 // Daybreak theme behavior: theme toggle, mobile nav, vita printing, the
-// GitHub activity tile's stale check, and the command-palette search. Plain ES2017, no dependencies.
+// sticky page header, the GitHub activity tile's stale check, and the
+// command-palette search. Plain ES2017, no dependencies.
 (function () {
   "use strict";
 
@@ -71,6 +72,84 @@
     document.querySelectorAll("[data-print]").forEach(function (button) {
       button.addEventListener("click", function () { window.print(); });
     });
+  }
+
+  // ---- Sticky page header ----------------------------------------------------
+  // On wide, tall-enough screens the whole page header (title, lede, and the
+  // blog's year chips or the vita's section chips) sticks under the site
+  // header; CSS does the sticking (_content.scss). Here: mark it .is-stuck
+  // once stuck (CSS draws a hairline and shadow), and publish its height as
+  // --sticky-h, so anchor targets (#talk-…, vita sections) land below it
+  // instead of under it.
+  var STICKY_QUERY = "(min-width: 760px) and (min-height: 760px)";
+
+  function initStickyHeader() {
+    var header = document.querySelector(".page-header");
+    var siteHeader = document.querySelector(".site-header");
+    if (!header || !siteHeader || !("IntersectionObserver" in window)) return;
+    var wide = window.matchMedia(STICKY_QUERY);
+
+    // A hairline just above the header: once it scrolls under the site
+    // header, the page header is stuck.
+    var sentinel = document.createElement("div");
+    sentinel.className = "page-header__sentinel";
+    sentinel.setAttribute("aria-hidden", "true");
+    header.parentNode.insertBefore(sentinel, header);
+
+    // The header's height (the same stuck or not). CSSOM writes are
+    // allowed by the CSP.
+    function measure() {
+      if (!wide.matches) {
+        root.style.removeProperty("--sticky-h");
+        return;
+      }
+      root.style.setProperty("--sticky-h", header.offsetHeight + "px");
+    }
+
+    // The observer's margin is the site header's rendered height, which
+    // changes when the window crosses a zoom breakpoint (_base.scss), so
+    // resizing re-observes when it changes.
+    var observer = null;
+    var observedTop = -1;
+    function observe() {
+      if (observer) observer.disconnect();
+      var top = Math.round(siteHeader.getBoundingClientRect().height);
+      observedTop = top;
+      observer = new IntersectionObserver(function (entries) {
+        var entry = entries[entries.length - 1];
+        var stuck = wide.matches && !entry.isIntersecting && entry.boundingClientRect.top < top;
+        header.classList.toggle("is-stuck", stuck);
+      }, { rootMargin: "-" + (top + 1) + "px 0px 0px 0px", threshold: 0 });
+      observer.observe(sentinel);
+    }
+
+    function refresh() {
+      measure();
+      observe();
+    }
+
+    refresh();
+    wide.addEventListener("change", refresh);
+    var pending = false;
+    window.addEventListener("resize", function () {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () {
+        pending = false;
+        measure();
+        if (Math.round(siteHeader.getBoundingClientRect().height) !== observedTop) observe();
+      });
+    });
+
+    // Arriving at an anchor: the browser scrolled before --sticky-h was set.
+    // A malformed fragment (e.g. "#%") is ignored rather than allowed to
+    // throw and stop the rest of init (search) from running.
+    if (window.location.hash && wide.matches) {
+      var id = null;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { id = null; }
+      var target = id && document.getElementById(id);
+      if (target) window.requestAnimationFrame(function () { target.scrollIntoView({ block: "start" }); });
+    }
   }
 
   // ---- GitHub activity tile -------------------------------------------------
@@ -433,6 +512,7 @@
     initTheme();
     initNav();
     initPrint();
+    initStickyHeader();
     initActivity();
     initSearch();
   }
