@@ -149,15 +149,19 @@
   gap: 12px;
 }
 
-// What I'm doing now, under the bio in Hello, World.
+// What I'm doing now, to the right of name and photo in Hello, World. It
+// wraps under them when the tile is too narrow for three columns.
+.hello-now {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
 .hello-now .now-list {
   gap: 10px;
 }
 
-// Full width (no Recent work tile), keep the bio and Now list to a
-// readable measure.
-.tile--solo .hello__bio,
-.tile--solo .hello-now {
+// Full width (no Recent work tile), keep the bio to a readable measure.
+.tile--solo .hello__bio {
   max-width: 75ch;
 }
 
@@ -165,12 +169,6 @@
 // .tile__more would otherwise take it all above the footer line.
 .tile .now-activity .tile__more {
   margin-top: 0;
-}
-
-@media (min-width: 1040px) {
-  .now-activity .activity-chart__bars {
-    height: 120px;
-  }
 }
 
 .activity-chart {
@@ -278,8 +276,9 @@
 // Hello
 .hello {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 16px 28px;
 }
 
 .hello__avatar {

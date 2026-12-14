@@ -30,20 +30,21 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
         <p class="hello__role">{{ profile.tagline }}</p>
         <p class="hello__location"><span class="dot dot--green" aria-hidden="true"></span>{{ profile.location }}</p>
       </div>
+      {%- comment -%} What I'm doing now, to the right of name and photo. The heading is for screen readers; the list reads as "now" without it. {%- endcomment %}
+      <div class="hello-now">
+        <h3 class="visually-hidden">Now</h3>
+        <ul class="now-list">
+          {%- for item in site.data.now %}
+          <li>
+            <p class="now-list__name">{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</p>
+            <p class="now-list__role">{{ item.role }}{% if item.dates %} <span class="mono">({{ item.dates }})</span>{% endif %}</p>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
     </div>
     <div class="hello__bio">
       {{ content }}
-    </div>
-    <div class="hello-now">
-      <h3 class="mini-label">Now</h3>
-      <ul class="now-list">
-        {%- for item in site.data.now %}
-        <li>
-          <p class="now-list__name">{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</p>
-          <p class="now-list__role">{{ item.role }}{% if item.dates %} <span class="mono">({{ item.dates }})</span>{% endif %}</p>
-        </li>
-        {%- endfor %}
-      </ul>
     </div>
     <p class="tile__more"><a href="{{ '/about/' | relative_url }}">More about me →</a></p>
   </section>

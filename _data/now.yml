@@ -1,8 +1,8 @@
-# The home page "Now" tile.
+# The home page "Now" list, beside my name and photo in the Hello tile.
+- name: Stanford Digital Repository
+  role: Design, development & maintenance
+  url: https://sdr.library.stanford.edu/
 - name: Roper Center for Public Opinion Research
   role: Board of Directors
   url: https://ropercenter.cornell.edu/
   dates: 2025–
-- name: Stanford Digital Repository
-  role: Design, development & maintenance
-  url: https://sdr.library.stanford.edu/
