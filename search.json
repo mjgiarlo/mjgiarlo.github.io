@@ -4,7 +4,8 @@ sitemap: false
 ---
 {%- comment -%}
 Search index for the command palette (assets/js/daybreak.js): posts (first
-~300 words), talks, and publications. Every entry has a distinct url (talks
+~300 words), talks, publications, and projects (#project-slug anchors, with
+Current or Past as the date and where the work happened as the venue). Every entry has a distinct url (talks
 and publications get #talk-N / #pub-N anchors), so entries that share a title,
 such as a book chapter and the journal article of the same work, stay
 separate; publications carry their venue so the results can tell them apart.
@@ -52,6 +53,24 @@ entity for the JS to decode.
       "venue": {{ p.venue | markdownify | strip_html | normalize_whitespace | strip | jsonify }},
       "text": {{ p.authors | normalize_whitespace | jsonify }}
     }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
+  {%- assign project_groups = "current,past,other" | split: "," %}
+  "projects": [
+  {%- assign first = true %}
+  {%- for g in project_groups %}
+  {%- for p in site.data.projects[g] %}
+    {%- unless first %},{% endunless %}{% assign first = false %}
+    {
+      "type": "project",
+      "title": {{ p.name | jsonify }},
+      {%- assign slug = p.name | slugify %}
+      "url": {{ "/projects/" | relative_url | append: "#project-" | append: slug | jsonify }},
+      "date": {% if g == "current" %}"Current"{% else %}"Past"{% endif %},
+      "venue": {{ p.where | jsonify }},
+      "text": {{ p.summary | default: "" | markdownify | strip_html | normalize_whitespace | strip | jsonify }}
+    }
+  {%- endfor %}
   {%- endfor %}
   ]
 }

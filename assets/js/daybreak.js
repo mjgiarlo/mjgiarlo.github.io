@@ -92,7 +92,7 @@
 
   // ---- Search --------------------------------------------------------------
   var MAX_RESULTS = 12;
-  var TYPE_LABELS = { post: "Post", talk: "Talk", publication: "Publication" };
+  var TYPE_LABELS = { post: "Post", talk: "Talk", publication: "Publication", project: "Project" };
 
   function escapeHtml(text) {
     return text.replace(/[&<>"']/g, function (c) {
@@ -139,7 +139,7 @@
   // search.json groups entries by type, so an empty group cannot break it.
   function flattenIndex(data) {
     if (Array.isArray(data)) return data;
-    return [].concat(data.posts || [], data.talks || [], data.publications || []);
+    return [].concat(data.posts || [], data.talks || [], data.publications || [], data.projects || []);
   }
 
   function tokenize(query) {
@@ -284,7 +284,7 @@
       if (!tokens.length) {
         results = [];
         input.setAttribute("aria-expanded", "false");
-        status.textContent = "Type to search " + docs.length + " posts, talks, and publications.";
+        status.textContent = "Type to search " + docs.length + " posts, talks, publications, and projects.";
         setActive(-1);
         return;
       }

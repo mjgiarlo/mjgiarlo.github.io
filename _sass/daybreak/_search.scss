@@ -192,6 +192,11 @@
   --ink: var(--red-ink);
 }
 
+.badge--project {
+  --accent: var(--green);
+  --ink: var(--green-ink);
+}
+
 // Result count on the left, key hints on the right.
 .search__footer {
   flex: none;

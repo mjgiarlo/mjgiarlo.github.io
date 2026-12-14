@@ -1,0 +1,102 @@
+# Projects, rendered on /projects/ by _includes/projects-list.html.
+#
+# current:  projects I work on now
+# past:     earlier projects, with a description
+# other:    smaller past projects, shown as compact cards
+#
+# name:     project name (the card's title)
+# url:      link for the name (optional)
+# where:    where the work happened; shown as the card's pill
+# summary:  one or two sentences; may contain inline Markdown (current, past)
+# links:    list of {label, url} (optional)
+
+current:
+  - name: Stanford Digital Repository (SDR)
+    url: https://sdr.library.stanford.edu/
+    where: Stanford Libraries
+    summary: Stanford's preservation and access repository, which I help design, build, and maintain. Our team migrated SDR to a new datastore and data model, an effort we wrote up for the *Code4Lib Journal*.
+    links:
+      - label: Argo
+        url: https://github.com/sul-dlss/argo
+      - label: cocina-models
+        url: https://github.com/sul-dlss/cocina-models
+      - label: dor-services-app
+        url: https://github.com/sul-dlss/dor-services-app
+      - label: preservation_catalog
+        url: https://github.com/sul-dlss/preservation_catalog
+      - label: sdr-client
+        url: https://github.com/sul-dlss/sdr-client
+      - label: Article
+        url: https://journal.code4lib.org/articles/17290
+
+  - name: Oxford Common File Layout (OCFL)
+    url: https://ocfl.io/
+    where: OCFL community
+    summary: A specification for storing digital objects in a transparent, application-independent way. I contributed to the OCFL Extensions.
+    links:
+      - label: OCFL Extensions
+        url: https://github.com/OCFL/extensions
+
+past:
+  - name: Hyku and Hydra-in-a-Box
+    url: https://github.com/samvera/hyku
+    where: Stanford Libraries
+    summary: I was the technical manager of the Hydra-in-a-Box project (2015–2017) and the product owner of Hyku, the multi-tenant Samvera repository the project produced.
+
+  - name: Hyrax
+    url: https://github.com/samvera/hyrax
+    where: Samvera community
+    summary: A Samvera-based repository front end, extracted from Sufia and CurationConcerns. I contributed to it and served as a product owner for community development sprints.
+
+  - name: Samvera (née Hydra Project)
+    url: https://samvera.org/
+    where: Samvera community
+    summary: A community that collaboratively develops open source repository software. I served on its Steering Group, starting in 2014, and contributed to its interest and working group framework and to the charter of its Code of Conduct working group.
+
+  - name: RIALTO
+    url: https://doi.org/10.7490/f1000research.1116750.1
+    where: Stanford Libraries
+    summary: Stanford's research intelligence system, for which I was part of the development team.
+
+  - name: ScholarSphere
+    url: https://github.com/psu-stewardship/scholarsphere
+    where: Penn State
+    summary: Penn State's institutional repository, a Ruby on Rails application built on Blacklight and Hydra, with Solr for search and indexing and Fedora Commons for digital asset management.
+
+  - name: ArchiveSphere
+    url: https://github.com/psu-stewardship/archivesphere
+    where: Penn State
+    summary: A Hydra-based web application providing archival collections management and delivery for the Special Collections Library and University Archives.
+
+  - name: Digital Stewardship
+    url: http://stewardship.psu.edu/
+    where: Penn State
+    summary: An institutional initiative to address digital content and data management needs in areas such as digital library collections, scholarly communications, electronic records archiving, and research data management.
+
+  - name: CURATEcamp
+    url: http://curatecamp.org/
+    where: Community
+    summary: A series of unconference-style events connecting practitioners and technologists interested in digital curation.
+
+other:
+  - {name: Hacking Science, url: "http://sites.psu.edu/hackingscience/", where: Penn State}
+  - {name: active-fedora, url: "https://github.com/psu-stewardship/active_fedora", where: Penn State}
+  - {name: noid, url: "https://github.com/psu-stewardship/noid", where: Penn State}
+  - {name: Databib, url: "http://databib.org/", where: Penn State}
+  - {name: CAPS, url: "https://github.com/psu-stewardship/caps", where: Penn State}
+  - {name: World Digital Library, url: "http://www.wdl.org/", where: Library of Congress}
+  - {name: NISO Institutional Identifiers, url: "http://www.niso.org/workrooms/i2", where: NISO}
+  - {name: arkpy, url: "https://github.com/mjgiarlo/arkpy", where: Open source}
+  - {name: RESTful Bag Server, url: "https://github.com/mjgiarlo/restful-bag-server", where: Open source}
+  - {name: Pairtree, url: "https://github.com/mjgiarlo/pairtree", where: Open source}
+  - {name: Namaste, url: "https://github.com/mjgiarlo/namaste", where: Open source}
+  - {name: Dflat, url: "https://github.com/mjgiarlo/dflat", where: Open source}
+  - {name: Library-Callnumber-LC, url: "https://github.com/mjgiarlo/library-callnumber-lc", where: Open source}
+  - {name: Noidman, url: "http://code.google.com/p/noidman/", where: Open source}
+  - {name: xqOAI, url: "http://code.google.com/p/xqoai/", where: Open source}
+  - {name: JSONovich (Firefox), url: "https://addons.mozilla.org/en-US/firefox/addon/jsonovich/", where: Open source}
+  - {name: unAPI (WordPress), url: "http://wordpress.org/extend/plugins/unapi/", where: Open source}
+  - {name: OAI-ORE (WordPress), url: "http://wordpress.org/extend/plugins/oai-ore/", where: Open source}
+  - {name: LinkPURL (WordPress), url: "http://wordpress.org/extend/plugins/linkpurl/", where: Open source}
+  - {name: OpenWMS, url: "http://rucore.libraries.rutgers.edu/open/projects/openwms/", where: Rutgers}
+  - {name: NJ Digital Highway, url: "http://www.njdigitalhighway.org/", where: Rutgers}
