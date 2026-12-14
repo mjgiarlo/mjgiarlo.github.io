@@ -33,6 +33,8 @@
   links:
     - label: Abstract
       url: https://2023.code4lib.org/talks/how-to-rebuild-a-jumbo-jet-at-30-000-feet-strategies-for-digital-library-migration
+    - label: Video
+      url: https://www.youtube.com/watch?v=_pdAkZUSeZA&t=10320s
 
 - date: "2022-05"
   role: Co-Presenter
@@ -44,6 +46,8 @@
   links:
     - label: Abstract
       url: https://2022.code4lib.org/talks/Avoiding-Unconscious-Bias-A-Defined-Hiring-Process
+    - label: Video
+      url: https://www.youtube.com/watch?v=RGaQfXssHNo&t=4380s
 
 - date: "2021-09"
   role: Co-Presenter
@@ -61,6 +65,8 @@
   links:
     - label: Abstract
       url: https://2020.code4lib.org/talks/Amplifying-Productivity-Joy-Lightweight-Tools-Techniques-to-Help-Teams-Improve-Collaboration-Communication
+    - label: Video
+      url: https://www.youtube.com/watch?v=R3wkjJOSYqI&t=9993s
 
 - date: "2019-10"
   role: Co-Presenter
@@ -80,6 +86,13 @@
     - label: Slides
       url: https://doi.org/10.5281/zenodo.3554032
 
+- date: "2018-03"
+  role: Co-Presenter
+  with: Hannah Frost
+  event: Samvera Partner Meeting
+  location: Stanford, CA
+  title: Hyku Update
+
 - date: "2017-11"
   role: Co-Presenter
   with: Julie Rudder and Steven Van Tuyl
@@ -96,11 +109,18 @@
   role: Presenter
   event: Samvera Virtual Connect 2017
   title: Hyrax Update
+  links:
+    - label: Video
+      url: https://www.youtube.com/watch?v=IFvQqNBCq5M&t=1720s
 
 - date: "2017-07"
   role: Co-Presenter
+  with: Steve Van Tuyl
   event: Northwest Institutional Repositories User Group 2017
-  title: "Hyrax, Hyku, HyWhat? Update on the Hydra-in-a-Box Repository Project"
+  title: "Hyrax, Hyku, HyWhat? Update on the Hydra-in-a-Box Repository Project and Demo of a Live Application"
+  links:
+    - label: Abstract
+      url: https://pdxscholar.library.pdx.edu/nwirug/2017/presentations/7/
 
 - date: "2017-06"
   role: Co-Presenter
@@ -115,6 +135,13 @@
   location: Albuquerque, NM
   title: "Sustainability of Community-owned Repository Software: A Call to Action"
 
+- date: "2017-03"
+  role: Session Lead
+  with: Karen Cariani, Tom Cramer, and Jeremy Friesen
+  event: Hydra Partner Meeting
+  location: Stanford, CA
+  title: "Roadmapping, Sustainability & Collaborative Resourcing Commitments"
+
 - date: "2016-10"
   role: Co-Presenter
   with: Hannah Frost
@@ -123,24 +150,99 @@
   links:
     - label: Slides
       url: http://bit.ly/hybox-update-hc2016
+    - label: Video
+      url: https://www.youtube.com/watch?v=Vk0NM1L2LJA&t=8687s
+
+- date: "2016-10"
+  role: Lightning Talk
+  event: Hydra Connect 2016
+  location: Boston, MA
+  title: Sufia and CurationConcerns Usage
+  links:
+    - label: Slides
+      url: https://docs.google.com/presentation/d/1zOFXI-wcdYj6ziDPDAnPEfPbiTh4M6x9SRmNNIKMR_8
+    - label: Video
+      url: https://www.youtube.com/watch?v=EpwRY62yFIs&t=11637s
+
+- date: "2016-10"
+  role: Workshop Co-Leader
+  with: Esmé Cowles
+  event: Hydra Connect 2016
+  location: Boston, MA
+  title: "Technical On-Boarding: How to Contribute Code at the Community Level"
+
+- date: "2016-07"
+  role: Co-Presenter
+  with: Maria Matienzo and Hannah Frost
+  event: Hydra Virtual Connect 2016
+  location: virtual
+  title: "A Peek Inside the Box: Designing and Building Hydra-in-a-Box through Repository Community Engagement"
+  links:
+    - label: Video
+      url: https://www.youtube.com/watch?v=jm4tzZKIXRA&t=3540s
+
+- date: "2016-07"
+  role: Co-Presenter
+  with: Jon Stroop
+  event: Hydra Virtual Connect 2016
+  location: virtual
+  title: "Hydra at 30 (Partners): Robust Repository Tooling through Community Collaboration"
+  links:
+    - label: Video
+      url: https://www.youtube.com/watch?v=jm4tzZKIXRA&t=1920s
 
 - date: "2016-06"
   role: Co-Presenter
+  with: Maria Matienzo and Hannah Frost
   event: Open Repositories 2016
   location: Dublin, Ireland
   title: "A Peek Inside the Box: Technology, Architecture, and Community Engagement to Tame the Hydra"
 
 - date: "2016-06"
   role: Co-Presenter
+  with: Jon Stroop
   event: Open Repositories 2016
   location: Dublin, Ireland
   title: "Hydra at 30 (Partners): Robust Repository Tooling through Community Collaboration"
 
 - date: "2015-09"
   role: Co-Presenter
+  with: Jon Stroop
   event: Hydra Connect 2015
   location: Minneapolis, MN
-  title: A More Worthwhile Sufia
+  title: "A More Worthwhile Sufia: Now with PCDM™"
+  links:
+    - label: Slides
+      url: https://www.slideshare.net/jpstroop/a-more-worthwhile-sufia-now-with-pcdm
+
+- date: "2015-09"
+  role: Lightning Talk
+  event: Hydra Connect 2015
+  location: Minneapolis, MN
+  title: "State of the Sufia: Usage Survey Results"
+
+- date: "2015-09"
+  role: Co-Facilitator
+  with: Mahria Lebow and Steve Van Tuyl
+  event: Hydra Connect 2015
+  location: Minneapolis, MN
+  title: Documenting Sufia for Managers
+
+- date: "2014-10"
+  role: Panelist
+  with: Sibyl Schaefer, Bradley Westbrook, Mark Leggott, Cal Lee, Angela Spinazzè, Michele Kimpton, and Evelyn McLellan
+  event: DLF Forum 2014
+  location: Atlanta, GA
+  title: Sustaining Open Source Software
+  links:
+    - label: Abstract
+      url: https://www.diglib.org/dlf-events/2014forum/program/54z/
+
+- date: "2014-10"
+  role: Lightning Talk
+  event: Hydra Connect 2014
+  location: Cleveland, OH
+  title: "What's a Sufia and Why Would I Want One?"
 
 - date: "2014-06"
   role: Panelist
@@ -151,9 +253,10 @@
 
 - date: "2013-11"
   role: Panelist
+  with: Rick Johnson
   event: Digital Library Federation Fall Forum
   event_url: http://www.diglib.org/forums/2013forum/
-  title: "A Hydra Community Story: What Makes a Successful Digital Library?"
+  title: "A Hydra Community Story: Breadth vs. Depth? What Makes a Successful Digital Library?"
   links:
     - label: Abstract
       url: http://www.diglib.org/forums/2013forum/schedule/69-2/

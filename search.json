@@ -6,7 +6,7 @@ sitemap: false
 Search index for the command palette (assets/js/daybreak.js): posts (first
 ~300 words), talks, publications, and projects (#project-slug anchors, with
 Current or Past as the date and where the work happened as the venue). Every entry has a distinct url (talks
-and publications get #talk-N / #pub-N anchors), so entries that share a title,
+get #talk-DATE-TITLE anchors, publications #pub-N), so entries that share a title,
 such as a book chapter and the journal article of the same work, stay
 separate; publications carry their venue so the results can tell them apart.
 
@@ -33,11 +33,12 @@ entity for the JS to decode.
   ],
   "talks": [
   {%- for t in site.data.talks %}
+    {%- capture talk_anchor %}{% include talk-anchor.html talk=t %}{% endcapture %}{% assign talk_anchor = talk_anchor | strip %}
     {%- capture talk_text -%}{{ t.role }}{% if t.with %} ({{ t.with_label | default: "with" }} {{ t.with }}){% endif %}{% if t.event %}, {{ t.event | markdownify | strip_html | strip }}{% endif %}{% if t.location %}, {{ t.location }}{% endif %}{%- endcapture %}
     {
       "type": "talk",
       "title": {{ t.title | default: t.event | markdownify | strip_html | strip | jsonify }},
-      "url": {{ "/presentations/" | relative_url | append: "#talk-" | append: forloop.rindex | jsonify }},
+      "url": {{ "/presentations/" | relative_url | append: "#" | append: talk_anchor | jsonify }},
       "date": {{ t.date | append: "-01" | date: "%B %Y" | jsonify }},
       "text": {{ talk_text | normalize_whitespace | jsonify }}
     }{% unless forloop.last %},{% endunless %}

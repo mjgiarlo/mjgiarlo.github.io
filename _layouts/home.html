@@ -109,10 +109,11 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
     <ol class="item-list">
       {%- comment -%} The 5th talk hides while Talks sits beside Publications (760–1039px; see _home.scss). {%- endcomment -%}
       {%- for t in talks limit: 5 %}
+      {%- capture talk_anchor %}{% include talk-anchor.html talk=t %}{% endcapture %}{% assign talk_anchor = talk_anchor | strip %}
       {%- assign talk_title = t.title | default: t.event | markdownify | strip_html | strip %}
       <li{% if forloop.index == 5 %} class="item-list__wide-only"{% endif %}>
         <time datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%b %Y" }}</time>
-        <a href="{{ '/presentations/' | relative_url }}#talk-{{ talks.size | minus: forloop.index0 }}">{{ talk_title }}</a>
+        <a href="{{ '/presentations/' | relative_url }}#{{ talk_anchor }}">{{ talk_title }}</a>
         <span class="item-list__meta">{{ t.event | markdownify | strip_html | strip }}</span>
       </li>
       {%- endfor %}

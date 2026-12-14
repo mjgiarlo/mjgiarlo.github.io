@@ -1,0 +1,8 @@
+{%- comment -%}
+The anchor for a talk in _data/talks.yml: its date and the first six words
+of its title (or event), e.g. talk-2016-07-hydra-at-30-partners-robust-repository.
+Used by _includes/talks-list.html, _layouts/home.html, and search.json, so
+links agree everywhere and don't depend on a talk's position in the list.
+{%- endcomment -%}
+{%- assign talk_words = include.talk.title | default: include.talk.event | markdownify | strip_html | strip | truncatewords: 6, "" -%}
+talk-{{ include.talk.date }}-{{ talk_words | slugify }}

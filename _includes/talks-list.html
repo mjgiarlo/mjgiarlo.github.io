@@ -1,11 +1,13 @@
 {%- comment -%}
-Renders _data/talks.yml. Entry ids (talk-N, counted from the oldest) stay
-stable as new talks are added to the top of the file; search.json links to them.
+Renders _data/talks.yml. Each entry's id comes from its date and title
+(_includes/talk-anchor.html), so it never depends on the talk's position
+in the list; search.json and the home page link to the same ids.
 {%- endcomment -%}
 <!-- data:start -->
 <ol class="entries entries--talks">
   {%- for t in site.data.talks %}
-  <li class="entry" id="talk-{{ forloop.rindex }}">
+  {%- capture talk_anchor %}{% include talk-anchor.html talk=t %}{% endcapture %}{% assign talk_anchor = talk_anchor | strip %}
+  <li class="entry" id="{{ talk_anchor }}">
     <time class="date" datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%B %Y" }}</time>
     <div class="entry__body">
       {%- if t.title %}
