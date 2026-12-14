@@ -16,10 +16,6 @@ September 2015 - Present
   * Completed the Stanford Technical Leadership Program (2021), and co-led and co-presented the cohort project *The Future of Work at Stanford*.
 * Focuses on the design, development, and maintenance of Stanford's digital library, especially the Stanford Digital Repository (SDR)
 * Coordinates the agile- and community-based development of SDR and its components, working extensively with open source software and projects
-* Performs difficult or complex programming and analysis work typically involving multi-project leadership and broad responsibility
-* Contributes to all phases of a project, including systems analysis, program design, development, and implementation
-* Works on systems and programs typically covering two or more functions, large single functions, or major portions of large functions, interfacing with other complex systems and programs
-* Provides innovative programming and analysis skills
 
 NOTE: From September 2015 through November 2017, this position was funded by the IMLS "Hydra-in-a-Box" National Leadership Grant, during which my role was Technical Manager of the Hydra-in-a-Box project. That role had the following functions:
 
@@ -50,15 +46,6 @@ December 2009 – September 2015
   * Served on Advisory Board of the 2015 [Advancing Research Communication & Scholarship](http://arcscon.tumblr.com/) conference.
   * Served on program committees of numerous conferences including the Digital Library Federation Forum, the International Conference on Open Repositories, and the Access Conference.
   * [Published](/publications) and [presented](/presentations) on the above work.
-* Articulated a vision for, and led the design and development of, a technical architecture for durable access to the institution's digital assets.
-* Mentored software developers in the development of the technical architecture.
-* Developed, published, and maintained a roadmap for service and infrastructure implementation.
-* Collaborated on and contributed to strategic and tactical planning and implementation in the area of digital stewardship and technology strategy.
-* Tracked technology trends and standards evolution, and contributed to developments in the field.
-* Engaged in national and consortial efforts in the digital library domain, and sought mutually beneficial partnerships and collaborations with peer institutions.
-* Advocated and effected cultural, processual, and organizational changes in support of an institutional information strategy.
-* Liaised among IT software development, operations, and security teams, and between IT and the University Libraries/Archives to build broad support for an institutional information strategy.
-* Collaborated with stakeholders, curators, archivists, and senior IT staff to provide preservation planning and repository audit & certification.
 
 ### Information Technology Specialist at [The Library of Congress](http://www.loc.gov)
 
@@ -72,34 +59,6 @@ October 2007 – December 2009 *2.5-yr. position*{: .tag}
 * Developed software for an institution-wide effort to evaluate and remediate metadata for digital content.
 * Developed use cases, unit tests, and workflows for the National Digital Newspaper Program's transfer subsystem.
 * Automated transport of digital content from the Library's partners -- e.g., from the National Digital Information Infrastructure and Preservation Program (NDIIPP) -- to archival storage, accommodating integrity checking and inventory operations.
-
-### Software Engineering Consultant for [Project Conifer](http://conifer.mcmaster.ca/)
-
-May 2008 – August 2008 *Freelance*{: .tag}
-{: .job-dates}
-
-* Developed components of acquisitions and serials modules for the open-source integrated library system Evergreen for Knowledge Ontario's Project Conifer.
-* Worked on a Ruby client for the OpenSRF messaging back-end.
-* Researched how to handle EDI for vendor transactions, e.g., exchange of purchase orders.
-
-### Web Development Consultant for [Western New York Library Resources Council](http://wnylrcwatch.org/)
-
-February 2007 – June 2008 *Freelance*{: .tag}
-{: .job-dates}
-
-Designed and developed websites including:
-
-* Graphic design
-* PHP programming
-* Theme and plugin editing
-* Working with WordPress, bbPress, and MediaWiki software
-
-### Web Development Consultant for [Designing Better Libraries](http://dbl.lishost.org/)
-
-January 2007 – Present *Freelance*{: .tag}
-{: .job-dates}
-
-* Designed and developed the WordPress-based Designing Better Libraries blog. Continuing to manage, upgrade, and modify the blog as needs arise.
 
 ### Digital Library Applications Programmer at [Princeton University Library](http://library.princeton.edu/)
 
@@ -130,45 +89,25 @@ November 2005 – September 2006
 July 2000 – September 2005
 {: .job-dates}
 
-* **Technical Project Coordinator** of [New Jersey Digital Highway](http://www.njdigitalhighway.org/)
-  * Served as release manager for the New Jersey Digital Highway project.
-  * Scheduled, scoped, and coordinated software releases
-  * Wrote documentation pertaining to software code quality and to release procedures
-  * Managed project milestones and deadlines
-  * Worked with developers, systems administrators, managers, and other stakeholders
-* Focused primarily on digital library research and development.
 * Designed and implemented infrastructure of the University's institutional repository and the New Jersey Digital Highway project, a statewide digital initiative to discover and provide access to cultural heritage materials.
-* Served on search committees for various student and library staff positions, such as Unit Computing Specialist and Application Programmer positions within the department.
-* Managed a mix of systems/network work, application development, user support, liaisonship, information architecture, project management, electronic text processing, digital library research, and staff coordination.
-* Planned and administered microcomputer equipment, software, servers, and local area network.
-* Acted as technical advisor to library faculty and staff in developing electronic resources.
-* Supervised a small systems staff comprised of undergraduate students who were responsible for assisting with systems and network administration tasks in addition to end-user technical support.
+* Served as technical project coordinator and release manager for the [New Jersey Digital Highway](http://www.njdigitalhighway.org/).
+* Supervised a small systems staff of undergraduate students who assisted with systems and network administration and end-user technical support.
 
 ### Systems Programmer/Analyst at Library of Science and Medicine, [Rutgers University Libraries](http://www.libraries.rutgers.edu/)
 
 January 1999 – July 2000
 {: .job-dates}
 
-* Researched and deployed numerous methods of publishing databases to the web
+* Researched and deployed numerous methods of publishing databases to the web.
 * Designed and implemented computer programs and documentation in support of library instruction and information services.
-* Evaluated and recommended microcomputer and telecommunications hardware and software for use with multimedia workstations and network accessibility.
 * Set up and maintained electronic resources based in the Science Libraries.
-* Supported electronic information services programs for all of the University Libraries
-* Provided computer application software support to science libraries staff.
-* Provided computer application software training to library-wide staff
 
-### Technologist at Waystation Networking
+### Earlier and freelance work
 
-June 1996 – June 1999
-{: .job-dates}
-
-* Maintained BSD/OS UNIX system & fulfilled UNIX sysadmin duties.
-* Monitored system resources, user quotas, & device integrity.
-* Drafted and enforced company policy for responsible Internet use.
-* Managed Windows-based domain servers.
-* Designed a technical support process and integrated it with software to simplify and expedite support calls.
-* Configured and maintained DNS server
-* Provided technical and sales support to patrons.
+* Software Engineering Consultant for [Project Conifer](http://conifer.mcmaster.ca/), May 2008 – August 2008
+* Web Development Consultant for [Western New York Library Resources Council](http://wnylrcwatch.org/), February 2007 – June 2008
+* Web Development Consultant for [Designing Better Libraries](http://dbl.lishost.org/), January 2007 – Present
+* Technologist at Waystation Networking, June 1996 – June 1999
 
 ## Education
 
@@ -234,31 +173,9 @@ January 1995
 
 2006 – Present
 : Member & Volunteer, [Code4Lib](http://code4lib.org/) (code for libraries)
-
-2006 – 2007
-: Member, Library and Information Technology Association
-
-2005 – 2007
-: Member, International Association for Social Science Information Service & Technology
-
-2004 – 2007
-: Member, American Library Association
-
-2004 – 2007
-: Member, New Jersey Library Association [Sections: Information Technologies]
-
-2004 – 2007
-: Member, American Society for Information Science and Technology [SIGs: Digital Libraries, Library Technologies]
-
-2005 – 2006
-: Member, Association for Computational Linguistics
-
-2004 – 2006
-: Member & Webmaster, [Rutgers University Special Libraries Association](http://www.scils.rutgers.edu/~rusla/)
-
-1999 – 2007
-: Member & Presenter, VALE-NJ Technology Awareness Group
 {: .dates}
+
+Earlier (1999–2007): Library and Information Technology Association; International Association for Social Science Information Service & Technology; American Library Association; New Jersey Library Association [Sections: Information Technologies]; American Society for Information Science and Technology [SIGs: Digital Libraries, Library Technologies]; Association for Computational Linguistics; Rutgers University Special Libraries Association; VALE-NJ Technology Awareness Group.
 
 ## Committees & Working Groups
 
@@ -321,52 +238,6 @@ January 1995
 
 2008 – 2012
 : [NISO Institutional Identifiers](http://www.niso.org/workrooms/i2) Working Group, Core Group
-
-2009
-: Library of Congress Repository Development Center Architecture Team
-
-2009
-: Library of Congress Repository Development Center Planning Team
-
-2009
-: Library of Congress [Metadata for Digital Content](http://www.loc.gov/standards/mdc/) Committee
-
-2008 – 2009
-: *Co-Chair & Tech Lead*, NISO Institutional Identifiers Working Group, Institutional Repositories Scenario Group
-
-2006 – 2007
-: unAPI Specification Development Team
-
-2006 – 2007
-: Princeton University Library Digital Library Operations Group
-
-2005 – 2006
-: University of Washington Libraries Organization Development and Communications Advisory Committee
-
-2005 – 2006
-: University of Washington [Digital Futures Alliance](http://digitalfuturesalliance.org/), Technical Issues Working Group
-
-2004 – 2007
-: [Dublin Core Kernel Metadata Working Group](http://dublincore.org/groups/kernel/)
-
-2003 – 2004
-: Rutgers University Libraries Archival Storage Selection Team
-
-2003 – 2005
-: New Jersey Digital Highway Infrastructure Workgroup
-
-2002 – 2005
-: Rutgers University Libraries Repository Implementation Team
-
-2002 – 2005
-: Rutgers University Libraries Digital Architecture Working Group
-
-2001 – 2003
-: Rutgers University Libraries Web Content Management System Thinktank
-
-2000 – 2001
-: Rutgers University Libraries Electronic Journal Development Team
-
-1999 – 2005
-: Rutgers University Libraries Personal Computer Working Group
 {: .dates}
+
+Earlier (1999–2009): Library of Congress Repository Development Center Architecture Team; Library of Congress Repository Development Center Planning Team; Library of Congress Metadata for Digital Content Committee; *Co-Chair & Tech Lead*, NISO Institutional Identifiers Working Group, Institutional Repositories Scenario Group; unAPI Specification Development Team; Princeton University Library Digital Library Operations Group; University of Washington Libraries Organization Development and Communications Advisory Committee; University of Washington Digital Futures Alliance, Technical Issues Working Group; Dublin Core Kernel Metadata Working Group; Rutgers University Libraries Archival Storage Selection Team; New Jersey Digital Highway Infrastructure Workgroup; Rutgers University Libraries Repository Implementation Team; Rutgers University Libraries Digital Architecture Working Group; Rutgers University Libraries Web Content Management System Thinktank; Rutgers University Libraries Electronic Journal Development Team; Rutgers University Libraries Personal Computer Working Group.
