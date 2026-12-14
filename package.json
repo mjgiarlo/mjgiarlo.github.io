@@ -1,0 +1,13 @@
+{
+  "name": "mike-giarlo-name",
+  "private": true,
+  "description": "Development tools for mike.giarlo.name: the axe accessibility check (bin/a11y).",
+  "type": "module",
+  "scripts": {
+    "a11y": "node bin/a11y"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.0"
+  }
+}

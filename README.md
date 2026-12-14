@@ -15,13 +15,14 @@ mise exec -- bundle exec jekyll serve --drafts   # include _drafts/
 
 ## Checks
 
-CI runs the first five on every pull request and before every deploy.
+CI runs the first six on every pull request and before every deploy.
 
 ```bash
 mise exec -- bundle exec rspec      # specs for lib/ and bin/github-activity
 node --test spec/js/*.test.mjs      # the activity tile's stale check in daybreak.js
 JEKYLL_ENV=production mise exec -- bundle exec jekyll build
 mise exec -- bin/proof              # internal links, images, and scripts
+bin/a11y.mjs                        # axe accessibility check, WCAG 2.2 AA (first: npm ci && npx playwright install firefox)
 npx markdownlint-cli2               # config in .markdownlint-cli2.yaml
 mise exec -- bin/proof --external   # external links (slow; CI runs it weekly and doesn't block on it)
 mise exec -- bin/contrast           # WCAG contrast of the theme's color tokens

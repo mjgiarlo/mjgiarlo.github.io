@@ -57,6 +57,10 @@ jobs:
           JEKYLL_ENV: production
       - name: Check internal links, images, and scripts
         run: bin/proof
+      - name: Install the accessibility checker (axe-core, Playwright Firefox)
+        run: npm ci && npx playwright install --with-deps firefox
+      - name: Check accessibility (axe, WCAG 2.2 AA)
+        run: bin/a11y.mjs
       - name: Compare activity with the live site (scheduled runs only)
         id: compare
         if: github.event_name == 'schedule'

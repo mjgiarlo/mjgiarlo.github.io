@@ -152,6 +152,28 @@
     }
   }
 
+  // ---- Code blocks -------------------------------------------------------------
+  // A code block wider than its column scrolls sideways; make it focusable
+  // so keyboard users can scroll it too (WCAG 2.1.1, axe
+  // scrollable-region-focusable). Only blocks that actually overflow.
+  function initCodeBlocks() {
+    var blocks = document.querySelectorAll(".prose pre");
+    if (!blocks.length) return;
+    function mark() {
+      blocks.forEach(function (pre) {
+        if (pre.scrollWidth > pre.clientWidth) pre.setAttribute("tabindex", "0");
+        else pre.removeAttribute("tabindex");
+      });
+    }
+    mark();
+    var pending = false;
+    window.addEventListener("resize", function () {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () { pending = false; mark(); });
+    });
+  }
+
   // ---- GitHub activity tile -------------------------------------------------
   // The tile is built daily; if the deployed data is older than this (by the
   // visitor's clock), it stops claiming to be "this week". No network calls.
@@ -382,8 +404,12 @@
         // The title gets the full width (two lines at most); the badge, date,
         // and venue share a meta line under it. The venue tells apart works
         // that share a title (e.g. a book chapter and a journal article).
+        // Not an <a>: an option may not contain a focusable control (WCAG
+        // 4.1.2, axe nested-interactive), so the URL rides on data-href and
+        // the click handlers below follow it (modifier/middle clicks open a
+        // new tab, as a link would).
         li.innerHTML =
-          '<a class="search-result__link" href="' + escapeHtml(doc.url) + '" tabindex="-1">' +
+          '<span class="search-result__link" data-href="' + escapeHtml(doc.url) + '">' +
           '<span class="search-result__title">' + highlight(doc.title, tokens) + "</span>" +
           '<span class="search-result__meta">' +
           '<span class="badge badge--' + doc.type + '">' + TYPE_LABELS[doc.type] + "</span>" +
@@ -391,7 +417,7 @@
           (doc.venue ? '<span class="search-result__venue">' + highlight(doc.venue, tokens) + "</span>" : "") +
           "</span>" +
           (doc.text ? '<span class="search-result__snippet">' + highlight(snippet(doc, tokens), tokens) + "</span>" : "") +
-          "</a>";
+          "</span>";
         li.addEventListener("mousemove", function () { if (active !== i) setActive(i); });
         list.appendChild(li);
       });
@@ -453,34 +479,45 @@
         var item = active >= 0 ? list.querySelectorAll("[role=option]")[active] : null;
         if (item) {
           event.preventDefault();
-          var href = item.querySelector("a").href;
-          if (event.metaKey || event.ctrlKey) {
-            dialog.close();
-            window.open(href, "_blank", "noopener");
-          } else if (!jumpWithinPage(href)) {
-            dialog.close();
-            window.location.href = href;
-          }
+          follow(resultHref(item), event.metaKey || event.ctrlKey);
         }
       }
     });
 
-    // Clicks: a plain click on a result for this page jumps to it; any other
-    // click (another page, or a middle/modifier click that opens a new tab or
-    // window) keeps the browser's default and just closes the dialog.
-    list.addEventListener("click", function (event) {
-      var link = event.target.closest && event.target.closest("a.search-result__link");
-      if (!link || event.button !== 0) return;
-      var modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-      if (!modified && jumpWithinPage(link.href)) {
-        event.preventDefault();
-      } else {
+    function resultHref(element) {
+      var link = element && element.closest && (element.closest(".search-result__link") ||
+        (element.querySelector && element.querySelector(".search-result__link")));
+      return link ? new URL(link.getAttribute("data-href"), window.location.href).href : null;
+    }
+
+    // Go to a result: a new tab when asked, a jump for a result on this
+    // page, otherwise a normal navigation.
+    function follow(href, newTab) {
+      if (!href) return;
+      if (newTab) {
         dialog.close();
+        window.open(href, "_blank", "noopener");
+      } else if (!jumpWithinPage(href)) {
+        dialog.close();
+        window.location.href = href;
       }
+    }
+
+    // Clicks: a plain click follows the result; a modifier click or a
+    // middle click opens it in a new tab.
+    list.addEventListener("click", function (event) {
+      if (event.button !== 0) return;
+      var href = resultHref(event.target);
+      if (!href) return;
+      event.preventDefault();
+      follow(href, event.metaKey || event.ctrlKey || event.shiftKey);
     });
     list.addEventListener("auxclick", function (event) {
-      var link = event.target.closest && event.target.closest("a.search-result__link");
-      if (link && event.button === 1) dialog.close();
+      if (event.button !== 1) return;
+      var href = resultHref(event.target);
+      if (!href) return;
+      event.preventDefault();
+      follow(href, true);
     });
 
     // A result on the current page (e.g. a talk while on /presentations/):
@@ -513,6 +550,7 @@
     initNav();
     initPrint();
     initStickyHeader();
+    initCodeBlocks();
     initActivity();
     initSearch();
   }
