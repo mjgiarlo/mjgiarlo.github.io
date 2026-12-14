@@ -6,15 +6,15 @@ wordpress_url: https://mike.giarlo.name/blog/2007/05/24/edumacation-and-a-call-f
 date: 2007-05-24 01:19:36 -04:00
 ---
 First, I'm stoked to be getting copies of the following books over the course of the next few weeks:
-<ul>
- <li><a target="_blank" href="http://www.amazon.com/Information-Architecture-World-Wide-Web/dp/0596527349/ref=pd_bbs_sr_2/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-2">Information Architecture for the World Wide Web: Designing Large-Scale Web Sites</a></li>
- <li><a target="_blank" href="http://www.amazon.com/Ambient-Findability-What-Changes-Become/dp/0596007655/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-1">Ambient Findability: What We Find Changes Who We Become</a></li>
- <li><a target="_blank" href="http://www.amazon.com/Semantic-Primer-Cooperative-Information-Systems/dp/0262012103/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983530&sr=1-1">A Semantic Web Primer (Cooperative Information Systems)</a></li>
- <li><a target="_blank" href="http://www.amazon.com/RESTful-Web-Services-Leonard-Richardson/dp/0596529260/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983563&sr=1-1">RESTful Web Services</a></li>
-</ul>
+
+- [Information Architecture for the World Wide Web: Designing Large-Scale Web Sites](http://www.amazon.com/Information-Architecture-World-Wide-Web/dp/0596527349/ref=pd_bbs_sr_2/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-2)
+- [Ambient Findability: What We Find Changes Who We Become](http://www.amazon.com/Ambient-Findability-What-Changes-Become/dp/0596007655/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983547&sr=1-1)
+- [A Semantic Web Primer (Cooperative Information Systems)](http://www.amazon.com/Semantic-Primer-Cooperative-Information-Systems/dp/0262012103/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983530&sr=1-1)
+- [RESTful Web Services](http://www.amazon.com/RESTful-Web-Services-Leonard-Richardson/dp/0596529260/ref=pd_bbs_sr_1/002-0167088-3621639?ie=UTF8&s=books&qid=1179983563&sr=1-1)
+
 They reflect pretty clearly the sorts of things that have been on my mind of late.
 
-Also, I saw a very interesting post on Peter Brantley's blog, <a target="_blank" href="https://web.archive.org/web/20070712104050/http://blogs.lib.berkeley.edu/shimenawa.php/2007/05/23/ils_abstraction_api">Shimenawa</a>, and I thought it was important enough to share verbatim:
+Also, I saw a very interesting post on Peter Brantley's blog, [Shimenawa](https://web.archive.org/web/20070712104050/http://blogs.lib.berkeley.edu/shimenawa.php/2007/05/23/ils_abstraction_api), and I thought it was important enough to share verbatim:
 
 <blockquote>There is considerable ferment these days in the library community about the shortcomings of the current generation of OPAC systems. A number of libraries are investigating replacement discovery systems divorced from their Integrated Library Systems (ILS), and a few have already implemented alternatives. Replacing an integrated OPAC with an external generalized discovery system raises some difficulties, however, as OPACs provide functions beyond simple bibliographic discovery. Among the areas of difficulty are:
 

@@ -7,8 +7,8 @@ date: 2006-10-20 20:05:08 -04:00
 ---
 I assure you that Access 2006 was longer than one day, I really do.  My cursed laptop had the nerve to go and die on me the second night of the conference, after I'd resolved to take copious notes during each talk, and had mostly kept my promise.  I'll be posting some more notes when I get the machine fixed up, assuming my memory's still relatively fresh (and my hard drive lives through the surgery).
 
-Normally I might just give up and say "why bother?", since the conference will likely be old news by then.  Then again, this is the Access conference we're talking about; it's not likely to be a passé topic anytime soon.  For a different sort of account of how Access stays with a person, read <a href="http://onebiglibrary.net/story/a-lost-week" target="_blank">Dan Chudnov's post</a>.
+Normally I might just give up and say "why bother?", since the conference will likely be old news by then.  Then again, this is the Access conference we're talking about; it's not likely to be a passé topic anytime soon.  For a different sort of account of how Access stays with a person, read [Dan Chudnov's post](http://onebiglibrary.net/story/a-lost-week).
 
-In the meantime, there is photographic evidence that I was at the conference (or at least <a href="http://www.flickr.com/photos/calvinm/269190089/" target="_blank">out drinking in Ottawa</a> around the same time).
+In the meantime, there is photographic evidence that I was at the conference (or at least [out drinking in Ottawa](http://www.flickr.com/photos/calvinm/269190089/) around the same time).
 
 More to come...

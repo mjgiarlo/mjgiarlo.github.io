@@ -6,4 +6,4 @@ wordpress_url: https://mike.giarlo.name/blog/2006/11/01/yasf-yet-another-scraped
 date: 2006-11-01 08:42:00 -05:00
 ---
 <blockquote><a target="_blank" href="http://feeds.feedburner.com/RlgDiginews">http://feeds.feedburner.com/RlgDiginews</a></blockquote>
-The latest in my series of scraped-together feeds: <a target="_blank" href="http://www.rlg.org/en/page.php?Page_ID=12081">RLG DigiNews</a>
+The latest in my series of scraped-together feeds: [RLG DigiNews](http://www.rlg.org/en/page.php?Page_ID=12081)

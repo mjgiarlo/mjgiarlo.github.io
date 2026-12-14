@@ -5,13 +5,13 @@ wordpress_id: 10
 wordpress_url: https://mike.giarlo.name/blog/2005/11/30/a-restrictive-ipsec-script/
 date: 2005-11-30 18:12:00 -05:00
 ---
-What do you do when you've got a server to install and you're too lazy to burn a CD with all the latest service packs and hotfixes? I suppose you could attach the server to the Internet and head over to Microsoft's <a href="http://windowsupdate.microsoft.com/">Windows Update</a> website. But then you would be committing a grievous <em>faux pas</em> among systems people. Only connect an unpatched machine to the Internet if you wish to have it 0wN3d in seconds flat.
+What do you do when you've got a server to install and you're too lazy to burn a CD with all the latest service packs and hotfixes? I suppose you could attach the server to the Internet and head over to Microsoft's [Windows Update](http://windowsupdate.microsoft.com/) website. But then you would be committing a grievous *faux pas* among systems people. Only connect an unpatched machine to the Internet if you wish to have it 0wN3d in seconds flat.
 
 One strategy for patching up your server is to install on your local network a server running Windows Software Update Services, and configure IPSec on your new server to allow connections only to the local WSUS server. For the sake of convenience, I have also allowed outgoing DNS requests. If you know the IP address of the WSUS server, these are probably unnecessary, but otherwise shouldn't pose much of a risk.
 
 Here's an IPSec script, which I called newServerLockdown.txt, that you may use to accomplish this task.
 
-<pre>
+```text
 # IPSec Configurations to Lock Down a New Server
 #
 # WHAT IS THE POINT?
@@ -89,4 +89,4 @@ set policy name="Restrict to WSUS" assign=YES
 
 popd
 exit
-</pre>
+```

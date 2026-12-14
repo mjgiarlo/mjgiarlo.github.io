@@ -18,4 +18,4 @@ It's a powerful document and though it is not legally binding, it is the very sp
 
 Happy Independence Day, folks.  (And enjoy the fireworks, barbecues, and flag-waving.)
 
-<small>P.S. Cat macro representations of feeds should not be <a href="http://lol.ianloic.com/feed/mike.giarlo.name/blog/feed.xml" target="_blank">this funny</a>.  My favorites: Yawn, Want to work at Princeton?, and RESTful Fedora?</small>
+<small>P.S. Cat macro representations of feeds should not be [this funny](http://lol.ianloic.com/feed/mike.giarlo.name/blog/feed.xml).  My favorites: Yawn, Want to work at Princeton?, and RESTful Fedora?</small>

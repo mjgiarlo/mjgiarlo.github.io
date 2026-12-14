@@ -5,7 +5,7 @@ wordpress_id: 173
 wordpress_url: https://mike.giarlo.name/blog/?p=173
 date: 2008-10-29 19:40:43 -04:00
 ---
-[<strong>Update</strong>: Feel free to grab the code via bzr with <code>bzr branch http://lackoftalent.org/bzr/shortcut_converter</code>.]
+[**Update**: Feel free to grab the code via bzr with `bzr branch http://lackoftalent.org/bzr/shortcut_converter`.]
 
 Here's another entry in the "small scripts that work for me and may or may not be helpful to other folks" department...
 
@@ -13,7 +13,7 @@ I use both Windows and Ubuntu at home, gradually transitioning from the former t
 
 I wanted a way to convert my .URL files to .desktop files so that I can just toss them on my Ubuntu desktop and double-click them the same way I would if I were on Windows.  This cruddy little Python script does the trick.
 
-<pre lang="python" line="1">
+```python
 #!/usr/bin/env python
 # shortcut_converter.py
 
@@ -50,10 +50,10 @@ if __name__ == '__main__':
             convert(arg)
         else:
             print "*** %s is not a URL file" % arg
-</pre>
+```
 
 I used scp to pull over all my .URL files and then invoked the script thusly:
 
-<code>python shortcut_converter.py *.URL</code>
+`python shortcut_converter.py *.URL`
 
 worksforme!

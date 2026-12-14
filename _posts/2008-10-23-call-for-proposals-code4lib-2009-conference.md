@@ -7,7 +7,7 @@ date: 2008-10-23 19:26:35 -04:00
 ---
 Hear ye, hear ye, techie librarians and library techies:
 
-Birkin James Diana, representing the host, Brown University, <a href="http://www.mail-archive.com/code4lib@listserv.nd.edu/msg04087.html" target="_blank">announces</a> a call for proposals for talks at the code4lib 2009 conference:
+Birkin James Diana, representing the host, Brown University, [announces](http://www.mail-archive.com/code4lib@listserv.nd.edu/msg04087.html) a call for proposals for talks at the code4lib 2009 conference:
 
 <blockquote>The code4lib conference is wonderful in large part because of what you folk share.
 
@@ -23,7 +23,7 @@ Some important notes:
 
 </blockquote>
 
-More information on prepared talks from the <a href="http://library.brown.edu/code4libcon09/proposals/info/" target="_blank">proposal page</a>:
+More information on prepared talks from the [proposal page](http://library.brown.edu/code4libcon09/proposals/info/):
 
 <blockquote>
 Prepared talks are 20 minutes, and must focus on one or more of the following areas:

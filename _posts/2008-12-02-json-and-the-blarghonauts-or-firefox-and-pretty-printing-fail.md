@@ -5,9 +5,9 @@ wordpress_id: 196
 wordpress_url: https://mike.giarlo.name/blog/?p=196
 date: 2008-12-02 17:25:41 -05:00
 ---
-There must be a better way of viewing pretty-printed JSON from Firefox than this.  (EDIT: Hail, <a href="https://web.archive.org/web/20110102141833/http://lackoftalent.org:80/michael/blog/json-in-firefox/">JSONovich</a>!)
+There must be a better way of viewing pretty-printed JSON from Firefox than this.  (EDIT: Hail, [JSONovich](https://web.archive.org/web/20110102141833/http://lackoftalent.org:80/michael/blog/json-in-firefox/)!)
 
-<pre lang="python" line="1">
+```python
 #!/usr/bin/env python
 # ~/bin/jsonhandler.py
 # Take some JSON from a file or stdin, format it, output to a tempfile,
@@ -41,7 +41,7 @@ if __name__ == "__main__":
     # saving to custom.el, so EDITOR is not set to xemacs
     # Very annoying!
     os.system("%s %s" % (EDITOR, jsonfile.name))
-</pre>
+```
 
 And then I set ~/bin/jsonhandler.py as the action for application/json in Edit | Preferences | Applications.
 

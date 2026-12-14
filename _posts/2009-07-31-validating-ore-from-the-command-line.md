@@ -5,11 +5,11 @@ wordpress_id: 440
 wordpress_url: https://mike.giarlo.name/blog/?p=440
 date: 2009-07-31 14:52:54 -04:00
 ---
-I've been periodically poking at getting <a href="http://linkeddata.org/">Linked Data</a>/RDF views hooked into the <a href="http://www.wdl.org/">World Digital Library</a> web application, following <a href="http://inkdroid.org/journal/">Ed Summers</a>' <a href="http://lists.w3.org/Archives/Public/public-lod/2009May/0301.html">lead</a> from his work on <a href="http://chroniclingamerica.loc.gov/">Chronicling America</a>.  The RDF views also use the <a href="http://www.openarchives.org/ore/">OAI-ORE</a> vocabulary to express aggregations -- in WDL, an item is an aggregation of its constituent files.  The goal is to provide a semantically rich and holistic representation of a WDL item (identifier, constituent files, metadata, translations, and so on).
+I've been periodically poking at getting [Linked Data](http://linkeddata.org/)/RDF views hooked into the [World Digital Library](http://www.wdl.org/) web application, following [Ed Summers](http://inkdroid.org/journal/)' [lead](http://lists.w3.org/Archives/Public/public-lod/2009May/0301.html) from his work on [Chronicling America](http://chroniclingamerica.loc.gov/).  The RDF views also use the [OAI-ORE](http://www.openarchives.org/ore/) vocabulary to express aggregations -- in WDL, an item is an aggregation of its constituent files.  The goal is to provide a semantically rich and holistic representation of a WDL item (identifier, constituent files, metadata, translations, and so on).
 
-The ORE format is a new one for me so it's hard to say whether the output of my dev branch is valid ORE or not.  Plus I'm a sucker for validators.  Turns out <a href="https://web.archive.org/web/20091014222143/http://www.csc.liv.ac.uk/~azaroth/">Rob Sanderson</a> has developed a <a href="http://code.google.com/p/foresite-toolkit/">Python library for validating ORE</a>, and this little snippet is what I've been using to validate the ORE.  I didn't put much effort into making it readable, so much as banging something functional out so I can meet deadlines, so mea culpa and all that.  But without further hemming and hawing, the code:
+The ORE format is a new one for me so it's hard to say whether the output of my dev branch is valid ORE or not.  Plus I'm a sucker for validators.  Turns out [Rob Sanderson](https://web.archive.org/web/20091014222143/http://www.csc.liv.ac.uk/~azaroth/) has developed a [Python library for validating ORE](http://code.google.com/p/foresite-toolkit/), and this little snippet is what I've been using to validate the ORE.  I didn't put much effort into making it readable, so much as banging something functional out so I can meet deadlines, so mea culpa and all that.  But without further hemming and hawing, the code:
 
-<pre lang="python">
+```python
 # validate.py
 import sys
 from foresite import *
@@ -19,11 +19,11 @@ aggr = rem.aggregation
 n3 = RdfLibSerializer('n3')
 rem2 = aggr.register_serialization(n3)
 print rem2.get_serialization(n3).data
-</pre>
+```
 
-Most of this code is naively copied and pasted from Rob's excellent <a href="http://code.google.com/p/foresite-toolkit/wiki/PythonLibrary">Foresite documentation</a>.
+Most of this code is naively copied and pasted from Rob's excellent [Foresite documentation](http://code.google.com/p/foresite-toolkit/wiki/PythonLibrary).
 
-I invoke it thusly: <code>python validate.py {URL}</code>
+I invoke it thusly: `python validate.py {URL}`
 
 And the output:
 

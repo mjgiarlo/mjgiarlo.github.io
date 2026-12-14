@@ -5,7 +5,7 @@ wordpress_id: 452
 wordpress_url: https://mike.giarlo.name/blog/?p=452
 date: 2009-08-10 08:49:55 -04:00
 ---
-I posted a status update to <a href="http://twitter.com/mjgiarlo/statuses/3215173861">Twitter</a>, <a href="http://identi.ca/notice/7827179">identi.ca</a>, and <a href="http://facebook.com/mjgiarlo?story_fbid=255213260600">Facebook</a> late last night hoping to suss out two questions:<ol>
+I posted a status update to [Twitter](http://twitter.com/mjgiarlo/statuses/3215173861), [identi.ca](http://identi.ca/notice/7827179), and [Facebook](http://facebook.com/mjgiarlo?story_fbid=255213260600) late last night hoping to suss out two questions:<ol>
 <li>Is MARC a data model?</li>
 <li>But really: what qualifies something as a data model?</li>
 </ol>
@@ -39,18 +39,15 @@ I thought I'd share the responses, too.  Responses from Twitter are included in 
 <blockquote><a href="http://twitter.com/edsu/statuses/3224290838">@edsu</a>: @mjgiarlo i think there are aspects of data modeling in Z39.2 & ISO 2709, and certainly in MARC21 ; that said, i think @gmcharlt is right.</blockquote>
 
 So, based on all the responses I've gotten (on Facebook, on Twitter, around the office), here's my current thinking:
-<ul>
-<li>MARC means more than one thing.</li>
-<li>One meaning of MARC is MARC the binary format. A format is not a data model.</li>
-<li>Another meaning of MARC is, e.g., MARC21 Bibliographic.</li>
-<li>MARC21 Bibliographic is a profile of MARC, which is serialized in the MARC binary format.</li>
-<li>MARC21 Bibliographic defines semantics for fields and subfields and indicators, which makes it feel like a data model.  This gets at some of the assumptions I've internalized about data models.</li>
-<li>The MARC21 Bibliographic data model thus has well-defined entities, but otherwise is a poor data model, primarily because:<ol>
-<li>It does not have well-defined relationships between the entities;</li>
-<li>It conflates different conceptual models, such as the FRBR Group 1 entities and also mixes FRBR Group 1 entities with Group 2 and 3 entities.</li>
-</ol>
-</li>
-<li>I'm not sure where this leaves AACR2, but it feels like it just fell out of the discussion.</li>
-</ul>
+
+- MARC means more than one thing.
+- One meaning of MARC is MARC the binary format. A format is not a data model.
+- Another meaning of MARC is, e.g., MARC21 Bibliographic.
+- MARC21 Bibliographic is a profile of MARC, which is serialized in the MARC binary format.
+- MARC21 Bibliographic defines semantics for fields and subfields and indicators, which makes it feel like a data model. This gets at some of the assumptions I've internalized about data models.
+- The MARC21 Bibliographic data model thus has well-defined entities, but otherwise is a poor data model, primarily because:
+  1. It does not have well-defined relationships between the entities;
+  2. It conflates different conceptual models, such as the FRBR Group 1 entities and also mixes FRBR Group 1 entities with Group 2 and 3 entities.
+- I'm not sure where this leaves AACR2, but it feels like it just fell out of the discussion.
 
 I'd be pleased if the discussion continued.  If nothing else, it really satisfies my curiosity and gets my brain going (which is useful on a Monday morning).

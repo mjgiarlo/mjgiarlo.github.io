@@ -9,6 +9,7 @@ Dear Future Me,
 
 You've forgotten how to decode (or unescape) HTML or XML in Python again, haven't you?  My, my, that old age does catch up with you.
 
-Well, it turns out that <code>xml.sax.saxutils.unescape()</code> works like a charm.  I'm certain that edge cases lurk here and there, so caveat, um, coder.
+Well, it turns out that `xml.sax.saxutils.unescape()` works like a charm.  I'm certain that edge cases lurk here and there, so caveat, um, coder.
 
-UPDATE: Edge case found.  Note that unescape() will not work on &amp;apos; or &amp;quot;, and so there is:<br> <code>xml.sax.saxutils.unescape("&lt;p&gt;This is &amp;quot;markup&amp;quot;&lt;/p&gt;", {"&amp;apos;": "'", "&amp;quot;": '"'})</code>
+UPDATE: Edge case found.  Note that unescape() will not work on &amp;apos; or &amp;quot;, and so there is:\
+`xml.sax.saxutils.unescape("<p>This is &quot;markup&quot;</p>", {"&apos;": "'", "&quot;": '"'})`

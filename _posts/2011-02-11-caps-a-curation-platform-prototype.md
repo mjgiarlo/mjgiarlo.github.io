@@ -12,7 +12,7 @@ She then [introduced the CAPS project](https://web.archive.org/web/2013110713574
 
 > The results of the platform review reinforced our determination to develop a new architecture and platform to support needs not currently being met - foremost amongst these being the deposit of scholarly content, research data, and electronic business records from the University Archives. We initiated the Curation Architecture Prototype Services (CAPS) project this month with a projected four-month period for the prototype phase. The platform is based on a service-oriented architecture model, and entails the development of "microservices" - atomistic services to support functionalities such as "ingest," "store," "replicate," or "annotate," for example.
 
-<img class="aligncenter" src="/assets/images/blog/caps-screen.jpg" alt="Screenshot of the CAPS prototype ingest and management web application" width="338" height="372" />
+![Screenshot of the CAPS prototype ingest and management web application](/assets/images/blog/caps-screen.jpg){: .aligncenter width="338" height="372"}
 
 ## Introduction
 

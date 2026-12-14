@@ -9,17 +9,20 @@ I had to create some Trac reports a while back, and figured I would share them w
 
 The first selects all completed milestones:
 
-<pre>SELECT name,
+```text
+SELECT name,
     date(completed, 'unixepoch') as Completed,
     date(due, 'unixepoch') as Due,
     description
 FROM milestone
 WHERE completed > 1
-ORDER BY completed DESC</pre>
+ORDER BY completed DESC
+```
 
 And the second lists all of your closed tickets:
 
-<pre>SELECT p.value AS __color__,
+```text
+SELECT p.value AS __color__,
     (CASE status
         WHEN 'closed' THEN 'color: #777; background: #ddd; border-color: #ccc;'
         ELSE
@@ -31,6 +34,7 @@ And the second lists all of your closed tickets:
     reporter AS _reporter
 FROM ticket t, enum p
 WHERE status IN ('closed') AND p.name = t.priority AND p.type = 'priority' AND owner = '$USER'
-ORDER BY (status = 'assigned') DESC, p.value, milestone, severity, time</pre>
+ORDER BY (status = 'assigned') DESC, p.value, milestone, severity, time
+```
 
-They were pretty easy to whip up based on the other reports, but I figured I might save someone else a few minutes by sharing.  For all that I've <strike>plagiarized</strike> borrowed from the web, it's time to pay that karma down a bit.
+They were pretty easy to whip up based on the other reports, but I figured I might save someone else a few minutes by sharing.  For all that I've ~~plagiarized~~ borrowed from the web, it's time to pay that karma down a bit.
