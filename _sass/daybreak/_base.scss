@@ -172,6 +172,14 @@ mark {
   display: none;
 }
 
+// On screen, win over components that set their own display (the vita's
+// print-only publication and talk lists are .entries grids).
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
 // Accent helpers: set --accent (bright) and --ink (text-safe).
 .dot {
   display: inline-block;

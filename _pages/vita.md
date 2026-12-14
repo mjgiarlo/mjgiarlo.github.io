@@ -34,14 +34,7 @@ other views of the vita.
 The printed vita also lists publications and presentations (on screen they
 have their own pages, so these sections are print only).
 {% endcomment %}
-<div class="print-only" markdown="1">
 
-## Publications
+{% include publications-list.html class="print-only" heading="Publications" %}
 
-{% include publications-list.html %}
-
-## Presentations
-
-{% include talks-list.html %}
-
-</div>
+{% include talks-list.html class="print-only" heading="Presentations" %}

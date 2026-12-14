@@ -25,121 +25,50 @@
   max-width: none;
 }
 
-.page-shell--nav {
-  --rail: 176px;
-  --rail-gap: 48px;
-  display: grid;
-  align-items: start;
-  column-gap: var(--rail-gap);
-}
-
-// Three tracks: the column sits in the middle track and the rail in a side
-// gutter. When the window is wide enough both gutters are equal, so the
-// column is centered on the page; when it is narrower, the empty gutter
-// shrinks first.
-.page-shell--nav {
-  --column: 780px;
-  grid-template-columns: minmax(var(--rail), 1fr) minmax(0, var(--column)) minmax(0, 1fr);
-  max-width: calc(var(--column) + 2 * (var(--rail) + var(--rail-gap)) + 2 * var(--pad));
-}
-
-.page-shell--nav > .section-nav {
-  grid-column: 1;
-  justify-self: end;
-  width: var(--rail);
-}
-
-.page-shell--nav > .page-main {
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
-}
-
+// Pages with `sections` (the vita): a row of section chips under the title,
+// in place of the old "On this page" rail, so the column stays centered
+// like every other page.
 .section-nav {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-  max-height: calc(100vh / var(--zoom) - var(--header-h) - 48px);
-  overflow-y: auto;
-  padding-top: 6px;
+  margin-top: 1.25rem;
 }
 
+.section-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-nav__list a {
+  display: inline-flex;
+  padding: 0.3em 0.85em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  font: 500 0.85rem/1.4 var(--mono);
+  text-decoration: none;
+}
+
+.section-nav__list a:hover {
+  border-color: var(--accent, var(--blue));
+  color: var(--ink, var(--blue-ink));
+}
+
+// Section headings land below the sticky site header.
+.page-shell--sections .prose h2 {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+// The "Posts by year" label (blog and archive headers).
 .section-nav__label {
   margin: 0 0 10px;
   color: var(--muted-ink);
   font: 500 0.72rem/1.4 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.section-nav__list {
-  margin: 0;
-  padding: 0;
-  border-left: 1px solid var(--line);
-  list-style: none;
-}
-
-.section-nav__list a {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-left: -1px;
-  padding: 5px 12px;
-  border-left: 2px solid transparent;
-  color: var(--fg);
-  font: 500 0.85rem/1.4 var(--mono);
-  text-decoration: none;
-}
-
-// The rail takes the vita's accent (yellow).
-.section-nav__list a:hover {
-  border-left-color: var(--accent, var(--blue));
-  color: var(--ink, var(--blue-ink));
-}
-
-// The vita headings land below the sticky site header.
-.page-shell--nav .prose h2 {
-  scroll-margin-top: calc(var(--header-h) + 16px);
-}
-
-@media (max-width: 999px) {
-  .page-shell--nav {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    max-width: calc(var(--column) + 2 * var(--pad));
-  }
-
-  .page-shell--nav > .section-nav,
-  .page-shell--nav > .page-main {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: stretch;
-    width: auto;
-  }
-
-  .section-nav {
-    position: static;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .section-nav__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    border-left: 0;
-  }
-
-  .section-nav__list a {
-    margin: 0;
-    padding: 0.3em 0.85em;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-  }
-
-  .section-nav__list a:hover {
-    border-color: var(--accent, var(--blue));
-  }
 }
 
 // ---- Blog and archive header -----------------------------------------------
@@ -801,36 +730,36 @@ a.post-meta__section:hover {
   margin-left: 0.5em;
 }
 
-// A badge in a date line sits on the dates' baseline (the default .tag lift
-// of 0.1em would put it off the line). _print.scss keeps it there too.
-.job-head .tag {
+// A badge in a date line (`*Freelance*{: .tag}`, so an <em>) sits upright
+// on the dates' baseline (the default .tag lift of 0.1em would put it off
+// the line). _print.scss keeps it there too.
+.job-dates .tag {
+  font-style: normal;
   vertical-align: baseline;
 }
 
-// A vita job (_includes/vita-body.md wraps each title and date line in
-// .job-head). On wide screens, as in print: title on the left, dates and
-// any badge right-aligned on the same line as the title's first line (a long
-// title wraps within its own column). Below 700px they stack.
+// A vita job: an h3, then its date line (`{: .job-dates}`). On wide screens,
+// as in print: the title floats left and the dates float right, so both
+// share a top edge (floats don't collapse margins, and a later float can't
+// sit higher than an earlier one); a long title wraps within its own width,
+// and dates that don't fit beside it drop below. What follows clears both.
+// Below 700px they stack.
 @media (min-width: 700px) {
-  .prose .job-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 1.25rem;
-    margin: 2em 0 0.6em;
+  // Same top margin in rem on both, so the two line up.
+  .prose h3:has(+ .job-dates) {
+    float: left;
+    max-width: calc(100% - 15rem);
+    margin: 2rem 0 0.6rem;
   }
 
-  .prose .job-head h3 {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-  }
-
-  .prose .job-head h3 + p {
-    flex: none;
-    margin: 0 0 0 auto;
-    text-align: right;
+  .prose .job-dates {
+    float: right;
+    margin: 2rem 0 0.6rem 1.25rem;
     white-space: nowrap;
+  }
+
+  .prose .job-dates + * {
+    clear: both;
   }
 }
 
@@ -839,27 +768,30 @@ a.post-meta__section:hover {
 // each job heading a main-accent bar down its left edge, and the dates
 // become secondary-accent (green) pills.
 @media screen {
-  .page-shell--nav .page-body h2 {
+  .page-shell--sections .page-body h2 {
     padding-bottom: 0.45em;
     background:
       linear-gradient(var(--accent), var(--accent)) left bottom / 48px 3px no-repeat,
       linear-gradient(var(--line), var(--line)) left bottom / 100% 1px no-repeat;
   }
 
-  .prose .job-head {
+  .prose h3:has(+ .job-dates) {
     padding-left: 14px;
     border-left: 3px solid var(--accent);
   }
 
-  .prose .job-head h3 + p,
-  .prose dl.dates .date {
+  .prose .job-dates,
+  .prose dl.dates dt {
     @include base.pill-tint(var(--accent-2), var(--ink-2));
-  }
-
-  .prose .job-head h3 + p {
     width: fit-content;
     padding: 0.1em 0.75em;
     border-radius: 999px;
+  }
+
+  .prose dl.dates dt {
+    justify-self: start;
+    font: 500 0.78rem/1.5 var(--mono);
+    white-space: nowrap;
   }
 }
 

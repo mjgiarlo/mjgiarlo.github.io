@@ -2,9 +2,14 @@
 Renders _data/talks.yml. Each entry's id comes from its date and title
 (_includes/talk-anchor.html), so it never depends on the talk's position
 in the list; search.json and the home page link to the same ids.
+The vita passes class="print-only" (added to the list) and
+heading="Presentations" (an h2 above it, with the same class).
 {%- endcomment -%}
+{%- if include.heading %}
+<h2 id="{{ include.heading | slugify }}"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ include.heading }}</h2>
+{%- endif %}
 <!-- data:start -->
-<ol class="entries entries--talks">
+<ol class="entries entries--talks{% if include.class %} {{ include.class }}{% endif %}">
   {%- for t in site.data.talks %}
   {%- capture talk_anchor %}{% include talk-anchor.html talk=t %}{% endcapture %}{% assign talk_anchor = talk_anchor | strip %}
   <li class="entry" id="{{ talk_anchor }}">

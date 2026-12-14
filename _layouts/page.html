@@ -6,8 +6,8 @@ Standard page: a centered content column. Front matter:
   lede:      optional short intro under the title
   printable: true adds the "Print / Save as PDF" button and the print-only
              CV header and footer (see _sass/daybreak/_print.scss)
-  sections:  optional list of {id, label}; adds a sticky section nav beside
-             the column (screen only). Each id must match a heading id in
+  sections:  optional list of {id, label}; adds a row of section chips under
+             the title (screen only). Each id must match a heading id in
              the page body.
   accent:    main section color (default blue): the eyebrow dot, and the
              accent--* class that cards, rules, and pills read
@@ -15,17 +15,7 @@ Standard page: a centered content column. Front matter:
   wide:      true widens the column for card grids (publications, talks)
 {%- endcomment -%}
 {%- assign accent = page.accent | default: 'blue' -%}
-<div class="page wrap page-shell{% if page.sections %} page-shell--nav{% endif %}{% if page.wide %} page-shell--wide{% endif %} accent--{{ accent }}{% if page.accent2 %} accent2--{{ page.accent2 }}{% endif %}">
-  {%- if page.sections %}
-  <nav class="section-nav screen-only" aria-label="On this page">
-    <p class="section-nav__label">On this page</p>
-    <ol class="section-nav__list">
-      {%- for s in page.sections %}
-      <li><a href="#{{ s.id }}">{{ s.label }}</a></li>
-      {%- endfor %}
-    </ol>
-  </nav>
-  {%- endif %}
+<div class="page wrap page-shell{% if page.sections %} page-shell--sections{% endif %}{% if page.wide %} page-shell--wide{% endif %} accent--{{ accent }}{% if page.accent2 %} accent2--{{ page.accent2 }}{% endif %}">
   <article class="page-main{% if page.printable %} is-printable{% endif %}">
     {%- if page.printable %}
     <header class="print-header print-only">
@@ -44,6 +34,15 @@ Standard page: a centered content column. Front matter:
       <p class="page-actions screen-only">
         <button class="button" type="button" data-print>{% include icon.html name="printer" %}Print / Save as PDF</button>
       </p>
+      {%- endif %}
+      {%- if page.sections %}
+      <nav class="section-nav screen-only" aria-label="On this page">
+        <ol class="section-nav__list">
+          {%- for s in page.sections %}
+          <li><a href="#{{ s.id }}">{{ s.label }}</a></li>
+          {%- endfor %}
+        </ol>
+      </nav>
       {%- endif %}
     </header>
     <div class="prose page-body">

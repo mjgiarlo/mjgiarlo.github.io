@@ -215,31 +215,24 @@
     break-after: avoid;
   }
 
-  // A job (_includes/vita-body.md wraps each title and date line in
-  // .job-head): title on the left, dates and any badge right-aligned on the
-  // same line, wrapping under the title when they do not fit.
-  .is-printable .job-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 12pt;
+  // A job (an h3, then its `{: .job-dates}` line): title floated left, dates
+  // and any badge right-aligned beside its first line; what follows clears.
+  .is-printable h3:has(+ .job-dates) {
+    float: left;
+    max-width: calc(100% - 1.9in);
     margin: 10pt 0 4pt;
-    break-inside: avoid;
     break-after: avoid;
   }
 
-  .is-printable .job-head h3 {
-    flex: 1 1 60%;
-    min-width: 0;
-    margin: 0;
+  .is-printable .job-dates {
+    float: right;
+    margin: 10pt 0 4pt 12pt;
+    white-space: nowrap;
+    break-after: avoid;
   }
 
-  .is-printable .job-head h3 + p {
-    flex: 0 1 auto;
-    margin: 0 0 0 auto;
-    text-align: right;
-    white-space: nowrap;
+  .is-printable .job-dates + * {
+    clear: both;
   }
 
   .is-printable p,
@@ -282,6 +275,9 @@
   .is-printable dl.dates dt {
     break-after: avoid;
     break-inside: avoid;
+    white-space: nowrap;
+    color: #383a42;
+    font: 500 8.5pt/1.38 var(--mono);
   }
 
   .is-printable dl.dates dd {

@@ -1,10 +1,15 @@
 {%- comment -%}
 Renders _data/publications.yml. Entry ids (pub-N, counted from the oldest)
 stay stable as new publications are added to the top of the file. A DOI
-shows in its short form (doi:10.…), linked to https://doi.org/.
+shows in its short form (doi:10.…), linked to https://doi.org/. The vita
+passes class="print-only" (added to the list) and heading="Publications"
+(an h2 above it, with the same class).
 {%- endcomment -%}
+{%- if include.heading %}
+<h2 id="{{ include.heading | slugify }}"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ include.heading }}</h2>
+{%- endif %}
 <!-- data:start -->
-<ol class="entries entries--pubs">
+<ol class="entries entries--pubs{% if include.class %} {{ include.class }}{% endif %}">
   {%- for p in site.data.publications %}
   <li class="entry" id="pub-{{ forloop.rindex }}">
     <span class="date">{{ p.year }}</span>
