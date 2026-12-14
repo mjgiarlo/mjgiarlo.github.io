@@ -3,7 +3,8 @@ Site header: wordmark, primary nav (collapses into a menu below 760px), the
 search button (a plain link to the archive without JavaScript), and the theme
 toggle.
 {%- endcomment -%}
-{%- assign nav = "Blog|/blog/,Projects|/projects/,Presentations|/presentations/,Publications|/publications/,Vita|/vita/,About|/about/" | split: "," -%}
+{%- comment -%} Label|path|section color: the current page's pill takes its section's color. {%- endcomment -%}
+{%- assign nav = "Blog|/blog/|magenta,Projects|/projects/|green,Presentations|/presentations/|blue,Publications|/publications/|red,Vita|/vita/|yellow,About|/about/|cyan" | split: "," -%}
 {%- if page.collection == "posts" -%}{%- assign section = "/blog/" -%}{%- else -%}{%- assign section = page.url -%}{%- endif -%}
 <header class="site-header">
   <div class="site-header__inner wrap">
@@ -20,7 +21,7 @@ toggle.
         {%- assign href = parts[1] -%}
         {%- assign current = false -%}
         {%- if section == href or section contains href -%}{%- assign current = true -%}{%- endif %}
-        <li><a class="site-nav__link{% if current %} is-current{% endif %}" href="{{ href | relative_url }}"{% if current %} aria-current="{% if page.url == href %}page{% else %}true{% endif %}"{% endif %}>{{ parts[0] }}</a></li>
+        <li><a class="site-nav__link site-nav__link--{{ parts[2] }}{% if current %} is-current{% endif %}" href="{{ href | relative_url }}"{% if current %} aria-current="{% if page.url == href %}page{% else %}true{% endif %}"{% endif %}>{{ parts[0] }}</a></li>
         {%- endfor %}
       </ul>
     </nav>

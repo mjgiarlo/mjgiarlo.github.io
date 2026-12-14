@@ -73,10 +73,24 @@
   color: var(--strong);
 }
 
+// The current page's pill takes its section's color (set per link in
+// _includes/header.html), tinted at the badge strength bin/contrast checks.
+.site-nav__link {
+  --nav-accent: var(--blue);
+  --nav-ink: var(--blue-ink);
+}
+
+@each $name in blue, magenta, green, yellow, red, cyan {
+  .site-nav__link--#{$name} {
+    --nav-accent: var(--#{$name});
+    --nav-ink: var(--#{$name}-ink);
+  }
+}
+
 .site-nav__link.is-current {
-  background: color-mix(in srgb, var(--blue) 12%, var(--card));
-  color: var(--blue-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 28%, var(--card));
+  background: color-mix(in srgb, var(--nav-accent) 13%, var(--card));
+  color: var(--nav-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-accent) 28%, var(--card));
 }
 
 .site-header__tools {

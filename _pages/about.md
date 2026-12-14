@@ -1,7 +1,7 @@
 ---
 title: "About"
 eyebrow: "Bio"
-accent: yellow
+accent: cyan
 permalink: /about/
 redirect_from:
   - /bio/
