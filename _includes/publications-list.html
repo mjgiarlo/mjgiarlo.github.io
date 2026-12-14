@@ -1,6 +1,7 @@
 {%- comment -%}
 Renders _data/publications.yml. Entry ids (pub-N, counted from the oldest)
-stay stable as new publications are added to the top of the file.
+stay stable as new publications are added to the top of the file. A DOI
+shows in its short form (doi:10.…), linked to https://doi.org/.
 {%- endcomment -%}
 <!-- data:start -->
 <ol class="entries entries--pubs">
@@ -11,6 +12,9 @@ stay stable as new publications are added to the top of the file.
       <p class="entry__title">{{ p.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       <p class="entry__meta">{{ p.authors | escape }}</p>
       <p class="entry__venue">{{ p.venue | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- if p.doi %}
+      <p class="entry__doi"><a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi | escape }}</a></p>
+      {%- endif %}
       {%- if p.links %}
       <p class="entry__links">
         {%- for l in p.links %}

@@ -788,6 +788,17 @@ a.post-meta__section:hover {
   font-weight: 500;
 }
 
+// A publication's DOI, in short form (doi:10.…), mono, under the venue.
+.entry__body .entry__doi {
+  margin-top: 0.3rem;
+  font: 500 0.82rem/1.4 var(--mono);
+}
+
+.entry__doi a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
 // (Specific enough to beat `.entry__body p` without !important.)
 .entry__body .entry__links {
   display: flex;
