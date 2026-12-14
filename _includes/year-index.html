@@ -1,0 +1,13 @@
+{%- comment -%}
+"Posts by year": a year chip with its post count for each year, in the blog
+and archive headers. Pass years (site.posts grouped by year) and base, the
+page the links point into ("" for links within the current page).
+{%- endcomment -%}
+<nav class="year-index" aria-label="Posts by year">
+  <p class="section-nav__label">Posts by year</p>
+  <ol class="year-index__list">
+    {%- for year in include.years %}
+    <li><a href="{% if include.base != "" %}{{ include.base | relative_url }}{% endif %}#{{ year.name }}"><span>{{ year.name }}</span><span class="year-index__count">{{ year.size }}</span></a></li>
+    {%- endfor %}
+  </ol>
+</nav>

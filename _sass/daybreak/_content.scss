@@ -3,16 +3,16 @@
 @use "base";
 
 // ---- Page shells -----------------------------------------------------------
-// Pages sit in a centered column instead of hugging the left edge of the
-// 1200px wrap; card-grid pages (`wide: true`) get a wider one. The vita adds
-// a sticky section nav on the left; the blog and archive put a wide card
-// column beside a sticky year index on the right.
+// Pages sit in a centered 1100px column instead of hugging the left edge of
+// the 1200px wrap, the same width on every page (user, 2026-12-14: text
+// pages too, not only the card grids). `wide: true` is kept for the card
+// pages in case the widths ever diverge again.
 .page {
   padding-block: 40px 8px;
 }
 
 .page-shell {
-  --column: 780px;
+  --column: 1100px;
   max-width: calc(var(--column) + 2 * var(--pad));
 }
 
@@ -25,8 +25,7 @@
   max-width: none;
 }
 
-.page-shell--nav,
-.blog-shell {
+.page-shell--nav {
   --rail: 176px;
   --rail-gap: 48px;
   display: grid;
@@ -44,43 +43,19 @@
   max-width: calc(var(--column) + 2 * (var(--rail) + var(--rail-gap)) + 2 * var(--pad));
 }
 
-// Two tracks, centered together: room for three post cards beside the rail
-// at 1280px.
-.blog-shell {
-  --column: 1100px;
-  grid-template-columns: minmax(0, var(--column)) var(--rail);
-  justify-content: center;
-  max-width: calc(var(--column) + var(--rail) + var(--rail-gap) + 2 * var(--pad));
-}
-
 .page-shell--nav > .section-nav {
   grid-column: 1;
   justify-self: end;
   width: var(--rail);
 }
 
-.page-shell--nav > .page-main,
-.blog-shell > .blog-main {
+.page-shell--nav > .page-main {
+  grid-column: 2;
   grid-row: 1;
   min-width: 0;
 }
 
-.page-shell--nav > .page-main {
-  grid-column: 2;
-}
-
-.blog-shell > .blog-main {
-  grid-column: 1;
-}
-
-.blog-shell > .year-index {
-  grid-column: 2;
-  grid-row: 1;
-  width: var(--rail);
-}
-
-.section-nav,
-.year-index {
+.section-nav {
   position: sticky;
   top: calc(var(--header-h) + 24px);
   max-height: calc(100vh / var(--zoom) - var(--header-h) - 48px);
@@ -96,16 +71,14 @@
   text-transform: uppercase;
 }
 
-.section-nav__list,
-.year-index__list {
+.section-nav__list {
   margin: 0;
   padding: 0;
   border-left: 1px solid var(--line);
   list-style: none;
 }
 
-.section-nav__list a,
-.year-index__list a {
+.section-nav__list a {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -117,19 +90,10 @@
   text-decoration: none;
 }
 
-// Rails take their shell's accent: yellow on the vita, magenta on the blog.
-.section-nav__list a:hover,
-.year-index__list a:hover {
+// The rail takes the vita's accent (yellow).
+.section-nav__list a:hover {
   border-left-color: var(--accent, var(--blue));
   color: var(--ink, var(--blue-ink));
-}
-
-.year-index__count {
-  @include base.pill-tint(var(--accent), var(--ink));
-  padding: 0 0.55em;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 400;
 }
 
 // The vita headings land below the sticky site header.
@@ -138,40 +102,34 @@
 }
 
 @media (max-width: 999px) {
-  .page-shell--nav,
-  .blog-shell {
+  .page-shell--nav {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     max-width: calc(var(--column) + 2 * var(--pad));
   }
 
   .page-shell--nav > .section-nav,
-  .page-shell--nav > .page-main,
-  .blog-shell > .blog-main,
-  .blog-shell > .year-index {
+  .page-shell--nav > .page-main {
     grid-column: 1;
     grid-row: auto;
     justify-self: stretch;
     width: auto;
   }
 
-  .section-nav,
-  .year-index {
+  .section-nav {
     position: static;
     max-height: none;
     overflow: visible;
   }
 
-  .section-nav__list,
-  .year-index__list {
+  .section-nav__list {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     border-left: 0;
   }
 
-  .section-nav__list a,
-  .year-index__list a {
+  .section-nav__list a {
     margin: 0;
     padding: 0.3em 0.85em;
     border: 1px solid var(--line);
@@ -179,15 +137,69 @@
     background: var(--card);
   }
 
-  .section-nav__list a:hover,
-  .year-index__list a:hover {
+  .section-nav__list a:hover {
     border-color: var(--accent, var(--blue));
   }
+}
 
-  .year-index {
-    border-top: 1px solid var(--line);
-    padding-top: 24px;
+// ---- Blog and archive header -----------------------------------------------
+// Title and lede on the left; "Posts by year" chips fill the space to their
+// right (under them on narrow screens), so the cards below can take the same
+// 1100px column as the other card-grid pages.
+.blog-header {
+  display: grid;
+  gap: 20px 48px;
+}
+
+.blog-header .page-lede {
+  max-width: 60ch;
+}
+
+@media (min-width: 900px) {
+  .blog-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: end;
   }
+}
+
+.year-index .section-nav__label {
+  margin-bottom: 8px;
+}
+
+.year-index__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-index__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  font: 500 0.82rem/1.4 var(--mono);
+  text-decoration: none;
+}
+
+.year-index__list a:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.year-index__count {
+  @include base.pill-tint(var(--accent), var(--ink));
+  padding: 0 0.55em;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 400;
 }
 
 // ---- Page and post headers -----------------------------------------------

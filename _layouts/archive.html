@@ -2,18 +2,21 @@
 layout: default
 ---
 {%- comment -%}
-Every post by year, beside the same "Posts by year" rail as the blog (here
-its links jump within the page). Each year is a magenta card with a cyan
+Every post by year, under the same "Posts by year" chips as the blog (here
+their links jump within the page). Each year is a magenta card with a cyan
 count pill.
 {%- endcomment -%}
 {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
-<div class="page wrap blog-shell accent--magenta accent2--cyan">
+<div class="page wrap page-shell page-shell--wide accent--magenta accent2--cyan">
   <div class="blog-main">
-    <header class="page-header">
-      <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Posts</p>
-      <h1 class="page-title">{{ page.title }}</h1>
-      <p class="page-lede">All {{ site.posts.size }} posts, {{ years.last.name }}–{{ years.first.name }}, newest first.</p>
-      {{ content }}
+    <header class="page-header blog-header">
+      <div class="blog-header__text">
+        <p class="eyebrow"><span class="dot dot--magenta" aria-hidden="true"></span>Posts</p>
+        <h1 class="page-title">{{ page.title }}</h1>
+        <p class="page-lede">All {{ site.posts.size }} posts, {{ years.last.name }}–{{ years.first.name }}, newest first.</p>
+        {{ content }}
+      </div>
+      {% include year-index.html years=years base="" %}
     </header>
     {%- for year in years %}
     <section class="archive-year" id="{{ year.name }}" aria-labelledby="year-{{ year.name }}">
@@ -29,12 +32,4 @@ count pill.
     </section>
     {%- endfor %}
   </div>
-  <nav class="year-index" aria-label="Posts by year">
-    <p class="section-nav__label">Posts by year</p>
-    <ol class="year-index__list">
-      {%- for year in years %}
-      <li><a href="#{{ year.name }}"><span>{{ year.name }}</span><span class="year-index__count">{{ year.size }}</span></a></li>
-      {%- endfor %}
-    </ol>
-  </nav>
 </div>
