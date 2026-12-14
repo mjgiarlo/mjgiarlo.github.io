@@ -254,7 +254,12 @@
   font-size: 0.85rem;
 }
 
+// At least 24px tall, so the stacked repo links meet WCAG 2.5.8's target
+// size (axe target-size; the tile only exists when activity data does).
 .activity__repos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--strong);
   font-weight: 500;
   text-decoration: none;
