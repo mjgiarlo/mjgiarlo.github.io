@@ -35,6 +35,6 @@ The printed vita also lists publications and presentations (on screen they
 have their own pages, so these sections are print only).
 {% endcomment %}
 
-{% include publications-list.html class="print-only" heading="Publications" %}
+{% include publications-list.html class="print-only" heading="Publications" heading_level=3 %}
 
-{% include talks-list.html class="print-only" heading="Presentations" %}
+{% include talks-list.html class="print-only" heading="Presentations" heading_level=3 %}

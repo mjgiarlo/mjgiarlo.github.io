@@ -3,18 +3,20 @@ Renders _data/publications.yml. Entry ids (pub-N, counted from the oldest)
 stay stable as new publications are added to the top of the file. A DOI
 shows in its short form (doi:10.…), linked to https://doi.org/. The vita
 passes class="print-only" (added to the list) and heading="Publications"
-(an h2 above it, with the same class).
+(an h2 above it, with the same class) and heading_level=3, so the card
+titles nest under it (default h2).
 {%- endcomment -%}
 {%- if include.heading %}
 <h2 id="{{ include.heading | slugify }}"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ include.heading }}</h2>
 {%- endif %}
 <!-- data:start -->
+{%- assign entry_h = include.heading_level | default: 2 %}
 <ol class="entries entries--pubs{% if include.class %} {{ include.class }}{% endif %}">
   {%- for p in site.data.publications %}
   <li class="entry" id="pub-{{ forloop.rindex }}">
     <span class="date">{{ p.year }}</span>
     <div class="entry__body">
-      <p class="entry__title">{{ p.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      <h{{ entry_h }} class="entry__title">{{ p.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h{{ entry_h }}>
       <p class="entry__meta">{{ p.authors | escape }}</p>
       <p class="entry__venue">{{ p.venue | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       {%- if p.doi %}

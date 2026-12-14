@@ -79,18 +79,21 @@ content of index.md; the other tiles read _data/*.yml and site.posts.
       <figure class="year-chart">
         <ol class="year-chart__bars">
           {%- for y in years %}
-          {%- comment -%} Bar height as a class in 5% steps (h-5…h-100, see _home.scss): the CSP allows no inline styles. {%- endcomment -%}
+          {%- comment -%}
+          Bar height as a class in 5% steps (h-5…h-100, see _home.scss): the CSP allows no inline styles.
+          The bars are not links: at ~10px wide they can't meet WCAG 2.5.8's 24px target size, so the
+          caption links to the archive, where the year chips (full-size targets) jump to each year.
+          {%- endcomment -%}
           {%- assign pct = y.size | times: 100.0 | divided_by: max_year | divided_by: 5 | round | times: 5 | at_least: 5 %}
           <li class="year-chart__bar h-{{ pct }}">
-            <a href="{{ '/blog/archive/' | relative_url }}#{{ y.name }}" aria-label="{{ y.name }}: {{ y.size }} posts">
-              <span class="year-chart__count" aria-hidden="true">{{ y.size }}</span>
-              <span class="year-chart__fill" aria-hidden="true"></span>
-              <span class="year-chart__year" aria-hidden="true">{{ y.name | slice: 2, 2 }}</span>
-            </a>
+            <span class="visually-hidden">{{ y.name }}: {{ y.size }} posts</span>
+            <span class="year-chart__count" aria-hidden="true">{{ y.size }}</span>
+            <span class="year-chart__fill" aria-hidden="true"></span>
+            <span class="year-chart__year" aria-hidden="true">{{ y.name | slice: 2, 2 }}</span>
           </li>
           {%- endfor %}
         </ol>
-        <figcaption class="year-chart__caption">Posts per year, {{ first_year }}–{{ last_year }}</figcaption>
+        <figcaption class="year-chart__caption"><a href="{{ '/blog/archive/' | relative_url }}">Posts per year, {{ first_year }}–{{ last_year }} →</a></figcaption>
       </figure>
       <div class="writing__lists">
         <h3 class="mini-label">Latest</h3>

@@ -53,6 +53,12 @@
   color: var(--muted-ink);
 }
 
+// The input itself has no outline (it fills the bar), so the bar shows
+// keyboard focus with a text-safe underline (WCAG 2.4.7).
+.search__bar:focus-within {
+  box-shadow: inset 0 -2px 0 var(--blue-ink);
+}
+
 .search__input {
   flex: 1;
   min-width: 0;

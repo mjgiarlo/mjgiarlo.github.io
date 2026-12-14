@@ -748,7 +748,7 @@ a.post-meta__section:hover {
 }
 
 // The date line under each vita job heading.
-.prose h3 + p {
+.prose h3:not(.entry__title) + p {
   color: var(--muted-ink);
   font: 400 0.85rem/1.5 var(--mono);
 }
@@ -860,10 +860,18 @@ a.post-meta__section:hover {
   margin: 0;
 }
 
-.entry__title {
+// Card titles are headings (h2, or h3 under the vita's print sections) so
+// screen-reader users can move card to card (WCAG 1.3.1), but they keep
+// the look of body text: the heading and .prose heading rules are reset.
+.entry__title,
+.prose .entry__title {
+  margin: 0;
   color: var(--strong);
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 500;
   line-height: 1.45;
+  letter-spacing: normal;
 }
 
 .entry__meta,

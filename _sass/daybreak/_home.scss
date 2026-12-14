@@ -459,20 +459,31 @@
   border-bottom: 1px solid var(--line);
 }
 
+// Each bar: count, fill, and year stacked from the baseline up. Not links
+// (see _layouts/home.html); the caption links to the archive.
 .year-chart__bar {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.year-chart__bar a {
+  position: relative;
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   justify-content: flex-end;
   align-items: stretch;
-  height: 100%;
   gap: 4px;
+  min-width: 0;
   color: var(--muted-ink);
-  text-decoration: none;
+}
+
+// On phones 19 bars and their labels don't fit at 320px wide (WCAG 1.4.10):
+// tighter gaps, and labels on every other bar only.
+@media (max-width: 480px) {
+  .year-chart__bars {
+    gap: 2px;
+  }
+
+  .year-chart__bar:nth-child(even) .year-chart__count,
+  .year-chart__bar:nth-child(even) .year-chart__year {
+    visibility: hidden;
+  }
 }
 
 // With ~20 years the bars are narrower than their labels. Keep each label on
@@ -496,7 +507,6 @@
   border-radius: 5px 5px 2px 2px;
   background: var(--accent);
   opacity: 0.85;
-  transition: opacity 0.15s;
 }
 
 // Bar heights in 5% steps; _layouts/home.html picks the class. Classes, not
@@ -512,18 +522,18 @@
   padding-top: 6px;
 }
 
-.year-chart__bar a:hover .year-chart__fill,
-.year-chart__bar a:focus-visible .year-chart__fill {
-  opacity: 1;
-}
-
-.year-chart__bar a:hover .year-chart__year {
-  color: var(--strong);
-}
-
 .year-chart__caption {
   color: var(--muted-ink);
   font: 400 0.78rem/1.4 var(--mono);
+}
+
+.year-chart__caption a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.year-chart__caption a:hover {
+  text-decoration: underline;
 }
 
 .mini-label {

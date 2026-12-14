@@ -3,12 +3,14 @@ Renders _data/talks.yml. Each entry's id comes from its date and title
 (_includes/talk-anchor.html), so it never depends on the talk's position
 in the list; search.json and the home page link to the same ids.
 The vita passes class="print-only" (added to the list) and
-heading="Presentations" (an h2 above it, with the same class).
+heading="Presentations" (an h2 above it, with the same class) and
+heading_level=3, so the card titles nest under it (default h2).
 {%- endcomment -%}
 {%- if include.heading %}
 <h2 id="{{ include.heading | slugify }}"{% if include.class %} class="{{ include.class }}"{% endif %}>{{ include.heading }}</h2>
 {%- endif %}
 <!-- data:start -->
+{%- assign entry_h = include.heading_level | default: 2 %}
 <ol class="entries entries--talks{% if include.class %} {{ include.class }}{% endif %}">
   {%- for t in site.data.talks %}
   {%- capture talk_anchor %}{% include talk-anchor.html talk=t %}{% endcapture %}{% assign talk_anchor = talk_anchor | strip %}
@@ -16,7 +18,7 @@ heading="Presentations" (an h2 above it, with the same class).
     <time class="date" datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%B %Y" }}</time>
     <div class="entry__body">
       {%- if t.title %}
-      <p class="entry__title">{{ t.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      <h{{ entry_h }} class="entry__title">{{ t.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h{{ entry_h }}>
       {%- endif %}
       <p class="entry__meta">
         <span class="entry__role">{{ t.role | escape }}</span>
